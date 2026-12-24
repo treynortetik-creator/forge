@@ -53,6 +53,8 @@ Targets:
 
 ### Pass 2 — Line Editing
 
+> This plugin differs: the de-sloppifier keeps *just*, *still* and similar small words when they carry the voice. Treat the list below as places to look.
+
 Targets:
 - Adverbs: distinguish good ones from filler; cut filler
 - Dialogue tags: 95% should be "said" or "asked" — unusual tags jolt readers because they are not what readers expect; whispered occasionally acceptable

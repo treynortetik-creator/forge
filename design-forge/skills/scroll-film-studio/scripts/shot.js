@@ -28,7 +28,7 @@ try {
 } catch {
   console.error(
     'shot.js: puppeteer-core is not installed.\n' +
-    `  cd "${__dirname}" && npm install\n`
+    'Install it once in the plugin data folder (SKILL.md, setup), then run with\n  NODE_PATH="<plugin-data>/node_modules" in front of the node command.\n'
   );
   process.exit(2);
 }

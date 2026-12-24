@@ -183,7 +183,7 @@ for d in plugins:
         if lines and lines[0] == "---" and "---" in lines[1:]: body = lines.index("---", 1) + 1
         for i, line in enumerate(lines[body:], body + 1):
             if any(len(m.group(1)) != 1 for m in DOLLAR.finditer(line)):
-                fail(f"{f}:{i}: unescaped $<digit> (write \\$)")
+                fail(f"{f}:{i}: unescaped $<digit> (write \\$ for money; use $ARGUMENTS for a real argument)")
             for m in SKILL_REF.finditer(line):
                 r = m.group(1).rstrip(".,;:)")
                 if here and r and not os.path.exists(os.path.join(here, r)):

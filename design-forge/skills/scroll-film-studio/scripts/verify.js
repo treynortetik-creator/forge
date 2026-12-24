@@ -15,7 +15,7 @@
  * Chrome path is auto-detected for macOS/Linux/Windows; override with CHROME_PATH=/path.
  */
 const puppeteer = (() => { try { return require('puppeteer-core'); }
-  catch { console.error('verify.js needs puppeteer-core.\n  cd "$CLAUDE_PLUGIN_ROOT"/skills/scroll-film-studio/scripts && npm install'); process.exit(1); } })();
+  catch { console.error('verify.js needs puppeteer-core.\nInstall it once in the plugin data folder (SKILL.md, setup), then run with\n  NODE_PATH="<plugin-data>/node_modules" in front of the node command.'); process.exit(1); } })();
 
 function chromePath() {
   if (process.env.CHROME_PATH) return process.env.CHROME_PATH;

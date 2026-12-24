@@ -290,7 +290,7 @@ def classify(before, after):
                          "why": "this name was nowhere in the text before the edit: did the author supply it?"})
     old_nums = norm_numbers(before)
     new_nums = {n for n in norm_numbers(after) if n not in old_nums}
-    new_nums |= {w.lower() for w in NUMBER_WORD.findall(after)} - seen
+    new_nums |= {w.lower() for w in NUMBER_WORD.findall(after)} - {w.lower() for w in NUMBER_WORD.findall(before)}
     for item in sorted(new_nums):
         findings.append({"severity": "ADDED", "kind": "new number", "detail": item,
                          "why": "this number was nowhere in the text before the edit: did the author supply it?"})

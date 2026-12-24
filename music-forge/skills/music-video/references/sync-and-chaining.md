@@ -4,6 +4,8 @@
 
 Lip-sync models that take an audio reference pass it through into the clip's soundtrack. That soundtrack is the ground truth for where the clip sits in the song. On 2026-10-14 every sung clip placed by its lyric-alignment slot was 0.3-0.6 s off (the generation windows had started away from the slot), and the viewer read it as bad lip sync although every mouth was right.
 
+In this file `${CLAUDE_PLUGIN_ROOT}` means the music-forge plugin folder; it is not set in your shell, so write the real path.
+
 ```bash
 # vocal stem for close-ups, the song for wides: whatever the clip was generated from
 uv run --with numpy python ${CLAUDE_PLUGIN_ROOT}/scripts/video/sync_offset.py clips/14-*.mp4 --ref stems/vocals.wav --write-sidecar

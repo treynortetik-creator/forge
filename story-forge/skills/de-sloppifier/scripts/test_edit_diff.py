@@ -214,6 +214,9 @@ check("FP: moving or repeating a known name is not an addition",
 check("FP: tightening a sentence is not an addition",
       _added("It was the case that the door was opened by the wind.", "The wind opened the door.") == [])
 
+_hy = "He had waited thirty-one years. Twenty-seven of them alone."
+check("FP: a file with hyphenated numbers compared with itself is clean", E.classify(_hy, _hy) == [])
+
 print(f"\n{RUN - len(FAILS)}/{RUN} passed")
 if FAILS:
     print("FAILED: " + ", ".join(FAILS))

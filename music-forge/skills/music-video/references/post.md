@@ -5,6 +5,8 @@ Post costs nothing and never invents a person. Reach for it before paying for a 
 ## Camera sweeps
 Generate wides locked-off, then sweep in ffmpeg. The viewer's verdict on the first one: "great, nice trick"; the paid prompted sweep on the same shot barely moved.
 
+In this file `${CLAUDE_PLUGIN_ROOT}` means the music-forge plugin folder; it is not set in your shell, so write the real path.
+
 ```bash
 python3 ${CLAUDE_PLUGIN_ROOT}/scripts/video/post_sweep.py clips/22-band-wide.mp4 clips/22-band-wide-sweep.mp4                 # push-in, left to right
 python3 ${CLAUDE_PLUGIN_ROOT}/scripts/video/post_sweep.py in.mp4 out.mp4 --zoom 1.0 1.3 --pan 0.5 0.5                         # straight push-in

@@ -342,10 +342,10 @@ loop had **nothing** that caught any of it. A leg 2 mm off the floor renders per
 physical member modelled **twice, in two different files** (`base_legs.py` and `end_panels.py`),
 mirrored on both sides. 🔴 **And `joints.py` passed it**, because the joint contract asserts Z LEVELS
 and never asserts CO-OCCUPANCY. Two parts can agree perfectly on their shared edge and still be the
-same board built twice. **This is the parallel-component-decomposition failure mode** (see that
-section above) landing in production, undetected, because every instrument pointed at surfaces.
+same board built twice. **This is the parallel-component-decomposition failure mode** (see
+`parallel-workers.md`) landing in production, undetected, because every instrument pointed at surfaces.
 
-**Run a structural mesh checker every round (one is not bundled in this plugin; so write your own against the five checks below).** Five checks: loose-part count,
+**Run a structural mesh checker every round (none is bundled; write your own against the five checks below).** Five checks: loose-part count,
 ground contact, interpenetration, orphans, symmetry residual. Returns JSON with named offenders and
 propagates an exit code, so it gates without parsing.
 
