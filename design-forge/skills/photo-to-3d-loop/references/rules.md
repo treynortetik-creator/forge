@@ -18,7 +18,7 @@ judgement behind it was the builder marking its own homework.
 
 A critic once wrote a whole new scoring file into the working tree despite an explicit *"you are
 read-only: you write criticism, not code"* in its prompt. **A read-only instruction is not an
-enforcement mechanism.** Use an agent type that has no Edit/Write at all (`Explore` works). Then
+enforcement mechanism.** Use an agent with no Edit, Write or Bash tool; `Explore` still has Bash and can write files. Then
 **audit the working tree at the end of every session** and confirm every changed file was changed by
 someone who meant to change it — that audit is what caught it.
 
@@ -345,7 +345,7 @@ and never asserts CO-OCCUPANCY. Two parts can agree perfectly on their shared ed
 same board built twice. **This is the parallel-component-decomposition failure mode** (see that
 section above) landing in production, undetected, because every instrument pointed at surfaces.
 
-**Run a structural mesh checker every round (one is not bundled in this plugin; the author's lives in a private repo, so write your own against the five checks below).** Five checks: loose-part count,
+**Run a structural mesh checker every round (one is not bundled in this plugin; so write your own against the five checks below).** Five checks: loose-part count,
 ground contact, interpenetration, orphans, symmetry residual. Returns JSON with named offenders and
 propagates an exit code, so it gates without parsing.
 

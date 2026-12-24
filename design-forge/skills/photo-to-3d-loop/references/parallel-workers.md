@@ -150,7 +150,7 @@ measurement in a straight fight — and the passing check is what made it look s
 - **Workers defer to checkers.** A gate is a much louder signal than a sibling's report, so an
   over-specified gate will quietly overwrite measured truth across every component that touches it.
 - ⚠️ **The green result is the trap.** A wrong check that everything satisfies produces a model that
-  is *consistent* and *wrong*, with nosignal anywhere that it happened.
+  is *consistent* and *wrong*, with no signal anywhere that it happened.
 
 **The rules:**
 1. **Assert the OBSERVABLE, not the implementation.** The owner saw *two top rails at different

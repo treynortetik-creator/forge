@@ -181,4 +181,4 @@ the number by an order of magnitude.
 ### Never state a real-world dimension the photographs cannot support.
 
 If nothing in the set carries a scale reference, the model is built to **proportion, and proportion
-only**. A millimetre figure in a deliverable has to come from the hardware team, not from here.
+only**. A millimetre figure in a deliverable has to come from whoever owns the hardware, not from here.

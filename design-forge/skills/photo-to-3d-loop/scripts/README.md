@@ -1,6 +1,6 @@
 # The photo-to-3D harness
 
-Seven scripts that drive a Blender modelling loop from reference photographs: render fixed
+Eight scripts that drive a Blender modelling loop from reference photographs: render fixed
 views, measure the silhouettes against the photos, and gate each round on whether the
 numbers actually improved. The method they serve is in `../SKILL.md` — read that first.
 This file is how to run them.
@@ -23,7 +23,7 @@ fail to do anything. Verified against Blender 5.2.0 LTS.
 ⚠️ **One bridge, one scene, one worker.** `driver.py iterate` resets that shared scene every
 round, so two of these running at once overwrite each other and produce plausible wrong
 numbers rather than an error. Both ends of the socket are pinned to 9876 (`driver.py:40`, and
-the addon's own default), so a second bridged instance is not a supported path. `../SKILL.md`
+the addon's own default), so a second bridged instance is not a supported path. `../references/parallel-workers.md`
 documents the headless alternative — `blender --background`, 1.45 s and 370 MB per render —
 which removes the shared state entirely.
 
@@ -76,7 +76,7 @@ your-project/
 
 ---
 
-## The seven scripts
+## The eight scripts
 
 | script | what it does |
 |---|---|
@@ -169,7 +169,7 @@ general and transfer as-is.
 
 ## Verified and unverified
 
-**Verified here:** all seven import cleanly from an arbitrary working directory; `ROOT` and
+**Verified here:** the seven host-side scripts import cleanly from an arbitrary working directory; `ROOT` and
 its `refs/` and `renders/` resolve to the cwd; the three view-name lists agree; and
 `driver.py check` runs against a live Blender 5.2.0 LTS bridge and correctly reports a
 missing `refs/`.

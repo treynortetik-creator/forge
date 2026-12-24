@@ -85,7 +85,7 @@ PORT    = 9876          # community addon. 9877 is the OFFICIAL addon and has no
 # 🔴 `upperq` was MIRRORED for the project's first eleven rounds. It was rigged at
 # az +40, which views the device from its RIGHT; `ref-05` is shot from the LEFT — the
 # photograph puts the bezel to the right of centre and shows the left flank and the
-# top-face ports, and the az +40 render put the bezel left and showed the right flank.
+# top-face details, and the az +40 render put the bezel left and showed the right flank.
 # Verified by rendering +55 and -55 beside the photo and looking: -45 is the photo's
 # hand and +55 is its mirror. Same family of defect as the ref-03 top-view mislabel and
 # the profile-column mirroring the v4 critic caught, and it means every critic note ever
@@ -103,7 +103,7 @@ VIEWS = [
     ("threeq", -32,  -8, -25.4, "ref-04.jpg"),          # lower-left three-quarter
     ("side",    90,   0,   0.0, "ref-06.jpg"),          # profile
     ("side2",  -90,   0,   0.0, "ref-03-upright.jpg"),  # the opposite-hand profile
-    ("rear",   180,   0,   0.0, "ref-02.jpg"),          # heatsink fins + ports + label
+    ("rear",   180,   0,   0.0, "ref-02.jpg"),          # rear detail + label
     ("upperq", -45,  30, -13.2, "ref-05.jpg"),          # upper-LEFT three-quarter
     ("upperq2",-28,  24, -12.0, "ref-07.jpg"),          # upper-LEFT 3/4, shallower + higher
 ]
@@ -114,7 +114,7 @@ VIEWS = [
 # call for "a flat side plane". Pose was chosen BY EYE from a 4x3 az/el grid rendered beside
 # the photograph (/tmp/gpc/pose-sheet2.png), never by optimising a score: az -28 because the
 # bezel's left wall and the front-face/flank width ratio match there, el 24 because the top of
-# the bezel and its recessed IR window are visible while the BODY's top face stays a narrow
+# the bezel and its recessed window are visible while the BODY's top face stays a narrow
 # band (the module sits low and is seen from above; the body's top is near camera height, so
 # perspective compresses it — the two are consistent only in a narrow elevation window).
 # ROLL was fitted, which the standing rule permits because roll cannot change which faces are

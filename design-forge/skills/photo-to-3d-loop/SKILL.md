@@ -30,7 +30,7 @@ reference is a photograph instead of a bar.
 
 ## Provenance
 
-Adapted from **VIGA** (arXiv 2601.11109; repo `Fugtemypt123/VIGA`). 🔴 **Attribution corrected 2026-08-19: it is NOT MIT.** VIGA is **UC Berkeley + CMU + Max Planck + Impossible Inc.** The "MIT" in this line was wrong from the day it was written and would be an embarrassing thing to repeat in front of an applied scientist. Three of its ideas carry
+Adapted from **VIGA** (arXiv 2601.11109; repo `Fugtemypt123/VIGA`). 🔴 **Attribution corrected 2026-08-19: it is NOT MIT.** VIGA is **UC Berkeley + CMU + Max Planck + Impossible Inc.** The "MIT" in this line was wrong from the day it was written. Three of its ideas carry
 their weight and are non-negotiable:
 
 1. **Pin the reference images OUTSIDE the sliding memory window.** They are the ground truth; they
@@ -78,7 +78,7 @@ shape"* is a useless entry. *"Camera module was flush with the faceplate; photos
 proud on a dark collar"* is a useful one. The log's whole job is that a fresh session can read it and
 not re-derive anything.
 
-### The harness, seven files
+### The harness, eight files
 
 They ship with this skill in **`${CLAUDE_PLUGIN_ROOT}/skills/photo-to-3d-loop/scripts/`**, and
 that folder's `README.md` carries the run order, the environment variables, and the full list
@@ -93,6 +93,7 @@ of what a new project has to change.
 | `analyze_refs.py` | photogrammetry on the references: section extraction, in-plane roll, corner fits |
 | `fit_camera.py` | freeze the mesh, move only the camera — the mesh-or-rig diagnostic |
 | `turntable.py` | seamless orbit, EEVEE or Cycles, with a motion check |
+| `joints.py` | assembled-model interface checks, run with `blender --background` |
 
 ⚠️ **`driver.py`'s `VIEWS` rig is a WORKED EXAMPLE, not a template** — seven views fitted to
 one specific device. Keep it as the reference for what a fitted rig looks like, replace the
@@ -137,7 +138,7 @@ column for a view you have no photograph of** — that is judging a render again
 One line each. The full rule, with the run that earned it, is in `references/rules.md`; read the matching one before you write a critic prompt, build a critic's number, move a camera, or accept, reject or override a round.
 
 1. A fresh critic sub-agent every round, never self-judgement; no next version until it reports.
-2. Launch the critic without write tools, not merely told to be read-only.
+2. Launch the critic with no Edit, Write or Bash tool (`Explore` still has Bash), and audit the working tree after.
 3. Critic for form, ruler for ratios, with per-part dimension checks and not only one silhouette score.
 4. Make the critic state its method, and cap its findings.
 5. A critic's number for the model comes off a render; check it against the mesh.
