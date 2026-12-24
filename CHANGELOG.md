@@ -18,6 +18,21 @@
 
 - `deck-builder`: the Python snippet uses the plugin path Claude Code fills in.
 
+### story-forge 0.3.0
+
+- **Word list replaced.** `banned-words.md` is now nine short families written for this repository, each with its source and false-positive risk. They are places to look, not banned words.
+- **de-sloppifier rewritten.** Protect list for the author's own lines, queries when a fix needs something the page does not contain, named feelings allowed, em dashes at the author's rate, useful adverbs kept. New `references/fiction-tells.md` and `references/line-edit-checks.md`. `edit_diff.py` reports added names and numbers.
+- **Cleaner hand-offs.** The chapter contract reaches the drafting step, `logic-check` accepts short stories and saves its report, `/full-book` asks which findings to fix before the final export, `/hack` writes beside its source file.
+- `voice` records the author's real punctuation. Model names are described by role.
+
+### music-forge 0.3.1
+
+- `music-video`: the old default model left OpenRouter's list. The default is now Seedance 2.0 Mini (chosen from the public list, not yet tried with a paid run). `build_clips.py` checks model ids against the live list before submitting and stops with a clear message; `--check-models` runs only that check.
+
+### explainer-forge 0.2.1
+
+- One starting pace per format, taken from the profile. `narrator-voice` describes the one-take route and its fallback correctly.
+
 ### Repository
 
 - `scripts/validate.sh` fails on an unescaped `$<digit>` and on script paths that do not resolve.

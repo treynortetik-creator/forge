@@ -75,7 +75,7 @@ Each one is a real workflow, written down and checked. Install a plugin and its 
 | [outline-generator](story-forge/skills/outline-generator/) | Makes a chapter-by-chapter outline with emotional audit and per-chapter tension sliders. |
 | [dossier-to-outline](story-forge/skills/dossier-to-outline/) | Runs characters, worldbuilding and outline in order, adding a contract per chapter. |
 | [outline-to-chapters](story-forge/skills/outline-to-chapters/) | Drafts each chapter through a 13-step pipeline with chronology checks and rewrite. |
-| [de-sloppifier](story-forge/skills/de-sloppifier/) | Three-pass line edit that strips generic AI prose, cliches and inflated vocabulary. |
+| [de-sloppifier](story-forge/skills/de-sloppifier/) | Three-pass line edit that finds AI prose habits, protects the author's own lines, and asks when a fix needs a new fact. |
 | [logic-check](story-forge/skills/logic-check/) | Audits drafts and outlines for plot holes, timeline breaks and foreshadowing gaps. |
 | [clean-export](story-forge/skills/clean-export/) | Strips invisible provenance characters from a manuscript without changing any words. |
 | [book-summarizer](story-forge/skills/book-summarizer/) | Per-chapter summaries, characters, conflicts, tropes and quotable lines in one document. |
@@ -214,15 +214,10 @@ The editing half lives here only (design-forge no longer ships copies, as of 202
 **`voice`** (extract a style fingerprint from real samples so the prose is anchored to a person
 instead of the model's defaults), and **`clean-export`**.
 
-`de-sloppifier` leads with **present participial clauses**, not a word list — PNAS measured
-instruction-tuned models using them at **5.3× the human rate**. The durable machine signature is
-grammatical, not lexical; word lists date fast and survive light editing.
-
-It also deliberately does **not** use the word *burstiness*. That term has three incompatible
-meanings, the popular one is a mutation of a vendor coinage, and the only peer-reviewed test of it
-found it unreliable. What replaced it is honest and still useful: sentence-length **CV**, where human
-non-fiction runs ~78% against ~50% for machine prose **at nearly identical mean sentence length**. The
-signal was never length. It was dispersion.
+`de-sloppifier` looks at **grammar before vocabulary**: a *PNAS* study measured GPT-4o using present participial
+clauses at **5.3× the human rate**. Its word families are places to look, not a blocklist, and a flag is never a
+verdict on who wrote a line. The author's own pages and voice spec outrank every default, a plainly named feeling is
+allowed, and a fix that needs a new fact becomes a question for the author.
 
 ---
 
@@ -314,12 +309,9 @@ These plugins stand on other people's work and say so.
 - **story-forge's craft notes** summarise publicly posted material, largely **Jason Hamilton / The
   Nerdy Novelist**, plus **Wulf Moon**'s framework and **Browne & King's *Self-Editing for Fiction
   Writers***. Each note names its source in frontmatter. Full detail: **[story-forge/NOTICES.md](story-forge/NOTICES.md)**.
-- 🔴 **The de-sloppifier's AI-vocabulary lists overlap Wikipedia's *Signs of AI writing*, which is
-  CC BY-SA** — attribution and share-alike required. Credited in the plugin notices. If you reuse
-  those lists, carry the attribution.
-- **Two notes were deliberately removed before this went public** because they are third-party
-  creative assets rather than summaries of a method — a verbatim prompt and a curated vocabulary list.
-  Nothing is broken by their absence; see
+- **Wikipedia's *Signs of AI writing* (CC BY-SA)** is a source for two story-forge notes. Attribution and
+  share-alike apply if you reuse their example phrases; earlier versions of the de-sloppifier's lists overlapped it too.
+- **The AI-tell word list was replaced on 2026-12-24** with one written here from our own counts and cited research. See
   [story-forge/references/writing/README.md](story-forge/references/writing/README.md).
 - **music-forge's lyric checklist and length/density tables** are adapted from **bitwize-music-studio/claude-ai-music-skills** (CC0), with ideas from NuNaught's suno-songwriting-skill (Apache-2.0) and the Hermes songwriting skill (MIT). Full detail: **[music-forge/NOTICE.md](music-forge/NOTICE.md)**.
 - **Anthropic's `frontend-design` skill** is quoted in design-forge's house-style notes, marked inline.

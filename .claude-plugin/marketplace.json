@@ -31,7 +31,7 @@
     {
       "name": "story-forge",
       "displayName": "Story Forge",
-      "description": "A long-form fiction pipeline: braindump to dossier, outlining, story-hacking, drafting, a three-pass line edit that strips AI prose patterns, a continuity and chronology audit, and a final export that removes invisible provenance characters.",
+      "description": "A long-form fiction pipeline: braindump to dossier, outlining, story-hacking, drafting, a three-pass line edit that finds AI prose patterns and protects the author's voice, a continuity and chronology audit, and a final export that removes invisible provenance characters.",
       "source": "./story-forge",
       "category": "writing",
       "license": "MIT",
