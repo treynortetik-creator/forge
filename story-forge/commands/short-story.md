@@ -103,7 +103,7 @@ Do not proceed to Step 5 without a resolved draft file path.
 
 Invoke the **de-sloppifier** skill, providing the draft file from Step 4. The skill uses `${CLAUDE_PLUGIN_ROOT}/skills/de-sloppifier/scripts/chunk.py` to split the draft into approximately 1,500-word chunks, runs all three passes per chunk, and reassembles.
 
-When the skill completes, confirm the edited file was written and note the output path. Carry it into Step 6.
+When the skill completes, confirm `[slug]-draft-deslopped.md` was written and note the output path. Carry it into Step 6.
 
 Do not proceed to Step 6 without the edited draft.
 
@@ -113,9 +113,9 @@ Do not proceed to Step 6 without the edited draft.
 
 **Purpose:** Run the continuity and logic audit against the dossier and scene outline as the story bible.
 
-Invoke the **logic-check** skill, providing the edited draft from Step 5 and the dossier plus scene outline as the story bible.
+Invoke the **logic-check** skill, providing the edited draft from Step 5 and the dossier plus scene outline as the story bible. For a short story those two documents are the whole bible.
 
-When it completes, report to the user: audit report path, any critical issues flagged, whether a revision pass is recommended before submission.
+The skill writes `$ARGUMENTS/[slug]-logic-audit.md`. When it completes, report to the user: the audit path, any critical issues, and the open queries for the author from Step 5. Ask which findings to fix, and apply only those.
 
 ---
 

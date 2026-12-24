@@ -101,10 +101,6 @@ In the `${CLAUDE_PLUGIN_ROOT}/references/writing/chapter-generation-pipeline.md`
 
 ## Related
 
-- **dialogue craft** — tags and beats introduced (Rayne Hall); this note extends with full rules
-- **subtext and dialogue conflict** — beats as subtext delivery mechanism
-- **talking heads syndrome** — too few beats cause talking heads; too many cause clutter
-- **show dont tell** — beats as a show-don't-tell tool
 - `${CLAUDE_PLUGIN_ROOT}/references/writing/anti-slop.md` — generic beats are a slop category
 
 ---

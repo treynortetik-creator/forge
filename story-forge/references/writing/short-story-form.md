@@ -151,9 +151,7 @@ Several of Fox's eight steps restate material already covered above: novelistic 
 ## Related
 
 - `${CLAUDE_PLUGIN_ROOT}/references/writing/wulf-moon-method.md`: the 8-Point Plot is the most fully articulated structure for short fiction in this wiki; this note provides the formal context it operates within
-- **novella structure**: the next form up; what changes when the word-count band expands
 - `${CLAUDE_PLUGIN_ROOT}/references/writing/short-story-openings-and-endings.md`: the specific craft of the opening and ending within this compressed form
 - `${CLAUDE_PLUGIN_ROOT}/references/writing/dark-comedy-crime-craft.md`: how the compression constraints interact with tonal control, the twist, and the ironic ending in this specific genre lane
 - `${CLAUDE_PLUGIN_ROOT}/references/writing/information-control-and-foreshadowing.md`: Chekhov's Gun is the unity-of-effect principle at the element level; every plant must pay off and every payoff must have a plant
 - `${CLAUDE_PLUGIN_ROOT}/references/writing/chapter-hooks.md`: the "yes-but / no-and" cycle mechanics and try/fail engine at the scene level
-- **selling short fiction**: official word bands, the WotF sweet spot, and what pro market editors are looking for at each length

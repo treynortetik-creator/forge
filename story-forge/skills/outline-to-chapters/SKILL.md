@@ -25,7 +25,7 @@ Before doing anything else, check that all four prerequisite artifacts exist. If
 
 If all four exist, ask the user for:
 - Which chapters to generate (specific list, range, or "all")
-- What tense the book is written in (first-person, third-person limited, third-person omniscient)
+- Point of view (first person, close third, omniscient) and tense (past or present), unless the outline already says
 - Any author notes for this session (optional)
 
 Then proceed.
@@ -39,10 +39,9 @@ Before iterating, collect from the provided files:
 - Full character bible
 - Full worldbuilding sheet
 - Full outline
-- Tense (from user input above)
-- ~~Last 2,000 words of the existing draft~~ — **moved into Step 1.** See the 🔴 note below.
+- Point of view and tense (from user input above)
 
-Extract the continuity window with the helper:
+The continuity window (the last 2,000 words of the draft) is **not** collected here. Step 1 reads it fresh for every chapter, with this helper:
 
 ```bash
 python3 "${CLAUDE_PLUGIN_ROOT}"/skills/outline-to-chapters/scripts/chapter_context.py last-words <draft_file> --words 2000
@@ -50,12 +49,9 @@ python3 "${CLAUDE_PLUGIN_ROOT}"/skills/outline-to-chapters/scripts/chapter_conte
 
 Parse the outline into a list of chapter titles to iterate over. Confirm the list with the user if generating multiple chapters, then run Steps 1-13 for each chapter in order.
 
-> 🔴 **The 2,000-word window is re-read at the START OF EVERY CHAPTER, not once here.**
-> The source automation fetches it as the first action of each loop iteration, immediately after the
-> previous chapter was appended to the draft. Computing it once in Pre-Loop means chapter 2 onward all
-> draft against a stale predecessor — and it feeds **five** separate prompts (Steps 5, 6, 7, 8, 10), so
-> the whole chapter is built on the wrong context. **It fails silently and reads as ordinary drift.**
-> Note the tell: the 20,000-word window in Step 11 *is* re-fetched per chapter. The asymmetry was the bug..
+> 🔴 **Re-read the 2,000-word window at the start of every chapter.** Each chapter is appended to the draft
+> before the next begins, and the window feeds five prompts (Steps 5, 6, 7, 8 and 10). A window read once
+> would leave every chapter after the first built on the wrong ending, and the result looks like ordinary drift.
 
 ---
 
@@ -77,11 +73,11 @@ Returns empty on chapter 1 (the draft file does not exist yet), which is the cor
 carry a window forward from a previous chapter.**
 
 
-**Purpose:** Extract only this chapter's plot information from the full outline, verbatim. Keeps later steps focused; avoids diluting context with irrelevant chapters. Use a cheap/fast model for this step.
+**Purpose:** Extract only this chapter's plot information from the full outline, verbatim. Keeps later steps focused; avoids diluting context with irrelevant chapters. A small, fast model is enough for this step.
 
 **Prompt:**
 
-> You are a parser. Given the outline document, extract verbatim all of the information for [CHAPTER NAME], which includes the summary of the plot, the POV, the levels, and the sliders. Reproduce that text exactly as it exists in the outline. Do not include any other chapters, just [CHAPTER NAME]. Do not include any preamble, commentary, or anything other than what is asked for.
+> You are a parser. Given the outline document, extract verbatim all of the information for [CHAPTER NAME], which includes the summary of the plot, the POV, the levels, the sliders, and the Wants, Opposition, Outcome and Cost lines if they are present. Reproduce that text exactly as it exists in the outline. Do not include any other chapters, just [CHAPTER NAME]. Do not include any preamble, commentary, or anything other than what is asked for.
 
 **Output:** Verbatim plot text for the current chapter only.
 
@@ -89,7 +85,7 @@ carry a window forward from a previous chapter.**
 
 ### Step 2: Character Selector
 
-**Purpose:** Extract only the character profiles needed for this chapter. Full profile for active participants; 1-2 sentence summary for mentioned or indirectly linked characters. Keeps context lean for later expensive steps. Use a cheap/fast model.
+**Purpose:** Extract only the character profiles needed for this chapter. Full profile for active participants; 1-2 sentence summary for mentioned or indirectly linked characters. Keeps context lean for later expensive steps. A small, fast model is enough.
 
 **Prompt:**
 
@@ -119,7 +115,7 @@ carry a window forward from a previous chapter.**
 
 ### Step 3: Worldbuilding Selector
 
-**Purpose:** Same logic as Step 2, but for worldbuilding elements. Active elements get the full verbatim section; mentioned elements get a 1-2 sentence summary. Use a cheap/fast model.
+**Purpose:** Same logic as Step 2, but for worldbuilding elements. Active elements get the full verbatim section; mentioned elements get a 1-2 sentence summary. A small, fast model is enough.
 
 **Prompt:**
 
@@ -180,7 +176,7 @@ python3 "${CLAUDE_PLUGIN_ROOT}"/skills/outline-to-chapters/scripts/chapter_conte
 
 **Purpose:** Write a detailed narrative blueprint for the chapter: what happens beat by beat, from what POV, at what word count, ending on a planned cliffhanger. This is the primary document the First Draft reads from.
 
-**System prompt:** "This is a complex task and requires your full faculties. You are not allowed to be mediocre for this task. You are an expert plotter, character expert, and developmental writer of bestselling books."
+**System prompt:** "You are an experienced plotter and developmental editor of commercial fiction."
 
 **Prompt:**
 
@@ -190,14 +186,15 @@ python3 "${CLAUDE_PLUGIN_ROOT}"/skills/outline-to-chapters/scripts/chapter_conte
 >
 > **Plot Verbatim:** Reproduce the current chapter plot text exactly as it appears, including the bulleted list of levels and sliders.
 >
-> **POV and Tense:** Pull the viewpoint character from the current chapter plot. The tense is: [TENSE FROM USER].
+> **POV and Tense:** Pull the viewpoint character from the current chapter plot. The point of view and tense are: [POV AND TENSE FROM USER].
 >
 > **Word Count:** Include this number from Step 4b verbatim. Only the number. **If the scene's
 > material does not fill it, cut the target rather than padding** — a word count met by elaboration is
 > exactly how the over-described middle happens.
 >
 > **Scene contract (write this BEFORE the beats):** copy `Wants`, `Opposition`, `Outcome` and `Cost`
-> from the chapter's outline row. Then add, for **every** character present who speaks or acts:
+> from the chapter's plot text. If the outline has no contract, write these four lines first, mark them
+> as proposed, and show them to the user before drafting. Then add, for **every** character present who speaks or acts:
 > what they want in this scene, and **the one thing they will not say out loud**. Two characters who
 > want the same thing and say everything they mean produce the flat, agreeable, on-the-nose dialogue
 > that reads as machine-written. The unsaid thing is what subtext is made of.
@@ -342,33 +339,34 @@ The word "implement" is deliberate. "Rewrite" triggers the model to start from s
 
 **Purpose:** Write the actual chapter prose. The most expensive step. Reads from the unified scene brief and the voice spec.
 
-**System prompt:** "This is a complex task and requires your full faculties. You are not allowed to be mediocre for this task. You are an expert author who writes bestselling books."
+**System prompt:** "You are a novelist writing in the voice described by the style sheet."
 
 **Prompt:**
 
 > Given the prose style sheet, the last 2,000 words of the existing draft (for continuity), and the scene brief, write the entire [CHAPTER NAME] based on the scene brief. Cover it thoroughly from deep point of view, writing the scene as if written by a bestselling novelist, not rushing through the scene. Use the prose style samples to know what the prose style should be. Pay close attention to show-don't-tell and deep point of view to fully flesh out the scene without skipping important details. The reader should feel fully immersed in the scene, seeing events through the lens of the viewpoint character rather than being told what happened.
 >
-> Tense: [TENSE FROM USER]. Note the POV character in the scene brief above.
+> Point of view and tense: [POV AND TENSE FROM USER]. Note the POV character in the scene brief above.
 
 **Mandatory writing constraints (all non-negotiable):**
 
 - Style: match the prose style of the voice spec
 - Word count: target approximately [STEP 4b WORD COUNT] words
 - Continuity: pick up directly after the previous chapter text, no repeated moments, no overlap
-- No em-dashes. Use commas or ... instead
+- Em dashes: at the rate the voice spec shows; if it shows none, or says nothing, use commas, periods or colons instead
 - Do not start multiple sentences in a row with the same word
-- Do not use any word from the prohibited words list (see `${CLAUDE_PLUGIN_ROOT}/references/writing/banned-words.md`, pass the list as a `<prohibited_words>` block)
+- Avoid the word and phrase families in `${CLAUDE_PLUGIN_ROOT}/references/writing/banned-words.md` by default (pass the families as an `<avoid_by_default>` block). Use one when it is literal, in the voice spec, or in a character's mouth
 - Convey events and story through dialogue where possible; dialogue must always continue the action, never stall or add unnecessary fluff; vary descriptions to avoid repetition
-- No metaphors in the prose
+- Figures: at most one per beat, concrete, and only if the voice spec uses them
+- A feeling may be named plainly. Do not route every emotion through the chest, breath, stomach or jaw
 - Never conclude the scene on your own, follow the beat instructions exactly; never deviate from the brief; never write beyond what the brief specifies
 - Vary paragraph length
 - Vary sentence length, mix short and long; never run too many of either in a row; use mixed cadence
 - Scene breaks: `***`
 - Chapter title: H1 heading using numerals, not spelled-out numbers
 
-See `${CLAUDE_PLUGIN_ROOT}/references/writing/anti-slop.md` for why each constraint exists. The three-method humanization stack is: voice injection (voice spec feeds Step 10), constraint prompting (the rules above), and multi-pass deslop (the the `de-sloppifier` skill skill, run separately after all chapters are drafted).
+See `${CLAUDE_PLUGIN_ROOT}/references/writing/anti-slop.md` for why each constraint exists. The three-method humanization stack is: voice injection (voice spec feeds Step 10), constraint prompting (the rules above), and multi-pass deslop (the `de-sloppifier` skill, run separately after all chapters are drafted).
 
-**Draft-Time Doctrine (write like the edit).** Include this block in the Step 10 prompt context. Extracted from a 131-edit author hand-pass (2026-07-18); it encodes what a line edit would otherwise cut, so the draft never contains it:
+**Draft-Time Doctrine (write like the edit).** Include this block in the Step 10 prompt context. It comes from one author's hand edit and encodes what a line edit would otherwise cut. These are defaults: leave out any that the voice spec contradicts.
 
 1. Never narrate the narration (no "the truest thing," no explaining why the telling matters, no restating a beat that landed).
 2. One figure per beat; no cute similes; replacements shorter and meaner.
@@ -384,7 +382,7 @@ See `${CLAUDE_PLUGIN_ROOT}/references/writing/anti-slop.md` for why each constra
 12. Order beats in performance chronology, the order the room experiences them.
 13. No emotional summary after the emotion already landed.
 
-Banned families (in addition to `${CLAUDE_PLUGIN_ROOT}/references/writing/banned-words.md`): the word "ledger" and any order/counting meta-narration (a character counting concrete real objects is exempt); emotion sitting/settling in the chest + "cold" as an emotion descriptor (physical cold exempt); "held breath" as emotional shorthand; generic "coat" as default garment (name the specific garment or cut it; plot/character garments exempt); in multi-POV books, each narrator's exclusive idiom families stay in their own chapters.
+Tics of this book: if the author has a list of words and devices to avoid in this manuscript, or of idioms that belong to one narrator only, pass it here too. Do not borrow another book's list.
 
 ---
 
@@ -480,7 +478,7 @@ This skill implements the pipeline documented in the writing wiki. Read these no
 - `${CLAUDE_PLUGIN_ROOT}/references/writing/plot-coherence.md`, the six logic-check categories that inform Steps 8 and 11; the two-step audit-then-implement pattern
 - `${CLAUDE_PLUGIN_ROOT}/references/writing/voice-matching.md`, the voice extraction method that produces the voice spec prerequisite; why generic prose happens
 - `${CLAUDE_PLUGIN_ROOT}/references/writing/anti-slop.md`, the constraint rationale for Step 10; the three-method humanization stack
-- `${CLAUDE_PLUGIN_ROOT}/references/writing/banned-words.md`, the prohibited-words list used as `<prohibited_words>` block in Step 10
+- `${CLAUDE_PLUGIN_ROOT}/references/writing/banned-words.md`, the candidate families used as the `<avoid_by_default>` block in Step 10
 - `${CLAUDE_PLUGIN_ROOT}/references/writing/worldbuilding-method.md`, the category structure and profile format of the worldbuilding sheet used in Steps 3 and 7
 
 ---
@@ -489,7 +487,7 @@ This skill implements the pipeline documented in the writing wiki. Read these no
 
 - The 1.25x inflation in Step 4 is a systematic correction for model undershooting. Do not remove it without testing on real output.
 - The word "implement" in Steps 9 and 13 is critical. "Rewrite" instructs the model to start from scratch. "Implement" keeps changes targeted.
-- Steps 1-3 are selection tasks, use cheaper, faster models. Steps 5-7, 10, 11, 13 require full-capability models.
+- Steps 1-4 are selection tasks and a small, fast model is enough. Steps 5-13 want a strong model: a strong drafting model for 10 and 13, a strong reasoning model for 8 and 11. A skill runs in one session, so changing model per step means handing that step to a sub-agent. If you do not, run every step on the session's model.
 - Recommended cadence: generate 2-3 chapters, stop and edit those chapters, update the outline for the next set, then generate. Bulk-generating the whole book in one pass produces a worse draft.
-- The the `de-sloppifier` skill skill is a separate pass intended for post-draft cleanup. This pipeline intentionally omits deep line editing.
+- The `de-sloppifier` skill is a separate pass intended for post-draft cleanup. This pipeline intentionally omits deep line editing.
 - On first run, test one chapter end-to-end before committing to a full book run.

@@ -53,7 +53,7 @@ Automation 4 (the outline) is what this note covers. Automations 1-3 produce the
 
 1. **Emotional Check:** "Analyze this dossier for theme cohesion and emotional payoff quality. Identify the primary and secondary themes, then list any major moment where the theme should show up but currently doesn't or feels weak." Produces an improvement plan.
 
-2. **Character Name Check:** Runs the dossier against a list of AI-common names to avoid (Marcus, Sarah, Chen, Elara, Lyra, Nora, Aara, Vesper, Blackwood, etc. — see `${CLAUDE_PLUGIN_ROOT}/references/writing/banned-words.md`). Proposes three alternatives for any flagged name; each alternative must fit character culture/setting/social status, be memorable but not melodramatic, and not appear on the banned list. Explicitly exempts names the author provided in the brain dump.
+2. **Character Name Check:** Runs the dossier against the names models reach for by default (see the stock-names family in `${CLAUDE_PLUGIN_ROOT}/references/writing/banned-words.md`). Proposes three alternatives for any flagged name; each alternative must fit character culture/setting/social status, be memorable but not melodramatic, and not be another stock name. Explicitly exempts names the author provided in the brain dump.
 
 3. **Dossier Rewrite 1:** Implements both the emotional check and name check suggestions. Cheap model — it is implementing a plan, not inventing.
 
@@ -180,7 +180,3 @@ The simple version uses Claude Projects (one project per step). No automation, n
 
 - `${CLAUDE_PLUGIN_ROOT}/references/writing/chapter-generation-pipeline.md` — downstream execution; the outline is the primary input
 - `${CLAUDE_PLUGIN_ROOT}/references/writing/worldbuilding-method.md` — automation 3; feeds into the outline
-- **story hacker prompts** — the raw prompt library this system runs
-- **jason structure extraction** — the upstream analysis step; reverse-engineers a comp title into a structure skeleton that becomes the outline template
-- **story structure frameworks** — which structural framework (BS2, Hero's Journey, Seven-Point, etc.) to choose before building the plot template
-- **character arcs** — arc endpoints must be defined before the chapter-by-chapter breakdown

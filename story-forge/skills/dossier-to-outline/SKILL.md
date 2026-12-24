@@ -19,8 +19,9 @@ If the user asks for only one of the three documents, send them to that skill di
 # Dependency Check (REQUIRED FIRST STEP)
 
 **Required input:** a story dossier produced by the `braindump-to-dossier` skill. The dossier must
-include at minimum: log line, synopsis, character list with roles, worldbuilding element list, and key
-outline moments (opening image, inciting incident, midpoint, climax, closing image).
+include at minimum: a premise (with its logline), a character list with roles, a worldbuilding element
+list, and an outline plan. If the plan does not name an opening image, inciting incident, midpoint, climax
+or closing image, propose the missing ones and ask; do not stop for them.
 
 If the dossier is missing or incomplete, STOP here and say:
 
@@ -61,8 +62,7 @@ Invoke the **outline-generator** skill with the dossier, character bible, worldb
 notes, and any plot template, tropes or themes doc the author supplied. It carries the 6-dimension
 emotional audit, the anchored scene sliders, and the outline logic check.
 
-When it finishes, save its final outline as `[project-name]-outline.md` in the project directory (it
-may propose a `drafts/` filename; this pipeline expects the name above).
+**Output:** `[project-name]-outline.md` in the project directory. Confirm it exists before continuing.
 
 ## Step 4: Chapter contract pass
 
@@ -99,18 +99,14 @@ one, at the climax), and read the Cost column top to bottom on its own. If that 
 story of escalating loss, the middle will hold. If it reads as a list of minor inconveniences, the
 book sags and no amount of drafting skill will save it.
 
-**Format:**
+**Format:** add these four lines under the chapter's existing Humor slider line. Leave the heading, the
+summary, the levels and the sliders as they are.
 
 ```
-#### Chapter [N]: [Title or working description]
-[~100-word paragraph with specific details]
-
-**Viewpoint:** [character name]
-**Wants:** [concrete objective this chapter]
-**Opposition:** [who or what blocks it, and what THEY want]
-**Outcome:** [yes-but | no-and | yes | no]
-**Cost:** [what is lost, spent, or foreclosed]
-**Sliders:** Tension [X] | Dread [X] | Emotional Intimacy [X] | Relationship Tension [X] | Pacing Energy [X] | Humor [X]
+* **Wants:** [concrete objective this chapter]
+* **Opposition:** [who or what blocks it, and what THEY want]
+* **Outcome:** [yes-but | no-and | yes | no]
+* **Cost:** [what is lost, spent, or foreclosed]
 ```
 
 ---

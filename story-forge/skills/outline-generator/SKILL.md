@@ -35,8 +35,8 @@ genre-correct, it is not required to produce an outline. Each chapter in the tem
 
 **If the dossier, character sheet or worldbuilding sheet is missing, STOP. Report plainly:**
 
-> "This skill needs [missing item]. Build it first by running `dossier-to-characters` or `dossier-to-worldbuilding`, or provide the
-> file directly."
+> "This skill needs [missing item]. Build it first by running `braindump-to-dossier` (dossier), `dossier-to-characters`
+> (character sheet) or `dossier-to-worldbuilding` (worldbuilding sheet), or provide the file directly."
 
 **A missing plot template is NOT a stop — but it IS a degradation, and you must handle it explicitly.**
 
@@ -61,7 +61,7 @@ If all inputs are present, confirm it briefly and proceed.
 
 ## System Posture (All Steps)
 
-Apply this framing to every step: "This is a complex task. You are not allowed to perform at a mediocre level. You are an expert developmental editor and plot assistant."
+Apply this framing to every step: "You are an experienced developmental editor and plot assistant."
 
 ---
 
@@ -266,7 +266,7 @@ Measures the presence and weight of humor, lightness, or comic energy in the sce
 
 ## Step 6: Logic Check
 
-**System posture:** "You are performing a rigorous LOGIC CHECK on a generated novel outline. Your job is to ensure it is 100% consistent, plausible, and logical, as well as consistent with the story dossier, author notes, plot template, character sheet, and worldbuilding sheet. You are not allowed to be mediocre."
+**System posture:** "You are performing a rigorous LOGIC CHECK on a generated novel outline. Your job is to ensure it is 100% consistent, plausible, and logical, as well as consistent with the story dossier, author notes, plot template, character sheet, and worldbuilding sheet."
 
 **Purpose:** Catch contradictions, logic failures, premature reveals, and slider inconsistencies before they get buried in prose. Output is an improvement plan only; do not rewrite in this step.
 
@@ -308,7 +308,7 @@ See `${CLAUDE_PLUGIN_ROOT}/references/writing/plot-coherence.md` for the craft t
 
 ## Step 7: Rewrite 2 (Implement Logic Check): Final Outline
 
-**Purpose:** Apply the Step 6 findings. Cheap model task. This step produces the finished outline.
+**Purpose:** Apply the Step 6 findings. A small, fast model is enough. This step produces the finished outline.
 
 **Prompt:**
 
@@ -331,7 +331,7 @@ The formatting for each chapter should look like this:
 * **Humor Slider:** [NUMBER]/10, [copied verbatim unless otherwise specified]
 ```
 
-After Rewrite 2 is complete, write the final outline to a file in the project folder (e.g., `drafts/[project-name]-Outline-v1-[YYYY-MM-DD].md`) with this structure:
+After Rewrite 2 is complete, write the final outline to `[project-name]-outline.md` in the project directory (the name the rest of the pipeline looks for) with this structure:
 
 ```
 # Outline Overview
@@ -342,6 +342,12 @@ After Rewrite 2 is complete, write the final outline to a file in the project fo
 
 [The complete chapter-by-chapter outline from Rewrite 2]
 ```
+
+---
+
+## Next: the chapter contract
+
+This outline scores how each chapter feels. It does not say what is at stake. `outline-to-chapters` also needs four lines per chapter: Wants, Opposition, Outcome and Cost. `dossier-to-outline` adds them (its Step 4). If you ran this skill on its own, run that pass before drafting, or tell the user that the drafting skill will propose the four lines itself.
 
 ---
 
@@ -364,8 +370,8 @@ Read these when working, not as reference only:
 
 - `${CLAUDE_PLUGIN_ROOT}/references/writing/outlining-method.md`: the five-automation chain this skill belongs to; full rationale and design decisions for each step
 - `${CLAUDE_PLUGIN_ROOT}/references/writing/plot-coherence.md`: the six logic-check categories and the craft theory behind what a coherent plot actually requires
-- `${CLAUDE_PLUGIN_ROOT}/references/writing/anti-slop.md`: slop patterns that emerge even at the outline-summary level; apply the banned-words constraint to summary text if it reads generic
-- `${CLAUDE_PLUGIN_ROOT}/references/writing/banned-words.md`: the hard prohibited-words list; feed as a constraint block at Step 2 if outline prose is reading like AI output
+- `${CLAUDE_PLUGIN_ROOT}/references/writing/anti-slop.md`: slop patterns that emerge even at the outline-summary level; check the summary text if it reads generic
+- `${CLAUDE_PLUGIN_ROOT}/references/writing/banned-words.md`: candidate word and phrase families; check the summaries against it if they read like AI output
 - `${CLAUDE_PLUGIN_ROOT}/references/writing/voice-matching.md`: relevant if the author has an established voice that should carry through even the short 2-3 sentence summaries
 - `${CLAUDE_PLUGIN_ROOT}/references/writing/character-system.md`: character slider baselines feed into the Emotional Check and Logic Check; know what behavior is "in character" before flagging inconsistencies
 
@@ -380,4 +386,4 @@ After each outline session, log:
 - Any slider anchor description that proved ambiguous in practice
 - Any step where the model resisted implementing plan changes accurately
 
-Track changes in a `CHANGELOG.md` in this directory. Promote recurring gaps to the audit criteria above if confirmed across two or more sessions.
+Promote recurring gaps to the audit criteria above if confirmed across two or more sessions.

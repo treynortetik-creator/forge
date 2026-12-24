@@ -34,7 +34,7 @@ python3 ${CLAUDE_PLUGIN_ROOT}/skills/book-summarizer/scripts/parse_chapters.py \
   --output /tmp/chapters.json
 ```
 
-Replace `/path/to/story-forge` with the actual story-forge directory path. The script auto-detects the split strategy (Markdown H1, HTML `<h1>`, or bare "Chapter N" headings). To force a strategy, add `--strategy markdown|html|bare`.
+The script auto-detects the split strategy (Markdown H1, HTML `<h1>`, or bare "Chapter N" headings). To force a strategy, add `--strategy markdown|html|bare`.
 
 Read `/tmp/chapters.json` and confirm the chapter count aloud before proceeding. If the count looks wrong (e.g., 1 chapter for a 20-chapter book), try `--strategy` override and re-run.
 
@@ -131,7 +131,7 @@ Write this to a file in the same directory as the manuscript, named `[manuscript
 
 The output from this skill feeds directly into marketing workflows. Keep the analysis tight and grounded:
 
-- Never use banned vocabulary during any prose you write for the output (see `${CLAUDE_PLUGIN_ROOT}/references/writing/banned-words.md` for the full list).
+- Keep your own wording plain. `${CLAUDE_PLUGIN_ROOT}/references/writing/banned-words.md` lists the word families to watch for.
 - The quotes section is the highest-value output for the marketing pipeline. If a passage is only "okay," flag it as such rather than forcing a weak pick into the top 3.
 - Tropes are descriptive tools, not judgments. Name them plainly (e.g., "enemies-to-lovers tension", "mentor figure introduction").
 - If a chapter is very short (under 300 words, likely a prologue or interlude), note the word count in the Summary field and adjust the sentence count proportionally.
@@ -142,7 +142,7 @@ For anti-slop discipline in the analysis prose itself, see `${CLAUDE_PLUGIN_ROOT
 
 ## Iteration Notes
 
-This skill replaces the n8n "Book to Summary+" workflow (GPT-5-Mini via OpenRouter, Google Drive input, Google Docs output). Claude runs the analysis natively. The six-section structure, the exact field definitions, and the output Markdown format are preserved from the original automation.
+This skill replaces the n8n "Book to Summary+" workflow (Google Drive input, Google Docs output). Claude runs the analysis natively. The six-section structure, the exact field definitions, and the output Markdown format are preserved from the original automation.
 
 If the user wants to process a Google Doc manuscript directly, they will need to export it to HTML or Markdown first (Google Docs: File > Download > HTML or Markdown). The parse_chapters.py `--strategy html` flag handles Google Docs HTML export directly.
 

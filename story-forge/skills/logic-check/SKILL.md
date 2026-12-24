@@ -18,6 +18,8 @@ This skill requires two inputs:
 
 2. **The story bible or outline.** Produced by the `dossier-to-outline` skill (dossier + character sheet + worldbuilding sheet + outline). If the user has not provided it, stop and say: "This skill needs the story bible (dossier, character sheet, worldbuilding, and outline). Build it first by running the `dossier-to-outline` skill, or paste the relevant bible sections here."
 
+**For a short story, the short-story dossier and the scene outline are the bible.** Do not ask for a character sheet or worldbuilding sheet: short fiction has none in this pipeline. If only one of the two exists, use it and say in the report what could not be checked.
+
 Do not proceed past this block until both inputs are confirmed. List any missing prereq plainly before stopping.
 
 ---
@@ -27,6 +29,7 @@ Do not proceed past this block until both inputs are confirmed. List any missing
 Before running the audit, identify what you are checking. The criteria differ by document:
 
 - **Dossier or outline:** run the Full Six-Category Audit (below).
+- **Short story draft:** run the Full Six-Category Audit, then Chronology Check B. Read "previous chapter" as the earlier scenes and "full outline" as the scene outline.
 - **Scene brief or chapter draft:** run the Full Six-Category Audit and then add the Chapter Chronology Layer (below).
 
 When in doubt, run both layers.
@@ -35,13 +38,7 @@ When in doubt, run both layers.
 
 ## Step 1: Audit Pass
 
-Read the draft against the story bible. Before writing the report, run an internal scratchpad pass using the directive below. Output only the final structured report, not the scratchpad.
-
-### Scratchpad Directive
-
-> Before writing the final audit, work through each section systematically: identify the core premise; list all characters and their stated roles and capabilities; list all worldbuilding rules and elements; check each audit category in order; note contradictions, implausibilities, and logic gaps; think through what specifically breaks and how it could be fixed. The final output contains only the structured audit report, not this working scratch.
-
-This directive is especially important with thinking-capable models. It forces sequential reasoning instead of pattern-matching to surface plausibility issues.
+Read the draft against the story bible, then work through the six categories in order. Output only the structured report.
 
 ---
 
@@ -60,14 +57,14 @@ Run all six on every document. Adjust phrasing to match the document type (repla
 - Do relationships and motivations align with the premise?
 - Are power levels, social positions, and abilities plausible in this world?
 
-See the character-system wiki note for how character slider baselines establish what behavior counts as consistent. Those baselines are what this category validates against.
+See `${CLAUDE_PLUGIN_ROOT}/references/writing/character-system.md` for how character slider baselines establish what behavior counts as consistent. Those baselines are what this category validates against.
 
 ### 3. Worldbuilding Coherence
 - Do world elements support and enable the premise?
 - Are there conflicting world rules stated in different sections?
 - Do geography, technology level, social structure, and magic or tech rules work together logically?
 
-See the worldbuilding-consistency wiki note for the iceberg principle and cause-and-effect systems this category enforces.
+See `${CLAUDE_PLUGIN_ROOT}/references/writing/worldbuilding-consistency.md` for the iceberg principle and cause-and-effect systems this category enforces.
 
 ### 4. Plot Setup Plausibility
 - Are there logistical impossibilities given the premise?
@@ -75,7 +72,7 @@ See the worldbuilding-consistency wiki note for the iceberg principle and cause-
 - Does the antagonist's power and position make sense relative to the protagonist's starting point?
 - Is the inciting incident plausible given the world and characters?
 
-Note on antagonist agency: an antagonist who forgets to act between scenes is a coherence break. The antagonist must have a credible off-page plan throughout (see the antagonist-craft wiki note).
+Note on antagonist agency: an antagonist who forgets to act between scenes is a coherence break. The antagonist must have a credible off-page plan throughout (see `${CLAUDE_PLUGIN_ROOT}/references/writing/antagonist-craft.md`).
 
 ### 5. Early-Stage Convenience Flags
 - Does the premise rely on unlikely coincidences without justification? Coincidence is tolerable when it creates a problem for the protagonist; it reads as cheating when it solves one.
@@ -129,6 +126,12 @@ Run this additional layer when auditing a scene brief or chapter draft. Check ag
 
 ---
 
+## Save the Report
+
+Write the report to `[slug]-logic-audit.md` in the project directory, beside the draft, and show the findings to the user. Put the ones that break the story first. The audit never edits the draft.
+
+---
+
 ## Step 2: Implementation Pass
 
 After the audit report is reviewed and approved, run the implementation pass. Provide the model with the original document and the improvement plan, and use this instruction:
@@ -146,13 +149,13 @@ The word "implement" is deliberate. "Rewrite" triggers the model to start from s
 - After outlining: a third pass before first-draft generation catches contradictions introduced during outlining.
 - After each chapter draft: the chapter-level version checks continuity with all prior chapters.
 
-For scaling the same six audit categories to a full completed manuscript in a single pass, see the long-context-novel-writing wiki note.
+For scaling the same six audit categories to a full completed manuscript in a single pass, give the model the full text and the full bible, and ask for findings by chapter.
 
 ---
 
 ## Model Selection
 
-This task requires a reasoning-capable model. A fast cheap model will miss subtle plausibility issues that need if-then chains across the full document. Use Claude Opus or Gemini 2.5 Pro. The cost is justified when run once per dossier or once per chapter.
+This task requires a reasoning-capable model. A fast cheap model will miss subtle plausibility issues that need if-then chains across the full document. Use the strongest reasoning model available. The cost is justified when run once per dossier or once per chapter.
 
 ---
 

@@ -81,7 +81,7 @@ Produce:
 
 Write the scene prose from the brief. Target the word budget from the outline.
 
-**System prompt to use:** "This is a complex task and requires your full faculties. You are not allowed to be mediocre. You are an expert short-fiction author who understands compression."
+**System prompt to use:** "You are an experienced short-fiction author who understands compression."
 
 **Mandatory writing constraints (all non-negotiable):**
 
@@ -93,16 +93,17 @@ Write the scene prose from the brief. Target the word budget from the outline.
 - **Payload first line.** Scene 1 only: use the payload first line from the opening spec verbatim. Do not improve it here.
 - **Last line.** Final scene only: use the last line from the ending spec verbatim. Do not improve it here.
 - **Voice spec anchor.** When a voice spec is present: match sentence rhythm, vocabulary tier, dialogue handling, and POV distance to the style sheet. Feed the style sheet as context before drafting each scene.
-- **No em dashes.** Use commas or periods instead. No exceptions.
-- **No banned words.** Feed `${CLAUDE_PLUGIN_ROOT}/references/writing/banned-words.md` as a `<prohibited_words>` block before drafting each scene.
-- **No metaphors** unless they operate at compression level: one concrete image doing two structural jobs simultaneously.
+- **Em dashes at the voice spec's rate.** If there is no spec, or it shows none, use commas or periods instead.
+- **AI-tell families.** Avoid the families in `${CLAUDE_PLUGIN_ROOT}/references/writing/banned-words.md` by default. Use one when it is literal, in the voice spec, or in a character's mouth.
+- **Figures: at most one per beat,** concrete, and best when one image does two jobs at once. If the voice spec uses none, use none.
+- **A feeling may be named plainly.** Do not route every emotion through the chest, breath, stomach or jaw.
 - **Dialogue advances action.** Every dialogue beat moves plot or reveals character. No stalling, no pleasantries. Apply the Ping Pong drill: strip the exchange to spoken lines only and read them for forward momentum.
 - **No repeated sentence openers.** Do not start two consecutive sentences with the same word.
-- **Vary sentence and paragraph length.** Short-fiction prose requires burstiness: a healthy mix of short, medium, and long sentences rising and falling with emotional trajectory. Flat sentence-length variance is an AI tell.
+- **Vary sentence and paragraph length.** Vary sentence length with the emotional beat.
 - **Scene breaks:** centered `***`
-- **Draft-Time Doctrine (write like the edit).** Apply the 13 rules and banned families below while drafting each scene; they exist so the draft never contains what an edit would cut.
+- **Draft-Time Doctrine (write like the edit).** Apply the 13 rules below while drafting each scene, so the draft never contains what an edit would cut. They are defaults: a voice spec that contradicts one wins.
 
-**Draft-Time Doctrine, the 13 rules** (extracted from a 131-edit author hand-pass, 2026-07-18):
+**Draft-Time Doctrine, the 13 rules** (from one author's hand edit):
 
 1. Never narrate the narration (no "the truest thing," no explaining why the telling matters, no restating a beat that landed).
 2. One figure per beat; no cute similes; a plain verb beats a simile that outweighs its noun.
@@ -118,7 +119,7 @@ Write the scene prose from the brief. Target the word budget from the outline.
 12. Order beats in performance chronology, the order the room experiences them.
 13. No emotional summary after the emotion already landed.
 
-**Banned families** (in addition to `${CLAUDE_PLUGIN_ROOT}/references/writing/banned-words.md`). ⚠️ *These are one manuscript's idiom bans, kept as a worked example of the KIND of family to ban — replace them with your own book's tics:* the word "ledger" and any order/counting meta-narration (a character counting concrete real objects is exempt); emotion sitting/settling in the chest + "cold" as an emotion descriptor (physical cold exempt); "held breath" as emotional shorthand; generic "coat" as default garment (name the specific garment or cut it; plot/character garments exempt); in multi-POV work, each narrator's exclusive idiom families stay in their own scenes.
+**Tics of this story.** If the author has a list of words or devices to avoid here, apply it too. In multi-POV work, keep each narrator's own idioms in their own scenes. Do not borrow another book's list.
 
 ---
 
@@ -132,7 +133,7 @@ Check for:
 3. Is the try/fail beat (yes-but or no-and) clearly present?
 4. Are any Chekhov's Gun plants or payoffs for this scene present and placed correctly?
 5. For dark-comedy and crime: did both registers operate simultaneously?
-6. Any em dashes or banned words in this scene's prose?
+6. Any em dashes above the voice spec's rate, or clusters from one AI-tell family?
 
 If any check fails, implement the targeted fix before advancing to the next scene.
 
@@ -168,9 +169,8 @@ Report to the user:
 
 These apply across all generation in this skill:
 
-- No em dashes in any prose or skill text. Convert any to commas or periods.
-- No banned words. Feed the list as `<prohibited_words>` before every scene.
-- No negative parallelism.
+- Em dashes and AI-tell families: as in Scene Step B.
+- No reversal formulas ("not X but Y") by reflex.
 - No rule-of-three padding.
 - Register lock is non-negotiable for dark-comedy and deadpan narration. The moment the narrator winks at the camera, the tonal effect is destroyed.
 - The payload first line and last line are used verbatim from the outline spec. Do not improve them during the draft stage. If they need revision, revise the outline, then return here.
@@ -185,7 +185,7 @@ These apply across all generation in this skill:
 - the Wulf Moon method: the heart's desire on the first page (Scene 1), the magic sword deployment at the climax, the escalation engine for try/fail beats (things get worse)
 - `${CLAUDE_PLUGIN_ROOT}/references/writing/dark-comedy-crime-craft.md`: the register-lock requirement, the deadpan narration mechanism, the fused-register principle (both jobs simultaneously), Highsmith's equal-pitch principle, the Puchner elision-of-reaction rule (leave the reaction out)
 - `${CLAUDE_PLUGIN_ROOT}/references/writing/voice-matching.md`: the voice spec the drafting step consumes; the forensic fingerprint and 13-dimension style sheet that govern sentence rhythm and vocabulary tier
-- `${CLAUDE_PLUGIN_ROOT}/references/writing/anti-slop.md` and `${CLAUDE_PLUGIN_ROOT}/references/writing/banned-words.md`: the constraint-prompting layer; the em-dash ban; the prohibited vocabulary list
+- `${CLAUDE_PLUGIN_ROOT}/references/writing/anti-slop.md` and `${CLAUDE_PLUGIN_ROOT}/references/writing/banned-words.md`: the constraint-prompting layer; candidate word and phrase families
 - `${CLAUDE_PLUGIN_ROOT}/references/writing/dialogue-beats-vs-tags.md`: the Ping Pong dialogue drill; when action beats replace dialogue tags; the said/asked default
 
 ---
@@ -201,9 +201,9 @@ These apply across all generation in this skill:
 
 ## Iteration Notes (Living Skill)
 
-After each run, log patterns in `CHANGELOG.md` in this directory:
+After each run, tell the user about any of these, so a repeat can become a change to this skill:
 
 - Any scene where the enter-late principle and the word budget were in tension: note what was cut and whether the scene suffered.
 - Any scene where the register broke under the pressure of dark content: note what caused the break and what restored it.
 - Any Chekhov's Gun plant missed during drafting and caught only in assembly: note the plant and scene.
-- Any em-dash or banned-word slips in the final prose: the skill must model what the pipeline teaches.
+- Any AI-tell family that kept coming back in the drafts.

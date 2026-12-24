@@ -120,9 +120,6 @@ If 5 and 6 hold, the motivation structure is load-bearing.
 
 ## Related
 
-- **character arcs** — how Ghost/Lie/Want/Need map onto structural story beats; the arc types
 - `${CLAUDE_PLUGIN_ROOT}/references/writing/character-system.md` — the character bible format; slider rubric; how motivation integrates with MBTI/Enneagram fields
-- **archetypes** — how Enneagram type predetermines the Lie a character is prone to
 - `${CLAUDE_PLUGIN_ROOT}/references/writing/antagonist-craft.md` — applying this same Ghost→Wound→Lie→Weakness structure to antagonists and villains
 - `${CLAUDE_PLUGIN_ROOT}/references/writing/scene-structure.md` — the 3 M's (Mindset/Motivation/Mood) in per-scene application
-- **story hacker prompts** — advanced character prompt uses motivation fields as inputs

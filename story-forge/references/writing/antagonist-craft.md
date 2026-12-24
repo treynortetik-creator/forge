@@ -142,9 +142,5 @@ A powerful antagonist forces the protagonist to *grow* to meet them. The Story G
 ## Related
 
 - `${CLAUDE_PLUGIN_ROOT}/references/writing/character-motivation.md` — the Ghost→Wound→Lie→Weakness structure applied to antagonists
-- **archetypes** — the Shadow archetype; Riso's unhealthy Enneagram levels for villain psychology
-- **character arcs** — how arc type (positive, negative, flat) defines the protagonist-antagonist relationship
-- **ensemble and relationships** — proxy antagonists as ensemble members; adversary type distribution across a cast
 - `${CLAUDE_PLUGIN_ROOT}/references/writing/scene-structure.md` — antagonist agency in scene-level conflict design
-- **story grid** — antagonist formidability as driver of protagonist growth; forces of antagonism framework
 - `${CLAUDE_PLUGIN_ROOT}/references/writing/plot-coherence.md` — tracking antagonist's off-page plan across the manuscript

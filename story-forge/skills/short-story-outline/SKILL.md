@@ -170,13 +170,13 @@ Wait for confirmation before advancing.
 
 These apply across all generation in this skill:
 
-- No em dashes in any output. Convert any to commas, colons, or periods.
+- No em dashes in the outline text. The first and last lines are story prose: use them there only at the voice spec's rate.
 - No negative parallelism.
 - No rule-of-three padding.
 - The payload first line is actual prose, not a description of what the line will do. Write the line.
 - The last line is actual prose, not a description of what the line will do. Write the line.
 - Scene "what happens" descriptions are specific: character names, concrete actions, no vague allusions.
-- No banned words (see `${CLAUDE_PLUGIN_ROOT}/references/writing/banned-words.md`). Feed the list as a `<prohibited_words>` constraint at every generation step.
+- Keep the wording plain. Check it against the candidate families in `${CLAUDE_PLUGIN_ROOT}/references/writing/banned-words.md`; they are places to look, not a ban.
 
 ---
 
@@ -193,10 +193,10 @@ These apply across all generation in this skill:
 
 ## Iteration Notes (Living Skill)
 
-After each run, log patterns in `CHANGELOG.md` in this directory:
+After each run, tell the user about any of these, so a repeat can become a change to this skill:
 
 - Any scene where the word budget and the try/fail beat were in tension: if the beat required more space than the budget allowed, note how the conflict was resolved.
 - Any magic sword that could not be planted in Scene 1 without disrupting the enter-late principle: note the structural tension and the solution.
 - Any ending where the retroreading test failed on the first attempt: note what was wrong and what fixed it.
 - Any dark-comedy story where a scene held only one register in the critique: note what the fusing solution was.
-- Any em-dash or banned-word slip in the outline: the skill must model what the pipeline teaches.
+- Any inflated wording that reached the outline.

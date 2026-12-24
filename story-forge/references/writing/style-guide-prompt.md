@@ -71,7 +71,7 @@ formal-ish" is unusable downstream.
 | 9 | Dialogue style | Tag habits, beat usage. Push toward "said"/"asked" plus action beats |
 | 10 | Sentence openings | **Distinctive habits** — sentence-initial And/But/So — and for each, rule it **preserve / eliminate / mix in occasionally.** The verdict is the deliverable, not the observation |
 | 11 | Clause structure | **Stacking vs splitting**, and subordination patterns (*because, although, even though*) |
-| 12 | Punctuation habits | Inventory **commas, semicolons, colons, parentheses, ellipses, question marks, exclamation marks** — then **explicitly forbid em-dashes and name the substitutes** |
+| 12 | Punctuation habits | Inventory **commas, semicolons, colons, parentheses, ellipses, question marks, exclamation marks, em dashes** — with an approximate rate for each the author leans on. Record, do not correct |
 | 13 | Emphasis & cadence | The author's signature moves |
 
 ### Output shape
@@ -85,9 +85,9 @@ written as complete imperative sentences a model can follow without reading the 
 
 ### Two standing constraints
 
-- **Punctuation: forbid em-dashes explicitly and name the substitutes** (comma, period, parenthesis,
-  colon). Em-dash density is among the most recognisable machine tells, and a style sheet that stays
-  silent on it will faithfully reproduce whatever the samples happened to do.
+- **Punctuation: state the em-dash rate outright**, even when it is zero, and name what the author uses
+  instead. A drafting model overuses the dash when the sheet is silent. A sheet that forbids what the
+  samples do is no longer the author's voice.
 - **Dialogue: push toward "said" and "asked" plus action beats**, and toward varied sentence openings.
   These are the two places a style sheet most often licenses bad habits by describing them neutrally.
 

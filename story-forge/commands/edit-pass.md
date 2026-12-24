@@ -24,10 +24,10 @@ Confirm `$ARGUMENTS` points to a readable file. If the path is missing or unread
 Before running either skill, check for the story bible. The logic-check skill requires it. Run:
 
 ```bash
-ls *.md story-bible/ 2>/dev/null   # dossier, character sheet, worldbuilding sheet, outline
+ls *.md story-bible/ 2>/dev/null   # dossier, character sheet, worldbuilding sheet, outline (short story: dossier, scene outline)
 ```
 
-Look in the PROJECT directory for the story bible that `dossier-to-outline` writes there: dossier, character sheet, worldbuilding sheet, and outline. It is not stored inside the plugin. If no story bible exists, note it now. Do not stop the chain yet. The de-sloppifier runs without it. You will stop at Step 3 instead if it is still missing.
+Look in the PROJECT directory for the story bible that `dossier-to-outline` writes there: dossier, character sheet, worldbuilding sheet, and outline. For a short story it is the short-story dossier and the scene outline. It is not stored inside the plugin. If no story bible exists, note it now. Do not stop the chain yet. The de-sloppifier runs without it. You will stop at Step 3 instead if it is still missing.
 
 ---
 
@@ -39,7 +39,7 @@ Before any machine editing, ask: does the author have hand-edited passages of th
 2. Reverse-engineer the taste: classify every edit into moves (what gets cut, what gets swapped, what gets added back), note what the author leaves alone, and write the result down as a short doctrine block before proceeding.
 3. The extracted doctrine OVERRIDES the skills' default rules wherever they conflict. The author's hand is the ground truth for this manuscript; the pipeline's job is to apply that taste at scale, not its own.
 
-If no author hand-edits exist, skip this step and proceed with the skills' defaults (which already encode the 13 author-pass edit moves; see the de-sloppifier skill).
+If no author hand-edits exist, skip this step and proceed with the skills' defaults (see the de-sloppifier skill).
 
 ---
 
@@ -47,7 +47,7 @@ If no author hand-edits exist, skip this step and proceed with the skills' defau
 
 Run the de-sloppifier skill on `$ARGUMENTS`.
 
-**Sweep discipline (census, judge, apply).** Any banned-word, banned-family, or repetition sweep inside this step runs in three separate stages: census (flag every instance mechanically, no judgment), judge (rule each hit in its voice context; load-bearing hits survive), apply (implement only the judged edits). Before any vague-word or hedge sweep, tag the PROTECTED class first: deliberate withholds and reveal machinery (a narrator refusing to name a thing the book has not revealed yet is design, not slop). Never run a blind find-and-replace.
+**Sweep discipline (census, judge, apply).** Any word, phrase-family or repetition sweep inside this step runs in three separate stages: census (flag every instance mechanically, no judgment), judge (rule each hit in its voice context; load-bearing hits and protected lines survive), apply (implement only the judged edits). Before any vague-word or hedge sweep, tag the PROTECTED class first: deliberate withholds and reveal machinery (a narrator refusing to name a thing the book has not revealed yet is design, not slop). Never run a blind find-and-replace.
 
 The skill uses `${CLAUDE_PLUGIN_ROOT}/skills/de-sloppifier/scripts/chunk.py` to split the file into chunks of roughly 1500 words on paragraph boundaries, runs all three passes on each chunk in order (Pass 1: pacing and paragraph structure; Pass 2: line editing; Pass 3: slop removal), then reassembles the output. Follow the skill's own chunking instructions exactly.
 
@@ -88,7 +88,8 @@ python3 "${CLAUDE_PLUGIN_ROOT}"/skills/de-sloppifier/scripts/edit_diff.py <origi
 🔴 **Any DELETION finding stops the chain.** A missing citation, quote, cross-reference or number is
 not a style outcome — restore it and re-run. MEANING findings (flipped negation, dropped hedge,
 widened quantifier) need a human decision each; they are often legitimate tightening, and sometimes a
-reversal of what the author actually claimed.
+reversal of what the author actually claimed. An ADDED name or number that the author did not supply is an
+invention: take it out and turn it into a query.
 
 ## Step 4.5: Post-Wave Repeat Scan
 
@@ -107,8 +108,9 @@ Do not skip this on multi-chunk runs. A clean per-chunk edit can still produce a
 After both skills complete, present:
 
 1. The path to the deslopped output file.
-2. The logic-check audit report inline.
-3. A brief summary of the most critical findings from each step (three to five bullets total).
+2. The logic-check audit report: its path, and the findings inline.
+3. The queries for the author from the de-sloppifier.
+4. A brief summary of the most critical findings from each step (three to five bullets total).
 
 If either skill surfaced issues that require another editing cycle before the draft is usable, say so plainly. Do not bury it.
 
@@ -119,4 +121,4 @@ If either skill surfaced issues that require another editing cycle before the dr
 - This command is the orchestration layer only. The real prompts live in the individual skills. Do not reproduce or paraphrase the skill instructions here; invoke the skills by name and follow them.
 - Preserve all filenames and Markdown formatting across steps. Do not rename files beyond the `-deslopped` convention above.
 - If the input file is a full manuscript (multiple chapters), chunk and process each chapter independently through the de-sloppifier before passing the full reassembled output to logic-check.
-- Em dashes are banned. The de-sloppifier removes them in Pass 3. If any survive into the final output, flag them in the summary.
+- Em dashes follow the author's own rate. The de-sloppifier checks density in Pass 3; do not strip them here.

@@ -150,10 +150,6 @@ The ironic ending in dark comedy is not a surprise for its own sake. It resolves
 
 ## Related
 
-- **dark comedy and tonal control**: the foundational note on this mode; joke mechanics, the morality-of-the-joke architecture, the comedy-of-menace tradition, and the Fargo tonal-contrast model are there; this note extends those principles into the crime lane and the short-story form
 - `${CLAUDE_PLUGIN_ROOT}/references/writing/short-story-openings-and-endings.md`: the retroreading test, earned-vs-gimmick twist, and the four ending moves; this note applies them specifically to the ironic crime reversal
 - `${CLAUDE_PLUGIN_ROOT}/references/writing/information-control-and-foreshadowing.md`: misdirection vs. withholding; the fair-play framework; Chekhov's Gun and structural unity
-- **thriller and suspense craft**: the suspense layer of crime fiction; dramatic irony, the lock, and the cat-and-mouse structure are there
 - `${CLAUDE_PLUGIN_ROOT}/references/writing/short-story-form.md`: the compression constraints that make ensemble and multi-beat setups harder in short form; unity-of-effect as the governing principle
-- **point of view**: the POV access contract; unreliable narrator taxonomy; head-hopping rules for ensemble scenes
-- **deep pov and psychic distance**: psychic distance as the instrument for deadpan; pulling back the distance increases the comic effect of incongruity

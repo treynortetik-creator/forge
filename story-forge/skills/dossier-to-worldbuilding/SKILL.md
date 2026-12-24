@@ -46,7 +46,7 @@ second criterion below asks whether this element is consistent with the elements
 and it cannot be answered without that read.
 
 ```
-=<worldbuilding_template>
+<worldbuilding_template>
 [supplied]
 </worldbuilding_template>
 
@@ -62,7 +62,7 @@ and it cannot be answered without that read.
 [supplied]
 </worldbuilding_so_far>
 
-<worldbuilidng_element>
+<worldbuilding_element>
 GENERATED WORLDBUILDING ELEMENT TO CHECK:
 [supplied]
 </worldbuilding_element>
@@ -92,7 +92,7 @@ GENERATED WORLDBUILDING ELEMENT TO CHECK:
 - Is it appropriately developed for its role in the story? 
 - Does it connect to at least one other worldbuilding element in a way that makes the world feel interconnected rather than modular?
 
-10. **Thematic Resonance**
+8. **Thematic Resonance**
 - Does this element reflect or reinforce the story's central themes?
 - Could it serve as a metaphor or lens through which characters explore the story's core questions?
 - Does it feel intentional, or like it was added for color without deeper purpose?
@@ -100,7 +100,7 @@ GENERATED WORLDBUILDING ELEMENT TO CHECK:
 ## OUTPUT FORMAT:
 
 Output a list of anything you might flag and create an improvement plan on how to improve the worldbuilding element, while still making it fit within the story and genre.
-This is a complex task. You are not allowed to perform at a mediocre level. You are performing a rigorous LOGIC CHECK on a generated profile for a worldbuilding element. Your job is to ensure it is **100% consistent, plausible, and logical**, as well as consistent with the Story Dossier, Author Notes, Worldbuilding Template, etc.
+You are performing a rigorous LOGIC CHECK on a generated profile for a worldbuilding element. Your job is to ensure it is **100% consistent, plausible, and logical**, as well as consistent with the Story Dossier, Author Notes, Worldbuilding Template, etc.
 ```
 
 Change list only. Do not rewrite here.
@@ -118,4 +118,4 @@ Implement only the flagged changes. Append to the sheet. Return to Step 1.
 ## Related
 
 `dossier-to-characters` (run first; feed its bible in as context) ·
-`references/writing/worldbuilding-categories.md` (the twelve formats) · `dossier-to-outline`
+`references/writing/worldbuilding-categories.md` (the eleven formats) · `dossier-to-outline`

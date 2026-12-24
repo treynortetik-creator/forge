@@ -1,7 +1,7 @@
 ---
 title: Humanizing AI Prose — Why AI Reads as AI and How to Fix It
 type: concept
-tags: [writing, ai-writing, anti-slop, voice, constraint-prompting, deslop, line-editing, burstiness, perplexity]
+tags: [writing, ai-writing, anti-slop, voice, constraint-prompting, deslop, line-editing]
 created: 2026-06-27
 updated: 2026-07-08
 source:
@@ -24,7 +24,7 @@ status: living
 
 AI prose is recognizable because language models optimize for **high-probability next tokens** — the statistically likely continuation given the training corpus. That optimization process produces text that is polished, correct, and deeply generic. It sounds like the average of everything it has ever read. Human writers make low-probability choices: unexpected words, mid-sentence stops, sentences that fragment where grammar says they shouldn't, rhythm that breaks the pattern right when the pattern gets comfortable. AI, left to itself, does none of that.
 
-The result is what researchers describe as low **perplexity** (predictable word choices) and low **burstiness** (flat sentence-length variance). Both are measurable. Both are fixable. Most humanization work is fixing one or both.
+The result is predictable word choice (often called low **perplexity**) and flat sentence length. Most of the work is fixing one or both.
 
 ---
 
@@ -48,9 +48,9 @@ Human writers use triads selectively, when the number three has emotional or rhe
 
 ### 3. Em-Dash Overuse
 
-The em dash is not wrong — it is a real punctuation tool for sudden shifts, interruptions, and emphasis spikes (see **sentence craft and rhythm**). AI overuses it because RLHF training rewarded complex, multi-clause sentences, and the em dash became the model's preferred mechanism for packaging them. A typical AI-generated page will contain three to six em dashes; a typical human-written literary page contains zero to two.
+The em dash is not wrong — it is a real punctuation tool for sudden shifts, interruptions, and emphasis spikes. AI overuses it because RLHF training rewarded complex, multi-clause sentences, and the em dash became the model's preferred mechanism for packaging them. Usage varies a lot by author and by model, and newer models use fewer, so compare with the author's own pages rather than a universal number.
 
-The `${CLAUDE_PLUGIN_ROOT}/references/writing/anti-slop.md` Desloppifier (Pass 3) removes all em dashes as a target, landing at "a few" after the pass. That is the right calibration: setting the goal to "remove all" counteracts the model's bias enough to hit normal human usage.
+`de-sloppifier` Pass 3 checks the density and follows the author's rate. It does not remove them all: an author who uses the dash would lose it.
 
 The McSweeney's piece "The Em Dash Responds to the AI Allegations" (Greg Mania, 2025) is a useful cultural marker — the satire is funny because the overuse is real.
 
@@ -65,15 +65,15 @@ AI models trained with RLHF internalize an approval-seeking posture. In chat, th
 
 The craft fix is not prompting the AI to "stop being sycophantic." It is prompting it to model what the character would *not* say, what they would leave unsaid, where the conversation would break down.
 
-### 5. Cadence Sameness — Low Burstiness
+### 5. Cadence Sameness
 
-Even when individual sentences are well-crafted, AI output tends toward uniform sentence length and structure across a passage. The model lacks the writerly instinct to break a pattern right before it becomes comfortable. This is what **sentence craft and rhythm** calls burstiness deficit: no shocks, no dramatic shorts, no long accumulations followed by a single-word sentence.
+Even when individual sentences are well-crafted, AI output tends toward uniform sentence length and structure across a passage. The model lacks the writerly instinct to break a pattern right before it becomes comfortable. No shocks, no dramatic shorts, no long accumulations followed by a single-word sentence.
 
-**Burstiness** (the metric): measures variance in sentence length across a passage. High-burstiness text alternates between short bursts and long flowing sequences in response to emotional content. Low-burstiness text holds the same approximate length throughout, regardless of what is happening in the scene.
+(You will see this called "burstiness". The word has several meanings and is not used in this plugin; say sentence-length variety.)
 
-**Perplexity** (the related metric): measures how predictable the vocabulary choices are. Low perplexity = common words in expected combinations. High perplexity = unexpected word choices, lower statistical probability. Human writers naturally produce higher-perplexity text than AI, though paradoxically well-edited human prose sometimes scores low perplexity too (the detector-paradox problem documented in *TechTimes*, June 2026).
+**Perplexity** measures how predictable the vocabulary choices are. Low perplexity = common words in expected combinations. High perplexity = unexpected word choices, lower statistical probability. Human writers naturally produce higher-perplexity text than AI, though paradoxically well-edited human prose sometimes scores low perplexity too (the detector-paradox problem documented in *TechTimes*, June 2026).
 
-The practical fix is described in **sentence craft and rhythm** (section 6) and targeted by Pass 1 of the `${CLAUDE_PLUGIN_ROOT}/references/writing/anti-slop.md` Desloppifier.
+The practical fix is Pass 1 of the `${CLAUDE_PLUGIN_ROOT}/references/writing/anti-slop.md` Desloppifier.
 
 ### 6. Safe Flat Transitions
 
@@ -81,17 +81,17 @@ The practical fix is described in **sentence craft and rhythm** (section 6) and 
 
 Human prose creates connections through juxtaposition, sentence rhythm, and the actual logic of the content. AI creates connections by naming the relationship in a transition word. The fix: delete the transition and look at whether the two sentences actually connect. If they do, they connect without the filler. If they don't, the transition was hiding a structural problem.
 
-### 7. Abstract Emotion Without Physical Grounding
+### 7. Vague or Repeated Emotion
 
 "She felt overwhelmed." "He was overcome with grief." "A wave of something she couldn't name washed over her." These name emotional states without anchoring them in observable, sensory, or physical detail. They are technically telling-not-showing, but the AI-specific version is more mechanical: the model produces the emotional summary because it follows the scene's content logically, not because it makes a craft decision to name rather than show.
 
-The `${CLAUDE_PLUGIN_ROOT}/references/writing/anti-slop.md` Pass 3 flags abstract emotional language for replacement with physical/sensory/observable detail. This connects directly to the deep POV material in **deep pov and psychic distance**.
+**Do not fix this by moving the feeling into the body.** In StoryScope, AI stories carried emotion through the body in 81% of cases against 38% for humans, and named it outright in 8% against 29%. A plainly named feeling is often the human choice. Flag one when it is vague, or when the scene has already shown it, and prefer an action, a line of dialogue, or the plain word.
 
 ### 8. Vocabulary Inflation
 
 Post-2022, a set of words surged in AI usage: *delve, tapestry, pivotal, testament, intricate, vibrant, beacon, underscore, foster, garner, resonate, groundbreaking, nuanced, multifaceted.* These words are not wrong; they are statistically overrepresented in LLM output because they appear in formal writing (which LLMs absorbed heavily) and because models reward apparent sophistication.
 
-The complete catalog is in de-sloppifier's Pass 3 list. The fix at generation time: feed the banned list as a `<prohibited_words>` block in the prompt so the model cannot use them. The fix at editing time: Pass 3 of the desloppifier scans for them and flags for removal.
+The candidate families, with reasons and false-positive risks, are in `${CLAUDE_PLUGIN_ROOT}/references/writing/banned-words.md`. When drafting, pass them as defaults to avoid. When editing, Pass 3 uses them to find places to look, and judges each in context.
 
 ### 9. Structural Sameness — The RLHF Essay Shape
 
@@ -117,7 +117,7 @@ The upstream fix. Instead of correcting AI prose after generation, constrain the
 
 Full technique: `${CLAUDE_PLUGIN_ROOT}/references/writing/voice-matching.md`. The two-step method — (1) feed the model 2,000–5,000 words of your edited fiction and extract a voice fingerprint, (2) convert that fingerprint into a reusable skill — produces a constraint set that routes the model away from generic toward author-specific patterns.
 
-Short-form version from **story hacker prompts**: collect 6,000 words of your prose, run through the style-sheet prompt, get a prose style sheet. Use for quick projects; build the full skill for a series.
+Short form: collect 6,000 words of your prose, run through the style-sheet prompt, get a prose style sheet. Use for quick projects; build the full skill for a series.
 
 The voice skill addresses the root cause. Constraint prompting and multi-pass deslop address what escapes the voice skill.
 
@@ -127,7 +127,7 @@ Constraint prompting specifies **what the model cannot do** rather than just wha
 
 **Constraint 1 — No opener filler, no closing summary.** "Start with the first relevant sentence. End when the content ends." This breaks the RLHF-trained state/explain/summarize shape that produces self-explaining prose.
 
-**Constraint 2 — Sentence length variation; never three sentences of similar length in a row.** This directly targets burstiness deficit. The model must actively vary rather than settle into its cadence.
+**Constraint 2 — Sentence length variation; never three sentences of similar length in a row.** The model must actively vary rather than settle into its cadence.
 
 **Constraint 3 — Every sentence introduces new information.** No sentence that restates, explains, or summarizes what the previous sentence already established. This eliminates the restatement loop and forces forward momentum.
 
@@ -135,9 +135,9 @@ Constraint prompting specifies **what the model cannot do** rather than just wha
 
 Additional fiction-specific constraints:
 - "Characters may not fully articulate what they mean. Leave subtext." (Targets sycophancy bleed-through.)
-- "Vary sentence beginnings. Do not open three consecutive sentences with the same subject." (Targets structural sameness from **sentence craft and rhythm**.)
-- "Use the following prohibited words list." (Feed de-sloppifier's Pass 3 list directly.)
-- "No em dashes." (Targets em-dash overuse during generation rather than requiring a cleanup pass.)
+- "Vary sentence beginnings. Do not open three consecutive sentences with the same subject." (Targets structural sameness.)
+- "Avoid these word families unless the word is literal, in the voice spec, or in a character's mouth." (Feed `${CLAUDE_PLUGIN_ROOT}/references/writing/banned-words.md`.)
+- "Use em dashes at the rate the voice spec shows, or not at all if it shows none."
 
 From CreativIndie's fiction-specific framework: add a **scene checklist constraint** requiring motivation, opposition, conflict, tension, and a cliffhanger element — this prevents AI from completing scenes prematurely and at a comfortable emotional resolution level.
 
@@ -145,7 +145,7 @@ From CreativIndie's fiction-specific framework: add a **scene checklist constrai
 
 The downstream fix. After generation, run the three-pass Desloppifier from `${CLAUDE_PLUGIN_ROOT}/references/writing/anti-slop.md` in sequence:
 
-- **Pass 1** — Sentence and paragraph pacing: targets burstiness deficit, filler transitions, formulaic paragraph architecture
+- **Pass 1** — Sentence and paragraph pacing: targets flat sentence length, filler transitions, formulaic paragraph architecture
 - **Pass 2** — Line editing: targets adverbs, weak dialogue tags, passive voice, clichés, stock emotional idioms, redundancies
 - **Pass 3** — Desloppifier: targets negative parallelisms, rule-of-three abuse, em dashes, collaborative/assistant language, abstract emotion, flat transitions, unearned metaphor
 
@@ -157,7 +157,7 @@ The `${CLAUDE_PLUGIN_ROOT}/references/writing/anti-slop.md` note contains the fu
 
 ## Part 3 — The Detection Caveat
 
-The perplexity/burstiness framework has a known failure mode: polished human writing can score low on both metrics (well-edited prose uses precise, common words in expected combinations). The *TechTimes* report from June 2026 documented AI detectors flagging polished human prose as AI-generated at non-trivial rates — what researchers called the "built-in paradox" of AI detection.
+Detection by predictability and sentence-length scores has a known failure mode: polished human writing can score like a machine on both (well-edited prose uses precise, common words in expected combinations). The *TechTimes* report from June 2026 documented AI detectors flagging polished human prose as AI-generated at non-trivial rates — what researchers called the "built-in paradox" of AI detection.
 
 This matters for humanization work: the goal is not to pass a detector. The goal is to produce prose that reads with the quality and specificity of deliberate human craft. Detector-gaming and quality-writing overlap but are not the same target.
 
@@ -169,18 +169,15 @@ In the `${CLAUDE_PLUGIN_ROOT}/references/writing/chapter-generation-pipeline.md`
 - Voice injection and constraint prompting apply at **Step 10 (First Draft)** — before prose is generated
 - Pass 1 and Pass 2 of the desloppifier apply at **Step 12 (Style Check)**
 - Pass 3 (the core desloppifier) applies at **Step 13 (Rewrite)**
-- The de-sloppifier's Pass 3 list list is fed as a `<prohibited_words>` block at Step 10 (generation) and re-scanned at Step 12 (Style Check)
+- The candidate families in `${CLAUDE_PLUGIN_ROOT}/references/writing/banned-words.md` are passed as defaults to avoid at Step 10 (generation) and checked again at Step 12 (Style Check)
 
 ---
 
 ## Related
 
 - `${CLAUDE_PLUGIN_ROOT}/references/writing/anti-slop.md` — The 7 strategic rules + the full 3-pass Desloppifier implementation; this note is the theory, anti-slop is the mechanic
-- de-sloppifier's Pass 3 list — The prohibited vocabulary catalog; fed as a constraint at generation and scanned at Style Check
+- `${CLAUDE_PLUGIN_ROOT}/references/writing/banned-words.md` — candidate word and phrase families, with reasons and false-positive risks
 - `${CLAUDE_PLUGIN_ROOT}/references/writing/voice-matching.md` — Voice fingerprint extraction and skill creation; the upstream fix that addresses root cause rather than symptoms
-- **sentence craft and rhythm** — Burstiness as a rhythm metric; the diagnostic and structural fixes for flat cadence
-- **story hacker prompts** — The quick-form style-sheet approach; the short path to voice injection
 - `${CLAUDE_PLUGIN_ROOT}/references/writing/chapter-generation-pipeline.md` — The end-to-end pipeline this note's three methods integrate into (Steps 10, 12, 13)
 - `${CLAUDE_PLUGIN_ROOT}/references/writing/self-editing.md` — Browne & King on RUE, dialogue mechanics, and the trust-the-reader posture that anti-slop methods enforce
-- **deep pov and psychic distance** — Physical/sensory grounding as the fix for abstract emotional language (AI tell #7)
 - `${CLAUDE_PLUGIN_ROOT}/references/writing/README.md` — The full writing system map; this note is part of the Style Check / Rewrite cluster
