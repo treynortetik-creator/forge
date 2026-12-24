@@ -68,7 +68,7 @@ Using **the register extracts from Step 1.5** (not the raw samples), generate th
 `Create the Style Sheet` node; the fuller method, including why the two stages exist, is in
 `${CLAUDE_PLUGIN_ROOT}/references/writing/style-guide-prompt.md`:
 
-> You are going to be given writing samples from an author. Draft a prose style sheet giving instructions on how to write like these samples, including small verbatim snippets from the samples as examples. The style sheet is for an LLM to write fiction in the same style. Frame the response as INSTRUCTION (not observation). Rules: (1) base all observations ONLY on the provided samples; (2) describe patterns in general terms AND give specific quoted examples; (3) cover ONLY the 13 elements listed below. Output in Markdown using the exact `# Style Guide` -> `## 1. Narrative Rhythm` structure, each section with the specified sub-bullets (Summary/Key traits, POV distance/Evidence, etc.). For POV, address distance only, not first/third person. For punctuation, explicitly forbid em dashes and name substitutes. End with the do/avoid checklist (complete sentences). Focus on prose style, not characters or plot. Be thorough.
+> You are going to be given writing samples from an author. Draft a prose style sheet giving instructions on how to write like these samples, including small verbatim snippets from the samples as examples. The style sheet is for an LLM to write fiction in the same style. Frame the response as INSTRUCTION (not observation). Rules: (1) base all observations ONLY on the provided samples; (2) describe patterns in general terms AND give specific quoted examples; (3) cover ONLY the 13 elements listed below. Output in Markdown using the exact `# Style Guide` -> `## 1. Narrative Rhythm` structure, each section with the specified sub-bullets (Summary/Key traits, POV distance/Evidence, etc.). For POV, address distance only, not first/third person. For punctuation, record the author's real habits, em dashes included, with an approximate rate. End with the do/avoid checklist (complete sentences). Focus on prose style, not characters or plot. Be thorough.
 
 The 13 dimensions to cover (in order):
 1. Narrative Rhythm
@@ -82,14 +82,14 @@ The 13 dimensions to cover (in order):
 9. Dialogue Style (push "said/asked" and action beats)
 10. Sentence Openings (push variety)
 11. Clause Structure and Complexity
-12. Punctuation Habits (NO em dashes, name the substitute patterns explicitly)
+12. Punctuation Habits (what the author really does, em dashes included: how many a page, and what for)
 13. Emphasis and Cadence Tricks (signature moves)
 
 End with a **Summarized Style Rules checklist**: 8-15 "do" rules + 8-15 "avoid" rules, written as complete sentences.
 
 Two design rules to preserve (from the source):
 - POV covers distance only, so this spec stays modular and reusable across projects with different POV choices
-- The em-dash ban is baked in here at the style layer, reinforcing `${CLAUDE_PLUGIN_ROOT}/references/writing/banned-words.md` and `${CLAUDE_PLUGIN_ROOT}/references/writing/anti-slop.md`
+- Punctuation is recorded, not corrected. If the samples have no em dashes, say so and name what the author uses instead. If they do, give the rate: the drafting and editing skills follow it
 
 ### Step 3, Prose Anchor
 
@@ -128,7 +128,7 @@ Scene types sampled: [list]
 - Load this file into any story-forge drafting skill before generating prose
 - One spec per pen name or distinct series voice
 - Revise after each project as the voice develops
-- Pairs with: `${CLAUDE_PLUGIN_ROOT}/references/writing/banned-words.md` (prohibited vocabulary), `${CLAUDE_PLUGIN_ROOT}/references/writing/anti-slop.md` (deslop pass)
+- Pairs with: `${CLAUDE_PLUGIN_ROOT}/references/writing/banned-words.md` (words and phrases to check, not a ban), `${CLAUDE_PLUGIN_ROOT}/references/writing/anti-slop.md` (deslop pass)
 ```
 
 Write it beside the samples you analysed, in the current working directory.
@@ -145,7 +145,7 @@ Tell the user:
 
 ## Draft-Time Doctrine (Write Like the Edit)
 
-Fold these into every generated style sheet's do/avoid checklist, alongside the sample-derived rules. They come from a 131-edit author hand-pass (2026-07-18) and encode what a line edit would otherwise have to remove. A spec that carries them produces drafts that need less surgery.
+Offer these as defaults for the do/avoid checklist, marked as defaults so they are not mistaken for the author's own habits. **Leave out any that the samples contradict.** They come from one author's hand edit and encode what a line edit would otherwise have to remove.
 
 1. Never narrate the narration (no "the truest thing," no "I want you to understand," no explaining why the telling matters).
 2. One figure per beat; no cute similes; a plain verb beats a simile that outweighs its noun.
@@ -161,7 +161,7 @@ Fold these into every generated style sheet's do/avoid checklist, alongside the 
 12. Order beats in performance chronology, the order the room experiences them.
 13. No emotional summary after the emotion already landed.
 
-**Banned families (state them in dimension 12/13 territory of the sheet).** ⚠️ *Example set from one manuscript — derive your own from the samples:* the word "ledger" and any order/counting meta-narration (concrete counts of real objects are exempt); emotion sitting/settling in the chest + "cold" as an emotion descriptor (physical cold exempt); "held breath" as emotional shorthand; generic "coat" as default garment (name the specific garment or cut it; plot/character garments exempt); in multi-POV work, no cross-voice idiom leakage between narrators.
+**This author's tics and idioms.** From the samples only, list the words, images and constructions the author leans on, and mark each one *keep* or *ration* with them. In multi-POV work, list which idioms belong to which narrator. Do not copy another book's list.
 
 ---
 
@@ -171,7 +171,7 @@ These wiki notes govern how the voice spec is used downstream. Do not copy their
 
 - `${CLAUDE_PLUGIN_ROOT}/references/writing/voice-matching.md`, method and quality rules for this extraction process
 - `${CLAUDE_PLUGIN_ROOT}/references/writing/style-guide-prompt.md`, the 13-dimension instrument this step operationalizes
-- `${CLAUDE_PLUGIN_ROOT}/references/writing/banned-words.md`, the prohibited vocabulary list; pairs with the em-dash ban in dimension 12
+- `${CLAUDE_PLUGIN_ROOT}/references/writing/banned-words.md`, candidate word and phrase families; the voice spec outranks it
 - `${CLAUDE_PLUGIN_ROOT}/references/writing/anti-slop.md`, the 7-rule strategic framework and 3-pass deslop automation; the Style Check step downstream uses this
 - `${CLAUDE_PLUGIN_ROOT}/references/writing/humanizing-ai-prose.md`, root-cause theory for why AI defaults to generic prose; voice injection is one of three methods in that stack
 - `${CLAUDE_PLUGIN_ROOT}/references/writing/chapter-generation-pipeline.md`, the downstream consumer of this spec (First Draft step 10, Style Check step 12)
@@ -183,7 +183,7 @@ These wiki notes govern how the voice spec is used downstream. Do not copy their
 1. No generation without samples. The skill produces nothing if samples are absent or below 2,000 words.
 2. Observations are turned into INSTRUCTIONS in the style sheet, not descriptive notes.
 3. The POV dimension covers distance only. POV person (first/third) is decided at a later pipeline stage.
-4. Em dashes are banned in the output spec and flagged as banned in dimension 12 with explicit substitutes named.
+4. Dimension 12 records the author's real punctuation, em dashes included. The spec never forbids something the samples do.
 5. One spec per pen name or series voice. Do not mix voices from different projects.
 6. The spec is a living document. Note at the bottom of the file when it was last revised and from what samples.
 

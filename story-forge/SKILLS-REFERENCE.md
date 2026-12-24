@@ -1,6 +1,6 @@
 # story-forge Skills Reference
 
-Your book-creation pipeline, rebuilt as a Claude Code plugin from the recovered n8n automations. Seventeen skills plus four chaining commands. Claude runs each skill; small python helpers handle the deterministic glue (chunking, wordcount, file assembly).
+A book-creation pipeline as a Claude Code plugin. Seventeen skills plus four chaining commands. Claude runs each skill; small python helpers handle the deterministic glue (chunking, wordcount, file assembly).
 
 Every consuming skill has a **dependency check**: if it needs a world, a voice, an outline, or a dossier that does not exist yet, it stops and tells you which upstream skill to run first, instead of guessing.
 
@@ -48,11 +48,11 @@ Then hand off to **de-sloppifier** and **logic-check** exactly as in the novel p
 
 ## Editing and QC
 
-**de-sloppifier.** The anti-slop line editor. Runs a three-pass edit on roughly 1,500-word chunks: pacing and rhythm, line-level edits, then AI-pattern removal (kills generic AI tells, cliche, vocabulary inflation, and em-dashes).
-- *Needs:* a drafted chapter or passage. *Produces:* cleaned prose.
+**de-sloppifier.** The line editor. Runs a three-pass edit on roughly 1,500-word chunks: pacing, line edits, then a check for AI patterns. Its lists are places to look, not blocklists. It protects the author's own lines, follows their em-dash rate, and asks the author when a fix needs something the page does not contain.
+- *Needs:* a drafted chapter or passage; a voice spec helps. *Produces:* `-deslopped.md`, plus queries for the author.
 
 **logic-check.** The continuity auditor. Runs a six-category logic check plus chapter-level chronology criteria against your story bible, catching plot holes, timeline breaks, convenience failures, information revealed too early, foreshadowing gaps, and worldbuilding contradictions.
-- *Needs:* a draft (or outline or dossier) and the story bible. *Produces:* an audit report.
+- *Needs:* a draft (or outline or dossier) and the story bible; for a short story, the dossier and scene outline are the bible. *Produces:* `[slug]-logic-audit.md`.
 
 ---
 
@@ -78,7 +78,7 @@ These do not need the pipeline. Each just needs its own input text.
 
 Commands wire skills together so you run a whole stage with one call.
 
-**/story-forge:full-book.** The whole pipeline end to end: voice, then braindump-to-dossier, then dossier-to-outline, then outline-to-chapters, passing artifacts between steps.
+**/story-forge:full-book.** The whole pipeline end to end: voice, braindump-to-dossier, dossier-to-outline, outline-to-chapters, de-sloppifier, logic-check, then clean-export. It stops for you twice: to review the outline, and to choose which audit findings to fix before the final export.
 
 **/story-forge:short-story.** The full short-story pipeline: voice (optional), then short-story-dossier, then short-story-outline, then short-story-draft, then de-sloppifier, then logic-check. Produces one complete 5,000 to 7,000 word story.
 
@@ -110,7 +110,7 @@ require rewriting the text with a model, which for fiction re-slops prose the de
 cleaned. The de-slop + hand-edit pipeline already degrades that signal, and improves the writing
 while doing it.
 
-Runs **last**: braindump → dossier → outline → draft → story-hacker → de-sloppifier → edit-pass →
+Runs **last**: braindump → dossier → outline → draft → de-sloppifier → logic-check → fixes →
 **clean-export**.
 
 ### dossier-to-characters

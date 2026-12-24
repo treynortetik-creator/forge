@@ -55,7 +55,7 @@ Measured: median pitch 234 Hz on the design sample, 209 Hz on clones; spread abo
 - The first cut ran at about 120 wpm overall and was called far too slow.
 - Two approved cuts, both **measured results, not targets**: the product demo (per-line clips) at about 180 wpm on the
   base gaps (188 wpm of pure speech, 165 overall once footage pauses count), and a later one-take explainer at about
-  207 wpm speaking, 201 overall. Pick a starting number, play 30 seconds, and let the owner's ear move it up or down.
+  207 wpm speaking, 201 overall. Start from the profile's `wpm`, play 30 seconds, and let the owner's ear move it up or down.
   "wpm" must say which: speaking pace excludes the pauses between scenes, overall does not.
 - Gaps: the per-line stitch (fallback) uses 0.3 s head, 0.15 s between lines, 0.35 s between scenes and a tail of 0.8
   to 1.0 s; the one-take build uses a 0.45 s scene gap, head 0.8 s and tail 0.8 s. Long tails and 2 s holds mid-film

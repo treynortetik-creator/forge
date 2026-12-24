@@ -18,7 +18,7 @@ You turn a finished song into a cut video. You do not trust your own arithmetic 
 
 Scripts live in `${CLAUDE_PLUGIN_ROOT}/scripts/video/`: `plan_check.py`, `still_prompts.py`, `build_clips.py`, `sync_offset.py`, `chain_join.py`, `post_sweep.py`, `cut.py`, `review_frames.py`, `teasers.py`. They are standard-library Python 3.11+ plus `ffmpeg`/`ffprobe` (and `magick` for PNG captions and end cards), except `sync_offset.py` (numpy) and `chain_join.py` (numpy + OpenCV), which run through `uv run --with numpy [--with opencv-python-headless] python ...`. Every script has `--help`.
 
-> **Video models change weekly.** `scripts/video/data/model-routing.json` holds the routing rules and prices; every entry carries `checked: 2026-10-14`. Treat anything older than a few weeks as a hypothesis: re-read `GET https://openrouter.ai/api/v1/videos/models` (free, no key), and test with a real paid submit before a large run. When the table and the live API disagree, the API wins and you update the table.
+> **Video models change weekly.** `scripts/video/data/model-routing.json` holds the routing rules and prices; every entry carries its own `checked` date (behaviour from 2026-10-14, default model and live-list check from 2026-12-24). Treat anything older than a few weeks as a hypothesis: re-read `GET https://openrouter.ai/api/v1/videos/models` (free, no key), and test with a real paid submit before a large run. When the table and the live API disagree, the API wins and you update the table.
 
 References, read when the step needs them: `references/routing.md` (model per shot type, prices, long clips, refusals, spend), `references/prompt-rules.md`, `references/sync-and-chaining.md`, `references/post.md` (sweeps, crops, grades, text, retiming).
 
@@ -102,12 +102,13 @@ Always dry-run first and show the user the table and the total:
 
 ```bash
 python3 ${CLAUDE_PLUGIN_ROOT}/scripts/video/build_clips.py shot-plan.json --dry-run
+python3 ${CLAUDE_PLUGIN_ROOT}/scripts/video/build_clips.py shot-plan.json --check-models          # free: are the model ids still live?
 python3 ${CLAUDE_PLUGIN_ROOT}/scripts/video/build_clips.py shot-plan.json --max-usd 15            # silent, keyframes only
 python3 ${CLAUDE_PLUGIN_ROOT}/scripts/video/build_clips.py shot-plan.json --max-usd 15 --audio-refs   # sung and audio_ref shots get their audio
 python3 ${CLAUDE_PLUGIN_ROOT}/scripts/video/build_clips.py shot-plan.json --only 03 07 --force        # redo specific shots
 ```
 
-It needs `OPENROUTER_API_KEY` in the environment (never print it, never put it in the plan). Per shot it picks a model (shot `model` override, then the routing rules, then the default), sends the keyframe, polls, downloads to `clips/<id>-<slug>.mp4`, and writes `clips/<id>-<slug>.json` with the job id, model, prompt and cost. It is resumable (existing clips are skipped; `--force` moves the old take to `clips/_old/`), runs 5 workers, and enforces `--max-usd`: it refuses a run whose estimate is over the ceiling and stops submitting if actual spend reaches it. Estimates come from the routing table and are approximate; the sidecar cost is what the API reported.
+It needs `OPENROUTER_API_KEY` in the environment (never print it, never put it in the plan). Per shot it picks a model (shot `model` override, then the routing rules, then the default), sends the keyframe, polls, downloads to `clips/<id>-<slug>.mp4`, and writes `clips/<id>-<slug>.json` with the job id, model, prompt and cost. Before it submits anything it reads the free public model list and stops with a clear message if a chosen model id is gone (`--check-models` runs only that check, no key needed). It is resumable (existing clips are skipped; `--force` moves the old take to `clips/_old/`), runs 5 workers, and enforces `--max-usd`: it refuses a run whose estimate is over the ceiling and stops submitting if actual spend reaches it. Estimates come from the routing table and are approximate; the sidecar cost is what the API reported.
 
 > **Test status:** `build_clips.py` has been tested only against a local mock of the video API, not against live OpenRouter. The routing rules come from live runs with project-specific runners. Before a large run, do one cheap live shot (`--only <id> --max-usd 1`) and check the clip and its sidecar. Check the key's own limit too (`GET https://openrouter.ai/api/v1/key`): it can run out while the account has credit.
 
@@ -117,16 +118,16 @@ A refusal ("may contain real person") prints a hint and costs nothing. Give that
 
 Sung shots, and any shot with an `audio_ref`, can take an audio reference (a slice of the song or a stem, or a file such as a TTS line), but the video provider needs a public https URL for it. With `--audio-refs`, the script temp-uploads each piece (a few seconds of audio) to **uguu.se** (primary) or **litterbox.catbox.moe** (fallback, 1 hour expiry). Anyone with the URL can fetch it until it expires. **It is off by default.** Say this plainly to the user and get a yes before using it, especially for an unreleased song. Without the flag, singing shots are generated silent on the same model (the mouth will not match, and the cut lays the original song over everything anyway). Keyframes are never uploaded; they go inline.
 
-### Routing table (checked 2026-10-14; depth and caveats in `references/routing.md`)
+### Routing table (behaviour checked 2026-10-14, ids and default 2026-12-24; depth and caveats in `references/routing.md`)
 
 | Shot | Model (480p unless noted) | Audio reference | Price |
 |---|---|---|---|
-| sung close-up / medium | HeyGen Video 1 | vocal-stem slice; image + audio both as `input_references` (it rejects `first_frame` plus references) | ~$0.035-0.07/s |
-| sung band wide, hero performance | Hailuo 3 (2K only) | full-mix slice, so hands and drums move to the music | $0.13/s + $0.04/image |
+| sung close-up / medium | HeyGen Video 1 | vocal-stem slice; image + audio both as `input_references` (it rejects `first_frame` plus references) | ~\$0.035/s + \$0.04/image |
+| sung band wide, hero performance | Hailuo 3 (2K only) | full-mix slice, so hands and drums move to the music | \$0.13/s + \$0.04/image |
 | band shot in an instrumental | Hailuo 3 | instruments-only stem mix + "nobody sings, mouths closed" | as above |
-| silent emotional acting (fear, grief) | Hailuo 3 Max | none | $0.05/s |
-| action, state changes, no-face physics | Seedance 2.5 (may refuse photoreal faces as "real person") | none | $0.08-0.10/s |
-| cheap silent shots, simple inserts, photoreal faces | Seedance 1.5 Pro (default) | none | ~$0.012/s |
+| silent emotional acting (fear, grief) | Hailuo 3 Max | none | \$0.05/s |
+| action, state changes, no-face physics | Seedance 2.5 (may refuse photoreal faces as "real person") | none | \$0.08-0.10/s |
+| cheap silent shots, simple inserts | Seedance 2.0 Mini (default since 2026-12-24; not yet tried with a paid run) | none | ~\$0.034/s, computed |
 
 Not routed: HeyGen Avatar IV (exact sync, but a static talking head), Grok Imagine (morphs instead of cutting), Wan 3.0 and Seedance 2.5 long multi-scene clips (cuts land on the beat, but identity drifts after scene 1 and bodies or scale go wrong: at most one scene set per request, about 13 s, or single shots).
 

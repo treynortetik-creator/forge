@@ -154,10 +154,6 @@ The 8-Point Plot maps directly to the backward-design method in **seven point st
 
 ## Related
 
-- **seven point structure**: the 8-Point Plot's lineage; the backward-design method; the reactive-to-proactive pivot maps to Moon's Try/Fail-to-Climax sequence
 - `${CLAUDE_PLUGIN_ROOT}/references/writing/character-motivation.md`: Heart's Desire is the front-loaded form of want/need; the full motivation hierarchy is there
-- **character arcs**: the Magic Sword arc is a specific, compact positive arc; Weiland's Lie/Need/Ghost maps onto Moon's opening problem
 - `${CLAUDE_PLUGIN_ROOT}/references/writing/short-story-form.md`: the formal constraints (word bands, single arc, no subplots) that the 8-Point Plot is designed to fit inside
-- **selling short fiction**: the WotF contest rules, word-count sweet spots, what wins, and Kary English's reading criteria in detail
-- **revision process**: KYD is a short-story revision system; the full multi-pass pyramid is there for novels
 - `${CLAUDE_PLUGIN_ROOT}/references/writing/information-control-and-foreshadowing.md`: the Magic Sword must be planted in the opening; its climactic use is the payoff; Chekhov's Gun is the structural mechanism

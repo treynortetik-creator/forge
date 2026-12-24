@@ -145,6 +145,20 @@ def model_info(routing: dict, model: str) -> dict:
     return routing.get("models", {}).get(model, {})
 
 
+def missing_models(routing: dict, wanted, live_ids) -> list[str]:
+    """One readable line per wanted model id that the live list does not have."""
+    live, out = set(live_ids), []
+    for model in sorted(set(wanted) - live):
+        line = f"{model} is not in OpenRouter's live video-model list"
+        if model in routing.get("retired", {}):
+            line += f". {routing['retired'][model]}"
+        family = sorted(m for m in live if m.split("/")[0] == model.split("/")[0])
+        if family:
+            line += f" Live ids from the same maker: {', '.join(family)}."
+        out.append(line)
+    return out
+
+
 def clip_duration_for(shot: dict, info: dict) -> int:
     """Whole seconds to request: the slot length rounded up, clamped to the model's range."""
     import math

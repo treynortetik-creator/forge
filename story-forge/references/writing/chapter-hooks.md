@@ -105,9 +105,6 @@ If the answer to all four is no, the chapter ends on neutral ground and the read
 
 - **pacing** — hooks and try/fail cycles are the primary macro-pacing engine; see there for the full escalation context
 - `${CLAUDE_PLUGIN_ROOT}/references/writing/scene-structure.md` — the scene's "disaster" endpoint is where hooks live; the sequel's "decision" is often the hook for the next scene
-- **micro tension** — hooks operate at the structural level; micro-tension operates line-by-line within the same scene
-- **story grid** — Story Grid's "obligatory scenes" and "genre conventions" define where the highest-intensity hooks must fall structurally
 - `${CLAUDE_PLUGIN_ROOT}/references/writing/plot-coherence.md` — try/fail cycles must maintain causal logic; plot-coherence audit catches cycles that loop without escalating
 - `${CLAUDE_PLUGIN_ROOT}/references/writing/outlining-method.md` — try/fail cycles should be planned at outline stage so escalation is structural, not retrofitted
 - `${CLAUDE_PLUGIN_ROOT}/references/writing/chapter-generation-pipeline.md` — Step 5 (Plot Scene Brief) is where the try/fail outcome and hook type get specified before drafting
-- **openings and first pages** — the opening chapter's hooks (Weiland's four-hook checklist) are the specialized case of the hook chain described here; agent stop-reading triggers and the five-page test are there

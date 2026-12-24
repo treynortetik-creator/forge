@@ -8,7 +8,7 @@ allowed-tools: [Read, Write, Edit, Bash, Glob, Grep]
 
 **Role:** PRODUCER. Entry point for the story-forge pipeline. Your job is to turn a raw idea into a structured story dossier: a master call sheet cataloging everything the book needs before real development begins. No prose. No chapter-by-chapter outline. Generate, evaluate, and curate a premise, then build the catalog.
 
-**System posture for all steps:** You are an expert developmental editor and story architect. This is a complex task. You are not allowed to perform at a mediocre level. Specificity beats generality every time. Emotional resonance matters as much as internal logic.
+**System posture for all steps:** You are an expert developmental editor and story architect. Specificity beats generality every time. Emotional resonance matters as much as internal logic.
 
 ---
 
@@ -68,7 +68,7 @@ Provide all genre context first (tropes template, plot template), then the brain
   flattening the pitch format is what previously severed that handoff
 - Be numbered and formatted in Markdown
 
-Run this step at high creative temperature. Prioritize variety across the 12: different entry points, different protagonist positions, different conflict angles. Convergence on the "safest" option defeats the purpose. If templates are absent, use built-in knowledge of the likely genre and note this.
+Prioritize variety across the 12: different entry points, different protagonist positions, different conflict angles. Convergence on the "safest" option defeats the purpose. If templates are absent, use built-in knowledge of the likely genre and note this.
 
 ---
 
@@ -78,21 +78,18 @@ Run this step at high creative temperature. Prioritize variety across the 12: di
 `${CLAUDE_PLUGIN_ROOT}/references/writing/hook-rubric.md` — immediate curiosity, clear story promise,
 concrete stakes, distinctive protagonist, concept clarity, marketable angle, forward drive.
 
-**Write the evaluation out before choosing.** 2-4 pros and cons per candidate, the scores, then a 1-2
-paragraph rationale for the winner. Only then emit the winner verbatim. Externalising the reasoning is
-the point — a selection with no visible reasoning is unconstrained. Then evaluate against. Output only the winner, verbatim. No preamble. No analysis.
+**Write the evaluation out before choosing:** two to four pros and cons per candidate, then the seven
+scores. A choice with no visible reasoning is only a preference.
 
-**Evaluation criteria (apply in this order):**
+**Three checks sit on top of the scores:**
 
-1. **Logical soundness.** Does the premise hold together internally? Does cause and effect work, even if the world has magic or technology that breaks real-world rules? A fantasy premise can have impossible physics; it cannot have incoherent internal logic.
+1. **Logic is a gate.** A premise can have impossible physics. It cannot contradict its own rules. Drop any that does.
+2. **Fit with the author's notes breaks ties.** Prefer the premise that keeps more of what the author asked for:
+   named characters, images, themes, and things to avoid.
+3. **Then prefer room for loss and cost.** Between two that are still level, take the one with more to lose built in.
 
-2. **Originality.** Which feels most distinct from typical books in this genre? Tropes are expected, but the setting and premise execution should feel fresh.
-
-3. **Emotional gut-punch potential.** Which setup has the most room for moments that genuinely affect a reader: grief, loss, betrayal, unexpected grace, hard-won joy, catharsis? Prefer premises with built-in asymmetry and cost.
-
-4. **Braindump alignment.** Which best honors what the author said they want this book to be? Explicit braindump elements (a specific character, an image, a theme, a thing to avoid) are the author's IP. Preserve them.
-
-After making the selection: reproduce the text of the chosen premise verbatim. Output only that text. Nothing else.
+**Output:** the scores, a short reason for the choice, then the winning premise reproduced verbatim. Step 3 uses only
+the verbatim premise.
 
 ---
 
@@ -110,9 +107,9 @@ When referencing a named group (a guild, a crew, a unit, a family, an organizati
 
 **Worldbuilding Info.** A complete list of all locations, objects, and other worldbuilding elements this premise requires. One sentence per element describing what it is and its role in the story. Do not over-develop; that is the worldbuilding automation's job. Flag if worldbuilding scope seems at risk of bloating (more than 20-25 elements at dossier stage is a warning sign).
 
-**Synopsis.** Reproduce the chosen premise verbatim. Do not paraphrase, improve, or compress.
+**Synopsis.** Reproduce the chosen premise verbatim, starting with its logline on its own line. Do not paraphrase, improve, or compress.
 
-**Outline Plan.** Describe what the full chapter outline will need to address. Do not write the outline. Think like a developmental editor briefing a ghostwriter: name the structural beats the story requires (inciting incident, midpoint, climax, closing image), flag pacing challenges, identify character arcs to track, note worldbuilding reveals that need sequencing, and flag anything in the premise that creates an outlining difficulty. This section hands off to the `dossier-to-outline` stage.
+**Outline Plan.** Describe what the full chapter outline will need to address. Do not write the outline. Think like a developmental editor briefing a ghostwriter: name the structural beats the story requires (opening image, inciting incident, midpoint, climax, closing image), flag pacing challenges, identify character arcs to track, note worldbuilding reveals that need sequencing, and flag anything in the premise that creates an outlining difficulty. This section hands off to the `dossier-to-outline` stage.
 
 Add other sections if the premise clearly requires them (magic system overview, faction map, timeline framework). Label additions clearly.
 
@@ -170,7 +167,7 @@ These wiki notes document the underlying craft theory. Reference them, do not du
 - `${CLAUDE_PLUGIN_ROOT}/references/writing/character-system.md`: the character bible structure that downstream character development builds from the dossier's character seeds; the 15-slider rubric and MBTI/Enneagram profiles begin here
 - `${CLAUDE_PLUGIN_ROOT}/references/writing/worldbuilding-method.md`: the 12-category framework (Settings and Locations, Objects and Artifacts, Magic Systems, Groups and Races, etc.) that the worldbuilding automation expands from the dossier's one-sentence seeds
 - `${CLAUDE_PLUGIN_ROOT}/references/writing/outlining-method.md`: the five-automation chain context; this skill is Automation 1; the Outline Plan section of Step 3 is the direct handoff to Automation 4
-- `${CLAUDE_PLUGIN_ROOT}/references/writing/anti-slop.md` and `${CLAUDE_PLUGIN_ROOT}/references/writing/banned-words.md`: the dossier is a planning document, not prose, but vocabulary inflation applies throughout; the banned-words list at `${CLAUDE_PLUGIN_ROOT}/references/writing/banned-words.md` is a hard constraint; this skill must model what the pipeline teaches (no em-dashes, no inflated vocabulary, no AI-tell transitions)
+- `${CLAUDE_PLUGIN_ROOT}/references/writing/anti-slop.md` and `${CLAUDE_PLUGIN_ROOT}/references/writing/banned-words.md`: the dossier is a planning document, not prose, but vocabulary inflation applies throughout; use `${CLAUDE_PLUGIN_ROOT}/references/writing/banned-words.md` to spot candidates and keep the wording plain
 - `${CLAUDE_PLUGIN_ROOT}/references/writing/voice-matching.md`: not applicable at this stage; noted here so the producer stage does not prematurely lock in voice decisions that belong to a later pipeline step
 
 ---
@@ -187,10 +184,10 @@ These wiki notes document the underlying craft theory. Reference them, do not du
 
 ## Iteration Notes (Living Skill)
 
-After each run, log patterns in `CHANGELOG.md` in this directory:
+After each run, tell the user about any of these, so a repeat can become a change to this skill:
 
-- Any Step 2 evaluation where multiple premises were genuinely tied on the four criteria: note whether a tiebreaker criterion would have helped, and what it would have been.
+- Any Step 2 evaluation where multiple premises were still tied after the tie-breakers: note what would have separated them.
 - Any Step 3 dossier section that needed heavy revision in Step 5: if this happens twice for the same section, update the Step 3 instructions.
 - Any genre where the template-less fallback produced clearly insufficient output: note the genre and what was missing.
 - Any critique category in Step 4 that keeps surfacing issues not covered by the current criteria: add the new category if it recurs across two or more runs.
-- Any banned-word or em-dash slip in the final dossier: the skill must model what the pipeline teaches.
+- Any inflated wording that reached the final dossier.

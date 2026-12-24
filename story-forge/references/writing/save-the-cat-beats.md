@@ -105,12 +105,6 @@ The beat sheet is an `${CLAUDE_PLUGIN_ROOT}/references/writing/outlining-method.
 
 ## Related
 
-- **story structure frameworks** — comparison hub for all nine frameworks
-- **heros journey** — 12-stage mythic arc; structural cousin, different emphasis
-- **seven point structure** — faster skeleton; often used alongside BS2 for verification
-- **story circle** — Harmon's 8-step compression of the same underlying arc
-- **character arcs** — the internal arc that the B Story (beat 7) carries
 - `${CLAUDE_PLUGIN_ROOT}/references/writing/outlining-method.md` — where BS2 beats become scene targets
 - `${CLAUDE_PLUGIN_ROOT}/references/writing/chapter-generation-pipeline.md` — execution layer; beats feed step 1 (Plot Selector)
-- **story grid** — Coyne's diagnostic framework; the BS2 Foolscap maps onto Story Grid's Beginning Hook / Middle Build / Ending Payoff
 - `${CLAUDE_PLUGIN_ROOT}/references/writing/self-editing.md` — Final Image vs. Opening Image comparison is a structural self-edit test

@@ -193,7 +193,5 @@ Companion move not on the numbered list but worth logging: **end on dialogue**, 
 - `${CLAUDE_PLUGIN_ROOT}/references/writing/short-story-form.md`: the formal constraints (single arc, unity of effect, compressed try/fail) that determine why these opening and ending rules exist
 - `${CLAUDE_PLUGIN_ROOT}/references/writing/wulf-moon-method.md`: Super Secret #5 ("A story is a PROMISE") and the SET YOUR STAGE opening formula; the Climax and Validation as the ending beats
 - `${CLAUDE_PLUGIN_ROOT}/references/writing/information-control-and-foreshadowing.md`: Chekhov's Gun, the misdirection vs. withholding distinction, the retroreading test for earned twists
-- **openings and first pages**: the overlapping craft of novel and longer-fiction openings; agent stop-reading triggers; in medias res execution
 - `${CLAUDE_PLUGIN_ROOT}/references/writing/dark-comedy-crime-craft.md`: tonal control in the opening (establishing the comic register first), the retroreading test for the ironic twist, and the earned dark-comedy ending
-- **selling short fiction**: what slush readers are looking for in the first two to four pages; WotF criteria; the "~10% advance past page one" rate context
 - `${CLAUDE_PLUGIN_ROOT}/references/writing/anti-slop.md`: the cliche openings and mechanical epiphanies that mark AI-patterned fiction

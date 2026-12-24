@@ -65,11 +65,11 @@ cannot distinguish *written by AI* from *checked by AI*.
 ## Where it sits in the pipeline
 
 ```
-braindump → dossier → outline → draft → story-hacker → de-sloppifier → edit-pass → CLEAN-EXPORT
+braindump → dossier → outline → draft → de-sloppifier → logic-check → fixes → CLEAN-EXPORT
 ```
 
 Always last. Anything earlier and later steps re-introduce characters.
 
 ## Related
 - the `de-sloppifier` skill — the three-pass voice cleanup; the real watermark degrader
-- **edit pass** · the `voice` skill — the passes immediately before this one
+- the `logic-check` skill: the audit whose findings should be settled before this runs

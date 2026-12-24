@@ -61,13 +61,13 @@ Pass each step's output forward to the next within the skill. Do not summarize o
 
 ### Step 4: Save output
 
-After story-hacker completes, Write the final document to:
+After story-hacker completes, write the final document beside the source file, as:
 
-`$ARGUMENTS/[title-kebab-case]-hacked.md`
+`[title-kebab-case]-hacked.md`
 
-where `[title-kebab-case]` is the comp title lowercased and hyphenated. Example: "Moby Dick" becomes `moby-dick-hacked.md`.
+For pasted text, use the current folder. Here `[title-kebab-case]` is the comp title lowercased and hyphenated. Example: "Moby Dick" becomes `moby-dick-hacked.md`.
 
-If the user specified a different output path in $ARGUMENTS, use that path instead.
+If the user named a different output path, use that path instead.
 
 Confirm the file path when done.
 

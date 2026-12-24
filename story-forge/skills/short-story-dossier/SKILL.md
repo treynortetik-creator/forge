@@ -37,7 +37,7 @@ Do not proceed without a braindump and a working title.
 - Vary the emotional register across candidates. Do not cluster them all at the same pitch.
 - One paragraph each. No lists, no sub-bullets within the premise.
 
-Run this step at high creative temperature. The goal is genuine variety across the candidates.
+The goal is genuine variety across the candidates.
 
 ---
 
@@ -153,7 +153,7 @@ These apply across all generation in this skill:
 - Every character's heart's desire must be emotionally specific. Functional desires ("she wants to survive") are not heart's desires; emotional desires ("she wants to be the one her mother chose, once") are.
 - Maximum six cast members. If a seventh appears, cut one.
 - The dossier fits on two pages. If it runs longer, it is carrying novel-weight that belongs in the outline stage.
-- No banned words (see `${CLAUDE_PLUGIN_ROOT}/references/writing/banned-words.md`). Feed the list as a `<prohibited_words>` constraint at every generation step.
+- Keep the wording plain. Check it against the candidate families in `${CLAUDE_PLUGIN_ROOT}/references/writing/banned-words.md`; they are places to look, not a ban.
 
 ---
 
@@ -179,9 +179,9 @@ These apply across all generation in this skill:
 
 ## Iteration Notes (Living Skill)
 
-After each run, log patterns in `CHANGELOG.md` in this directory:
+After each run, tell the user about any of these, so a repeat can become a change to this skill:
 
 - Any premise where the effect and the irreversible change pointed in different directions: note the tension and how the critique resolved it.
 - Any magic sword that could not be planted on the first page: note what the structural problem was.
 - Any cast member whose moral-function slot could not be uniquely filled: note the overlap.
-- Any banned-word or em-dash slip in the final dossier: the skill must model what the pipeline teaches.
+- Any inflated wording that reached the final dossier.

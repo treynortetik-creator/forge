@@ -104,7 +104,7 @@ The single posture underlying every technique: readers are intelligent. Explaini
 
 ## Pipeline Integration
 
-This note powers the **Style Check** and **Rewrite** passes in `${CLAUDE_PLUGIN_ROOT}/references/writing/chapter-generation-pipeline.md` — specifically the RUE scan, dialogue mechanics pass, and proportion review — operating alongside `${CLAUDE_PLUGIN_ROOT}/references/writing/anti-slop.md` (AI slop removal) and de-sloppifier's Pass 3 list (phrase blocklist). Run these in sequence: first generate the chapter, then RUE/mechanics (this note), then anti-slop, then banned-words.
+This note powers the **Style Check** and **Rewrite** passes in `${CLAUDE_PLUGIN_ROOT}/references/writing/chapter-generation-pipeline.md` — specifically the RUE scan, dialogue mechanics pass, and proportion review — operating alongside `${CLAUDE_PLUGIN_ROOT}/references/writing/anti-slop.md` (AI slop removal) and `${CLAUDE_PLUGIN_ROOT}/references/writing/banned-words.md` (candidate word and phrase families). Run these in sequence: first generate the chapter, then RUE/mechanics (this note), then anti-slop.
 
 The opening chapter gets a specialized revision pass beyond this checklist: see **openings and first pages** for the agent stop-reading trigger list and the five structural opening patterns to fix before the manuscript leaves draft.
 

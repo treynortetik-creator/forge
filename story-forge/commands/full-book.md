@@ -1,15 +1,15 @@
 ---
 name: full-book
-description: "Run the full book pipeline end to end: voice (if needed), braindump-to-dossier, dossier-to-outline, outline-to-chapters."
+description: "Run the full book pipeline end to end: voice (if needed), braindump-to-dossier, dossier-to-outline, outline-to-chapters, de-sloppifier, logic-check, clean-export."
 argument-hint: <project-dir>
 allowed-tools: [Read, Write, Edit, Bash, Glob, Grep]
 ---
 
 # Full Book Pipeline
 
-**Orchestration command.** This command chains four skills in sequence, passing artifacts on disk between them. The individual skills hold the real prompts and craft logic. This layer handles sequencing, dependency gating, and artifact routing only.
+**Orchestration command.** This command chains seven skills in sequence, passing artifacts on disk between them. The individual skills hold the real prompts and craft logic. This layer handles sequencing, dependency gating, and artifact routing only.
 
-**Chain order:** voice (if needed) → braindump-to-dossier → dossier-to-outline (runs dossier-to-characters → dossier-to-worldbuilding → outline-generator) → outline-to-chapters → **de-sloppifier** → **logic-check**
+**Chain order:** voice (if needed) → braindump-to-dossier → dossier-to-outline (runs dossier-to-characters → dossier-to-worldbuilding → outline-generator) → outline-to-chapters → de-sloppifier → logic-check → fixes the user picks → clean-export
 
 **Project directory:** `$ARGUMENTS` (where dossier, character bible, worldbuilding sheet, outline, and draft files are written). If not supplied, ask for it before proceeding.
 
@@ -17,7 +17,7 @@ allowed-tools: [Read, Write, Edit, Bash, Glob, Grep]
 
 ## Before Starting: Establish the Project Directory
 
-Confirm `$ARGUMENTS` is a valid path. If the directory does not exist, create it with `mkdir -p`. All output files from steps 2, 3, and 4 go here unless a skill's own rules specify otherwise. The voice spec is written **into the project directory** (`./voice-[name].md`) — that is where the `voice` skill puts it.
+Confirm `$ARGUMENTS` is a valid path. If the directory does not exist, create it with `mkdir -p`. All output files go here unless a skill's own rules specify otherwise. The voice spec is written **into the project directory** (`./voice-[name].md`) — that is where the `voice` skill puts it.
 
 ---
 
@@ -94,7 +94,7 @@ If any are missing, stop here and report which artifact is absent and which skil
 
 **If all four are present:**
 
-Invoke the **outline-to-chapters** skill, providing the paths to all four prerequisite files. The skill will ask which chapters to generate, what tense the book uses, and any author notes for the session. Those questions belong to the skill; answer them as they come.
+Invoke the **outline-to-chapters** skill, providing the paths to all four prerequisite files. The skill will ask which chapters to generate, the point of view and tense, and any author notes for the session. Those questions belong to the skill; answer them as they come.
 
 The skill appends each completed chapter to the draft file. When it completes its run, report to the user: chapters generated, draft file path, and total word count if available via `wc -w`.
 
@@ -110,8 +110,11 @@ Follow that skill's own chunking instructions.
 **Input:** `$ARGUMENTS/[project-name]-draft.md`
 **Output:** `$ARGUMENTS/[project-name]-draft-deslopped.md`
 
-🔴 **Do not skip Step 4.5's post-wave repeat scan** (in `edit-pass`): independently edited chunks
-converge on the same replacement phrasing, so a clean per-chunk edit can still produce a dirty book.
+🔴 **Then run two checks from `${CLAUDE_PLUGIN_ROOT}/commands/edit-pass.md`:** Step 4.4 (semantic damage, on the draft
+and the edited file) and Step 4.5 (phrases repeated across chunks). Chunks edited separately converge on the
+same replacement phrasing, so a clean edit of each can still produce a dirty book.
+
+Show the user the skill's queries for the author, and wait for answers before applying any of them.
 
 ---
 
@@ -119,14 +122,23 @@ converge on the same replacement phrasing, so a clean per-chunk edit can still p
 
 Invoke the **logic-check** skill on the de-slopped draft, passing the story bible from Steps 2 and 3.
 
-Six audit categories plus the chapter chronology layer. **Output the findings inline** — this is a
-report, not a rewrite.
+Six audit categories plus the chapter chronology layer. The skill writes
+`$ARGUMENTS/[project-name]-logic-audit.md`; show the findings to the user too. This is a report, not a rewrite.
+
+**Settle the findings before exporting.** Ask the user which to fix, which to leave, and which to handle themselves:
+
+> "The audit found [N] issues, [M] of them story-breaking. Which should I fix before the final export?"
+
+Wait for the answer. Apply only the fixes they pick, with the logic-check implementation pass, and write the result to
+`$ARGUMENTS/[project-name]-draft-revised.md`. Run the semantic-damage check on it again. If there are no findings, or
+the user wants none fixed, carry the de-slopped draft forward and list the open issues in the final report.
 
 ---
 
 ## Step 7: Clean Export
 
-Invoke the **clean-export** skill on the final draft before it leaves the machine. Strips invisible
+Invoke the **clean-export** skill on the draft that came out of Step 6 (the revised one, if fixes were made). Do not start
+this step while audit findings are waiting for an answer. Strips invisible
 provenance characters without altering a word.
 
 **Output:** `$ARGUMENTS/[project-name]-final.md`
@@ -141,6 +153,10 @@ provenance characters without altering a word.
 | Worldbuilding sheet | dossier-to-worldbuilding (via dossier-to-outline) | `$ARGUMENTS/[project]-worldbuilding.md` |
 | Chapter outline | outline-generator + chapter contract (via dossier-to-outline) | `$ARGUMENTS/[project]-outline.md` |
 | Draft chapters | outline-to-chapters | `$ARGUMENTS/[project]-draft.md` (appended per chapter) |
+| Edited draft | de-sloppifier | `$ARGUMENTS/[project]-draft-deslopped.md` |
+| Logic audit | logic-check | `$ARGUMENTS/[project]-logic-audit.md` |
+| Revised draft (only if fixes were picked) | logic-check implementation pass | `$ARGUMENTS/[project]-draft-revised.md` |
+| Final | clean-export | `$ARGUMENTS/[project]-final.md` |
 
 ---
 
@@ -150,8 +166,5 @@ provenance characters without altering a word.
 - Steps are conditional at 2 and 3: if valid artifacts already exist on disk, the user can choose to reuse them and skip the build. Always confirm before reusing.
 - Step 4 produces the draft. **Steps 5-7 are what make it finished** — a draft is not done when the last chapter is written.
 
-> 🔴 **`outline-generator`** (now run inside Step 3), **`de-sloppifier`** and **`logic-check`** were once missing from this chain, which meant a completed `/full-book` run
-> handed back a **raw, un-line-edited draft** with no pointer to what came next. A draft is not
-> finished when the last chapter is written.
 - The human review pause at the end of Step 3 is mandatory, not optional.
 - Do not chain steps without confirming the prior step's output file was actually written. Use Bash to verify the file exists and is non-empty before advancing.

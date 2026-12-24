@@ -156,12 +156,7 @@ This is a distinct plant type from Chekhov's Gun above: the payoff is resonance 
 
 ## Related
 
-- **stakes and tension**: information control is one of the primary tension generators; the knowledge-state table here extends the "strategic information control" section in that note
 - `${CLAUDE_PLUGIN_ROOT}/references/writing/plot-coherence.md`: plants and payoffs require a causally consistent story world; incoherent plots cannot sustain honest withholding
-- **point of view**: POV selection determines which knowledge-states are available per scene; multi-POV knowledge grids are a POV management tool
 - `${CLAUDE_PLUGIN_ROOT}/references/writing/scene-structure.md`: each scene has a scene question; information control governs whether the answer arrives, is deferred, or subverted
-- **micro tension**: line-level tension exploits the knowledge-state gap within a single beat; macro and micro information control compound each other
 - **motif**: symbolic foreshadowing and indirect plants are deployed through recurring motif patterns
-- **exposition and infodumps**: information control's inverse problem: what happens when too much is revealed too early
-- **thriller and suspense craft**: thriller structure is a specific implementation of reveal-ladder and dramatic irony design
 

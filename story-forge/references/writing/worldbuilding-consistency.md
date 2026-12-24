@@ -179,9 +179,7 @@ For `${CLAUDE_PLUGIN_ROOT}/references/writing/plot-coherence.md` auditing, the s
 ## Related
 
 - `${CLAUDE_PLUGIN_ROOT}/references/writing/worldbuilding-method.md` — the Story Hacker automation that operationalizes these principles in an n8n loop; generates the bible from the story dossier
-- **magic systems sanderson laws** — Sanderson's Laws as the design framework for the magic/technology layer of any world bible; Third Law extrapolation technique connects directly to cause-and-effect systemic thinking here
 - `${CLAUDE_PLUGIN_ROOT}/references/writing/plot-coherence.md` — the manuscript-level logic audit; worldbuilding consistency violations surface here
 - `${CLAUDE_PLUGIN_ROOT}/references/writing/chapter-generation-pipeline.md` — Steps 3 and 7 (Worldbuilding Selector and Scene Brief) enforce per-chapter iceberg discipline
 - `${CLAUDE_PLUGIN_ROOT}/references/writing/outlining-method.md` — the story dossier that feeds the worldbuilding automation; identifies which worldbuilding elements need to be profiled
 - `${CLAUDE_PLUGIN_ROOT}/references/writing/character-system.md` — culture shapes character baselines; cultural violation = automatic conflict generation
-- **story grid** — the Story Grid's "five commandments of storytelling" require a world whose logic can generate obligatory scenes; worldbuilding consistency is a precondition for Story Grid compliance

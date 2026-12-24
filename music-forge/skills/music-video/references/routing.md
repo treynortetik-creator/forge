@@ -1,17 +1,17 @@
-# Model routing by shot type (checked 2026-10-14)
+# Model routing by shot type (behaviour checked 2026-10-14; ids, default and prices 2026-12-24)
 
 Everything here is an OBSERVATION from real paid runs, mostly one 3:39 music video made on 2026-10-14 (about 60 generated clips, 50-odd shots, roughly $35 all-in including tests and three rounds of fixes). Video models change weekly. Before a big run, re-read `GET https://openrouter.ai/api/v1/videos/models` (free, no key; prices are in `pricing_skus`) and do one cheap paid probe. When this page and the live API disagree, the API wins: update `scripts/video/data/model-routing.json`.
 
 ## The routing table
 
-| Shot type | Model | Input | Price (2026-10-14) | Why |
+| Shot type | Model | Input | Price | Why |
 |---|---|---|---|---|
-| Sung close-up or medium | **HeyGen Video 1**, 480p | keyframe + **vocal-stem** slice, both as `input_references` | listed $0.07/s at 480p with a reference; billed $0.035/s | audio match 0.82-0.99 on eight close-ups; Hailuo-level staging for well under half the price |
+| Sung close-up or medium | **HeyGen Video 1**, 480p | keyframe + **vocal-stem** slice, both as `input_references` | listed $0.025/s at 480p with a reference plus $0.04 per image (2026-12-24); billed $0.035/s in October | audio match 0.82-0.99 on eight close-ups; Hailuo-level staging for well under half the price |
 | Sung band wide, hero performance | **Hailuo 3**, 2K only | keyframe + **full-mix** slice | $0.13/s + $0.04 per reference image | faces hold at width; the full mix makes hands and drums move to the music |
 | Band shot in an instrumental | **Hailuo 3** | keyframe + **instruments-only** stem mix, "nobody sings, all mouths stay closed" | as above | nobody mouths words, heads and hands still move to the beat |
-| Silent emotional acting (fear, grief, a scream, a tear) | **Hailuo 3 Max**, 480p | first frame only | $0.05/s | beat Seedance 1.5 Pro head-to-head on the same frame; took faces Seedance 2.5 refused |
+| Silent emotional acting (fear, grief, a scream, a tear) | **Hailuo 3 Max**, 480p | first frame only | $0.05/s | beat the old default (Seedance 1.5 Pro) head-to-head on the same frame; took faces Seedance 2.5 refused |
 | Physical action, state changes, no-face physics | **Seedance 2.5**, 480p | first frame (or text only) | $0.08-0.10/s | the only one that got "candles snuffed row by row", "doors blow open", a one-handed yank right |
-| Cheap silent shots and simple inserts | **Seedance 1.5 Pro**, 480p | first frame (or text only) | about $0.012/s ($0.049 per 4 s) | took every photoreal face in the video; fine for simple motion |
+| Cheap silent shots and simple inserts | **Seedance 2.0 Mini**, 480p (default) | first frame (or text only) | about $0.034/s, computed from the token price | the lowest-priced live model in the same family as the old default; NOT yet tried with a paid run here |
 
 Shot fields that drive this: `sing`, `framing` (close / medium / wide), `kind` (performance / acting / action / insert / establishing), `audio_ref`. A shot's own `model` beats every rule.
 
@@ -25,7 +25,8 @@ Shot fields that drive this: `sing`, `framing` (close / medium / wide), `kind` (
 - **Hailuo 3.** Copies the keyframe faithfully, flaws included: a human hand drawn on a werewolf stayed human for the whole clip, a gripped mic stand stayed gripped. Non-singers in a wide mouthed along in about half the takes even with "mouth closed" per character; a crop in post was the reliable fix. Prompted camera sweeps barely moved.
 - **Hailuo 3 Max.** Pads its frames with a repeated frame about every 4th (visible judder): `chain_join.py align --dedupe` drops them and re-interpolates. One take jumped to a close-up mid-clip (say "one continuous wide shot"); one changed a character's hair colour.
 - **Seedance 2.5.** Refused photoreal faces as `InputImageSensitiveContentDetected.PrivacyInformation` ("may contain real person"), creatures with photoreal faces included, per image, at no charge. Audio only works when the keyframe is in `input_references`; a pinned `first_frame` silently drops the audio.
-- **Seedance 1.5 Pro.** Weak at physics: "the candles go out" grew a giant candle; "boots walk the aisle" became giant stomping boots. Re-route those to Seedance 2.5.
+- **Seedance 2.0 Mini (default since 2026-12-24).** Picked from the public model list: 480p, first and last frame, 4 to 15 s. Do one cheap paid shot before a batch. Seedance 2.5 refused photoreal faces, so this one may as well; the fallback is Hailuo 3 Max.
+- **Retired: Seedance 1.5 Pro** (the default until December, about $0.012/s) and **Kling 3 Pro** are no longer in the live list. Seedance 1.5 Pro took every photoreal face but was weak at physics: "the candles go out" grew a giant candle; "boots walk the aisle" became giant stomping boots. Route physics and state changes to Seedance 2.5.
 - **HeyGen Avatar IV.** Exact audio passthrough (match 1.00) but a static talking head that reframes tight. Rejected for performance shots.
 
 ## Long multi-scene clips (Wan 3.0, Seedance 2.5, up to 30 s)

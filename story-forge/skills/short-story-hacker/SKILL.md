@@ -132,7 +132,7 @@ What is the denouement? What loose ends are tied up? How does the closing beat d
 
 Identify 5-6 passages of excellent prose. For each, reproduce it verbatim, then add one brief note on what makes it work: sentence rhythm, word precision, image specificity, dialogue compression, etc.
 
-Before calling a passage "excellent," cross-check it against `${CLAUDE_PLUGIN_ROOT}/references/writing/anti-slop.md` and `${CLAUDE_PLUGIN_ROOT}/references/writing/banned-words.md`. If a passage uses banned-word patterns (inflated vocabulary, negative parallelisms, em-dash abuse, abstract emotion without grounding), flag it as "strong but slop-adjacent" and explain why. An author's prose can be excellent in craft and still carry AI-pattern tells worth naming.
+Before calling a passage "excellent," cross-check it against `${CLAUDE_PLUGIN_ROOT}/references/writing/anti-slop.md` and `${CLAUDE_PLUGIN_ROOT}/references/writing/banned-words.md`. If a passage leans hard on one of those patterns, say so and explain whether it works here. These are places to look, not faults: published human prose uses all of them, and a hit says nothing about who wrote it.
 
 Apply the forensic lens from `${CLAUDE_PLUGIN_ROOT}/references/writing/voice-matching.md`: sentence length range, vocabulary tier, how description is distributed, how dialogue is tagged. A passage earns the "excellent" label when it demonstrates architectural choices, not just pleasant rhythm.
 

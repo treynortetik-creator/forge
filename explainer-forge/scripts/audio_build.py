@@ -10,7 +10,7 @@ What it does, in order:
     UNTRIMMED take, [[word, start, end], ...] or the take_check.py output). That transcript is used for the pace.
  2. Measures the SPEAKING pace (words divided by the summed per-scene speech spans, pauses not counted) and derives ONE
     uniform pitch-preserving tempo that moves the take to --wpm. Faster or slower are both allowed: the owner sets the
-    target by ear (two approved cuts measured about 180 and about 207 speaking wpm). --tempo skips the arithmetic.
+    target by ear (two approved cuts measured 188 and 207 speaking wpm). --tempo skips the arithmetic.
  3. Transcribes the SPED take with whisper and aligns the script words to the heard words with difflib (unmatched
     words are interpolated), giving every chunk a start and end. --scale-words skips that second whisper run and
     scales the first transcript's times by the tempo instead: faster, but measured 0.45 s mean (0.9 s worst) off the

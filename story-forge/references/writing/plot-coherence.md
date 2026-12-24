@@ -37,7 +37,7 @@ The word "implement" is deliberate — "rewrite" triggers the model to start fro
 
 ## The Six Audit Checks
 
-The logic check in the **story hacker prompts** runs these six categories. Applies to any document — dossier, character bio, chapter plan, outline. Adjust the prompt's references to match what you are auditing.
+The logic check runs these six categories. Applies to any document — dossier, character bio, chapter plan, outline. Adjust the prompt's references to match what you are auditing.
 
 **1. Premise Logic Check**
 - Does the core premise hold together internally?
@@ -78,17 +78,9 @@ Issue format:
 **FIX:** [Concrete suggestion]
 ```
 
-## Scratchpad Directive
-
-When running the audit, add this to the prompt to activate structured reasoning:
-
-> *Before writing your final audit, use a scratchpad to systematically work through each section: first identify the core premise and main pitch; list all characters and their stated roles/capabilities; list all worldbuilding rules and elements; check each audit category systematically; note contradictions, implausibilities, or logic gaps; think through what specifically breaks and how it could be fixed. Your final output should contain only the six-section audit report, not the scratchpad.*
-
-This is especially valuable with thinking models because it forces sequential reasoning rather than pattern-matching to surface plausibility issues.
-
 ## Model Selection
 
-This task requires a reasoning-capable model. A fast cheap model will miss subtle plausibility issues that require following a chain of if-then logic across the entire document. Recommended: Claude Opus 4.6 or Gemini 2.5 Pro. The cost is acceptable when you are running it once per dossier or once per chapter.
+This task requires a reasoning-capable model. A fast cheap model will miss subtle plausibility issues that require following a chain of if-then logic across the entire document. Use the strongest reasoning model available. The cost is acceptable when you are running it once per dossier or once per chapter.
 
 ## When to Run It
 
@@ -108,16 +100,11 @@ See `${CLAUDE_PLUGIN_ROOT}/references/writing/character-system.md` for how chara
 
 This note is the primary reference for the chronology check steps in `${CLAUDE_PLUGIN_ROOT}/references/writing/chapter-generation-pipeline.md`.
 
-For scaling these same audit categories to a full completed manuscript in a single pass, see **long context novel writing**.
-
 ## Related
 
-- **story hacker prompts** — the raw prompt library containing the six-category logic check prompt (already in body)
 - `${CLAUDE_PLUGIN_ROOT}/references/writing/character-system.md` — character slider baselines that the character-world fit check validates against (already in body)
 - `${CLAUDE_PLUGIN_ROOT}/references/writing/chapter-generation-pipeline.md` — chronology check steps 8 and 11 run this system per chapter (already in body)
-- **long context novel writing** — scaling the same six audit categories to a full manuscript in one pass (already in body)
 - `${CLAUDE_PLUGIN_ROOT}/references/writing/self-editing.md` — the developmental revision pass where logic and coherence are assessed first in the revision pyramid
-- **revision process** — the full revision pyramid; plot-coherence checks belong at the developmental level before any line editing
 - `${CLAUDE_PLUGIN_ROOT}/references/writing/outlining-method.md` — the third pre-draft logic check pass: catching contradictions before prose generation begins
 - `${CLAUDE_PLUGIN_ROOT}/references/writing/worldbuilding-consistency.md` — the iceberg principle and cause-and-effect systems that worldbuilding coherence checks enforce; primary target of the Worldbuilding Coherence audit category
 - `${CLAUDE_PLUGIN_ROOT}/references/writing/antagonist-craft.md` — the antagonist's off-page plan (agency between scenes) is a primary subject of the plot-coherence audit

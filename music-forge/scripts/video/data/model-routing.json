@@ -1,7 +1,9 @@
 {
   "_readme": "Video-model behaviour and prices drift week to week. Every rule and model entry below was last checked on the date it carries; treat older entries as hypotheses and re-check against GET https://openrouter.ai/api/v1/videos/models (free, no key; prices are in pricing_skus) and a real paid probe for behaviour before a big run. est_usd_per_second feeds --dry-run and --max-usd only; the real cost of each clip is read from the API and written to its sidecar. Rules match shot fields: sing, face, framing, kind, audio_ref. First match wins; a shot's own 'model' beats every rule.",
   "checked": "2026-10-14",
-  "default_model": "bytedance/seedance-1-5-pro",
+  "default_model": "bytedance/seedance-2.0-mini",
+  "default_checked": "2026-12-24",
+  "default_note": "Replaced bytedance/seedance-1-5-pro, which is no longer in the live model list. Chosen from the public list only: lowest-priced listed option in the same model family with 480p, a pinned first and last frame and 4-15 s clips. NOT yet tried with a paid run here: do one cheap shot first.",
   "rules": [
     {
       "id": "sung-close-up",
@@ -52,10 +54,10 @@
       "send_generate_audio_false": false,
       "duration": [5, 15],
       "resolution": "480p",
-      "est_usd_per_second": {"default": 0.07, "480p": 0.07, "768p": 0.10, "2K": 0.18},
-      "est_usd_per_ref_image": 0.0,
-      "price_note": "listed $0.07/s at 480p with a reference (reference_duration_seconds_480p); actually billed $0.035/s at 480p on 2026-10-14. The estimate uses the listed price so --max-usd stays conservative. Checked 2026-10-14.",
-      "checked": "2026-10-14",
+      "est_usd_per_second": {"default": 0.095, "480p": 0.035, "768p": 0.05, "1080p": 0.08, "2K": 0.095},
+      "est_usd_per_ref_image": 0.04,
+      "price_note": "listed $0.025/s at 480p with a reference plus $0.04 per reference image on 2026-12-24 (was $0.07/s in October); billed $0.035/s at 480p on 2026-10-14. The estimate takes the higher of the two so --max-usd stays conservative. Checked 2026-12-24.",
+      "checked": "2026-12-24",
       "notes": "Image and audio both go in input_references; a first_frame plus references is rejected. Passes the reference audio through into its soundtrack, so sync_offset.py can measure it. Video starts at pts ~0.083 s."
     },
     "minimax/hailuo-3": {
@@ -84,18 +86,18 @@
       "checked": "2026-10-14",
       "notes": "Best silent emotional acting found. Took photoreal faces Seedance 2.5 refused. One take changed a character's hair colour; check identity on the strip."
     },
-    "bytedance/seedance-1-5-pro": {
-      "label": "Seedance 1.5 Pro",
+    "bytedance/seedance-2.0-mini": {
+      "label": "Seedance 2.0 Mini",
       "audio_reference": false,
       "image_mode": "first_frame",
       "send_generate_audio_false": true,
-      "duration": [4, 12],
+      "duration": [4, 15],
       "resolution": "480p",
-      "est_usd_per_second": {"default": 0.026, "480p": 0.013, "720p": 0.026},
+      "est_usd_per_second": {"default": 0.09, "480p": 0.04, "720p": 0.09},
       "est_usd_per_ref_image": 0.0,
-      "price_note": "token-priced; billed about $0.049 per 4 s at 480p and $0.105 per 4 s at 720p on 2026-10-14. Checked 2026-10-14.",
-      "checked": "2026-10-14",
-      "notes": "The cheap workhorse for silent shots and inserts; took every photoreal face in a 50-shot video. Weak at physics and state changes (it grew a giant candle for 'candles go out', giant boots for 'boots walk the aisle'). Text-to-video works for simple faceless inserts."
+      "price_note": "token-priced at $0.0000035 per video token; COMPUTED about $0.034/s at 480p and $0.076/s at 720p (width x height x 24 fps / 1024 tokens), rounded up. Not yet checked against a bill. Checked 2026-12-24.",
+      "checked": "2026-12-24",
+      "notes": "Default since 2026-12-24, picked from the live list and untested here with a paid run. The API lists audio input, but this table keeps it silent until someone has tested it. Seedance 2.5 refused some photoreal faces, so expect that this one may too; the fallback is minimax/hailuo-3-max. An October test found it missed a cut by 0.6 s in a multi-scene request."
     },
     "bytedance/seedance-2.5": {
       "label": "Seedance 2.5",
@@ -148,19 +150,6 @@
       "checked": "2026-10-14",
       "notes": "Not routed. Exact audio passthrough (match 1.00) but a static talking head that reframes tight: rejected for performance shots."
     },
-    "kwaivgi/kling-v3.0-pro": {
-      "label": "Kling 3 Pro",
-      "audio_reference": false,
-      "image_mode": "first_frame",
-      "send_generate_audio_false": false,
-      "duration": [3, 15],
-      "resolution": null,
-      "est_usd_per_second": {"default": 0.112},
-      "est_usd_per_ref_image": 0.0,
-      "price_note": "$0.112/s. Checked 2026-10-14 (price); behaviour last tested 2026-10-10.",
-      "checked": "2026-10-14",
-      "notes": "Held character identity well on 2026-10-10; rejects audio references. Good silent story shots."
-    },
     "google/veo-3.1-fast": {
       "label": "Veo 3.1 Fast",
       "audio_reference": false,
@@ -174,5 +163,9 @@
       "checked": "2026-10-14",
       "notes": "Drifted character identity in the 2026-10-10 test. Listed so the dry run can price it, not as a recommendation."
     }
+  },
+  "retired": {
+    "bytedance/seedance-1-5-pro": "Gone from the live list on 2026-12-24. Was the default: about $0.012/s at 480p, took every photoreal face in a 50-shot video, weak at physics and state changes. Use the current default instead.",
+    "kwaivgi/kling-v3.0-pro": "Gone from the live list on 2026-12-24. Was $0.112/s; held character identity well on silent story shots (2026-10-10). Use minimax/hailuo-3-max or the default instead."
   }
 }
