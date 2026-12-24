@@ -71,8 +71,8 @@ Valve's rewrite (2026-01, per secondary coverage; Valve's own post was not found
 
 | Service | Finding on 2026-10-20 |
 |---|---|
-| **Voice and SFX generator (ElevenLabs)** | Not cleared on our account: `GET /v1/user/subscription` returned `tier: payg`; pay-as-you-go is a feature of self-serve plans including free, and the free plan "does not include a commercial license". Anything already generated stays uncleared. **Subscribe to a paid plan, then regenerate everything that ships**; log the date; use your own designed voices or premade ones, not Voice Library or clones |
-| **Music (Google Lyria 3 via OpenRouter)** | Conditional yes: no explicit grant and no prohibition ("cleared in practice, not in writing"); the Gemini API terms say Google "won't claim ownership". Accept the risk knowingly or swap for licensed tracks for the trailer; keep the files, model id and date |
+| **Voice and SFX generator (ElevenLabs)** | Needs a paid plan: the free plan "does not include a commercial license", and pay-as-you-go is a feature of self-serve plans including free. Check your tier with `GET /v1/user/subscription`. Audio made before you had the licence stays uncleared, so **subscribe first, then generate everything that ships**; log the date; use your own designed voices or premade ones, not Voice Library or clones |
+| **Music (Google Lyria 3 via OpenRouter)** | Conditional yes: no explicit grant and no prohibition ("cleared in practice, not in writing"); the Gemini API terms say Google "won't claim ownership". Get your own advice before shipping it, or use licensed tracks; keep the files, model id and date |
 | **Image generation (OpenAI via OpenRouter and apps)** | Provisional yes: OpenAI's pages returned HTTP 403 to automated fetches, so only secondary evidence was read. The owner must open the terms in a browser |
 | **3D generation (Tripo)** | Provisional yes for **paid-credit output only**; free-tier output is retained by the vendor. Same 403 problem. Keep only models made with paid credits and your own input images |
 | **Local TTS (Kokoro-82M)** | Yes: weights and code Apache-2.0; six voices built on CC BY data need attribution |
@@ -95,16 +95,15 @@ Rules from this pass:
 - **Secret scan the build output** before upload (keys, absolute paths, account names, internal hostnames). One scan pattern for `sk_` false-matched a CC0 asset named `asterisk_...`; use token-boundary patterns.
 - A small account/save server (only `pg`) was added later: the staging directory contained `dist/`, `server/`, a trimmed `package.json` and a lockfile. `DATABASE_URL` is a **reference** to the database service, not a literal; the database had no public endpoint (the TCP proxy was removed after use). For one-off DB work, run node inside the service.
 
-## 6. Planning a Steam demo with agents: what the reconcile found
+## 6. Planning a store demo with agents: what a reconcile finds
 
-A 19-sprint plan (198 tasks, demo on 2026-12-08, Next Fest Feb 22 - Mar 1 2027, EA proposed 2027-05-13) was reconciled against reality 2026-10-23:
-- The code side was ahead of plan; **the Steam side was stuck**: no evidence the $100 fee was paid, no app ids. Nothing could be uploaded; the plan's latest day for the fee had arrived. Make owner-blocked steps the top line of every status.
-- **Art drift:** 59 of 61 non-merge commits in two days were art, FX or look work. Script v2, settings display options, a hero feel pass, the feedback form and screenshot capture had barely moved. A plan needs a counter on non-art work.
-- Nothing was deployed or backed up: 83 commits unpushed; the production build was a week old and still carried the old title; the Windows exe had never launched on Windows.
-- Of 48 agent tasks in the first three sprints: 26 done, 11 partial, 10 not started, 1 n/a; 2 of the 10 were blocked on the owner.
-- The opening scene shipped 3 of 6 stills; the end-card buttons toasted "Coming soon"; one memento ran an old effect that contradicted canon. **Run the built demo end to end after every merge** (title to end card, zero console errors, a screenshot per beat) and fix display strings last, on the built game.
-- A hard plan should show real deadlines, not sprint ends: store page to Valve about 3 weeks before the demo; demo build about 2 weeks before; a Thanksgiving week in the window; a fallback date pair.
-- The situation changed again on 2026-11-06: the hosted builds were deleted and the game went local-dev only while another project took priority. Plans are hypotheses; keep the project doc authoritative.
+Compare the plan with reality every couple of weeks. What one such check turned up, as things to look for:
+- The code was ahead of plan while **the store side was stuck** on steps only the owner could do (fee, app ids). Put owner-blocked steps on the top line of every status.
+- **Art drift:** nearly all recent commits were art or effects. Script, settings, feedback form and capture had barely moved. A plan needs a counter on non-art work.
+- Commits were unpushed, the deployed build was stale, and the Windows build had never been launched on Windows. Check all three.
+- **Run the built demo end to end after every merge** (title to end card, zero console errors, a screenshot per beat) and fix display strings last, on the built game.
+- Plan from real deadlines, not sprint ends: store page to Valve about 3 weeks before the demo, demo build about 2 weeks before, holidays in the window, and a fallback date pair.
+- Plans are hypotheses; keep the project doc authoritative.
 
 ## 7. Open-sourcing a game repo
 

@@ -24,8 +24,6 @@ description: >
 
 **He never opens these tools. You drive all of them.** He looks at the output.
 
-And 2026-08-07: *"I just want to make our shit look good and look nice and crisp and just have wow
-factors to it."*
 
 ---
 
@@ -198,7 +196,6 @@ use **`photo-to-3d-loop`**, which measures instead.
 ## Related
 
 - `references/asset-sources.md` — the verified command reference and every gotcha
-- `memory/reference/artifacts/2026-08-07-free-asset-libraries-crawlable.md` — the source research
 - `skills/scroll-film-studio/` — the scroll-film build path
 - `skills/photo-to-3d-loop/` — modelling a real object in Blender from reference photographs: the
   build/render/measure/fresh-critic loop, the acceptance gate, and the Blender 5.x bridge traps

@@ -165,8 +165,3 @@ This is a distinct plant type from Chekhov's Gun above: the payoff is resonance 
 - **exposition and infodumps**: information control's inverse problem: what happens when too much is revealed too early
 - **thriller and suspense craft**: thriller structure is a specific implementation of reveal-ladder and dramatic irony design
 
----
-
-## Applied
-
-*G. Rench* runs an explicit two-layer information control system: firewalls (facts the reader must not learn until their designated chapter) and a reveal ladder (the ordered sequence of disclosures across the seventeen chapters). These are a worked instance of the principles above. Firewalls are the "honest withholding" mechanism: they require the dual-POV structure to assign each reveal to the correct character-chapter, so neither Grant nor Cindy accidentally surfaces a piece of information ahead of its rung. The reveal ladder is the "progress" phase between the opening promise (who is Grant, what is he doing, will Cindy stop him) and the final payoff. Because the story runs two POVs with asymmetric knowledge (Grant has full access to his own psychology; Cindy is closing an information gap), the dramatic irony mode is available in every Cindy chapter once Grant's intention is established. The firewall system is what keeps that dramatic irony productive rather than collapsing into premature resolution.

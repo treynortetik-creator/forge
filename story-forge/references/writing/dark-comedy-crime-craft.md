@@ -148,12 +148,6 @@ The ironic ending in dark comedy is not a surprise for its own sake. It resolves
 
 ---
 
-## Applied: Snow Day
-
-The Snow Day concept (Walt dies, blizzard, family cover-up) maps onto this framework as follows. The moral universe is Mode A: Walt is established as a tyrant whose death is the reversal of his power, and the ironic ending requires his sin to rhyme with his punishment (the man who controlled the family is now controlled by them in death). The Collision Machine gives each family member a specific failure mode. The moral witness is the in-law (or Ruth), who sees the situation clearly. The deadpan register applied to the body-disposal logistics is the tonal floor. The retroreading test: does every earlier scene recolor once the cover-up is known?
-
----
-
 ## Related
 
 - **dark comedy and tonal control**: the foundational note on this mode; joke mechanics, the morality-of-the-joke architecture, the comedy-of-menace tradition, and the Fargo tonal-contrast model are there; this note extends those principles into the crime lane and the short-story form

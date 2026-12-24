@@ -1,7 +1,6 @@
 # Asset sources — verified 2026-08-07
 
-Every row was hit live unless marked CLAIMED. Full research writeup with the failure analysis:
-`memory/reference/artifacts/2026-08-07-free-asset-libraries-crawlable.md`.
+Every row was hit live unless marked CLAIMED.
 
 ---
 

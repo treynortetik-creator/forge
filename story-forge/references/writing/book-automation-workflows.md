@@ -195,7 +195,6 @@ The editing workflow (7) is downstream of any generation pipeline and operates i
 ## Maps to Existing Notes
 
 - **storyhacker pipeline architecture** documents the architecture these workflows implement. This catalog note provides the ground-truth implementation details that note was written without.
-- **factory workflow vs storyhacker pipeline** records that these workflows are reference architecture, not the process that drafted G. Rench; read it before assuming any of this ran in production.
 - `${CLAUDE_PLUGIN_ROOT}/references/writing/chapter-generation-pipeline.md` describes the 13-step per-chapter loop that workflow 5 implements. Nodes 1-3 = selectors; 4 = Wordcount Estimator; 5-7 = scene briefs; 8 = Chronology Check; 9 = Scene Brief Rewrite; 10 = First Draft; 11 = Chronology Check 2; 12 = Style Check; 13 = Rewrite.
 - **story hacker prompts** is the prompt library. These n8n exports are the automation wrappers that deploy those prompts.
 - `${CLAUDE_PLUGIN_ROOT}/references/writing/anti-slop.md` and de-sloppifier's Pass 3 list both feed directly into workflows 5 and 7. Workflow 7 (De-sloppifier) is the automated implementation of the three-pass process described in anti-slop.

@@ -107,10 +107,10 @@ The manuscript-level revision process that orchestrates all these passes — the
 - **autocrit** — AI-assisted pattern analysis tool that runs genre-benchmarked pacing, repetition, and word-choice detection in the same Style Check pass
 - **agnostic two model deslop detection** — the detection-stage upgrade: run the tells with zero false-positive guards through two independent models, union the flags, and let a human judge with verbatim receipts
 
-## The order/ledger/counting meta-tell (Treynor's law, 2026-07-16)
+## The order/ledger/counting meta-tell (author's law)
 "I am going to tell it in order, because the order is the only part that means anything." Kill on sight, every voice. LLMs reach for order/ledger/account/arithmetic as narrative framing and fake profundity in everything they draft. The distinction: concrete counting of concrete things by a character built for it = fine; the telling framing ITSELF as ordered/kept/accounted = the tell. No in-character exemption. See de-sloppifier's Pass 3 list, `${CLAUDE_PLUGIN_ROOT}/references/writing/humanizing-ai-prose.md`.
 
-## The vague-"thing" tell (Treynor's law, 2026-07-16)
+## The vague-"thing" tell (author's law)
 Overusing "thing" instead of naming the thing. AI hedging masquerading as plainness. Audit "thing/something/everything" density every pass; name the noun or cut. One deliberate dodge can be voice; a habit is a fingerprint. See the **** treatment in the same sweep. PROTECTED class (2026-07-19): tag deliberate withholds and reveal machinery BEFORE the sweep — a narrator refusing to name an unrevealed thing is design, not hedging, and a blind sweep destroys reveal ladders.
 
 ## The chest-cold family (author's law, 2026-07-19)

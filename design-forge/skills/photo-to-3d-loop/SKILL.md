@@ -153,7 +153,7 @@ pipeline.**
 
 ### 🔴 Parallel component decomposition — the multi-agent pattern
 
-Proven 2026-08-17 on the Guardian Pro (7 workers) and the reason this section exists. **Splitting an
+Proven on a one-piece moulded device shell (7 workers) and the reason this section exists. **Splitting an
 object into components and giving each to its own agent with its own headless Blender is a real
 technique, but almost everything intuitive about *why* it helps is wrong.** Read all four parts
 before running it.
@@ -165,7 +165,7 @@ before running it.
 | **Genuinely separate parts** (furniture, assemblies, scenes: a crib's rails / base / legs / mattress) | **One module per part**, each exporting `build(ctx) -> objects`; an `assemble.py` imports and calls them | a whole FILE | **Structurally impossible** — no two workers touch one file |
 | **One continuous body** (a moulded device shell) | Marker-block splicing inside a single script | named BLOCKS, `mark.py` inserts boundaries, `assemble.py` splices | real, must be enforced |
 
-⭐ **Prefer whole-file ownership whenever the part boundaries are physically real.** The Guardian Pro
+⭐ **Prefer whole-file ownership whenever the part boundaries are physically real.** The device
 needed block-splicing only because it is one moulded shell — seven workers editing one 1018-line
 script, where the bezel's constant sat four lines from the fins'. If your object is an *assembly*,
 the file boundary does the safety work for free and you can skip that machinery entirely.
@@ -202,8 +202,7 @@ came out visibly stepped because `back_panel.py` put its top rail at `H_BACK = 0
 `end_panels.py` carried its own private `H_END_B = 0.640` for the **same shared rail**. Neither file
 was internally wrong. Both passed their own checks. The owner's reaction on seeing it:
 
-> *"the joints don't match with the other pieces. They should all be level… they're uneven, and so it
-> looks all janky and fucked up."*
+> *"The joints don't match the other pieces. They should all be level."*
 
 ⭐ **The defect lived in the gap between the files, which is the one place no worker was looking and
 no per-component check can reach.** Decomposition does not remove integration risk, it *relocates* it
@@ -232,7 +231,7 @@ notice will be whoever looks at the render, which on this project was the owner,
 #### Enforce ownership; do not merely instruct it
 
 A read-only instruction is not an enforcement mechanism. **Plant a deliberate trespasser and confirm
-it is blocked** before trusting the assembly: on the Guardian Pro a fake `bezel` worker that edited
+it is blocked** before trusting the assembly: on the device project a fake `bezel` worker that edited
 `FINS_PER_GROUP` was correctly named, diffed and refused. Also verify both safety properties
 mechanically, not by inspection:
 
@@ -240,7 +239,7 @@ mechanically, not by inspection:
 - **Behavioural** — the marked file renders and scores **identically** to the pre-split file.
 
 Freeze everything shared: imports, global dimension constants, geometry helpers, materials, and
-🔴 **any call ORDER that is load-bearing** (on the Guardian Pro the pocket cut had to run before the
+🔴 **any call ORDER that is load-bearing** (on the device project the pocket cut had to run before the
 keyholes, because the keyholes are aimed at the pocket floor).
 
 #### 🔴 A checker that forces construction is an AUTHORITY. Assert only the OBSERVABLE.

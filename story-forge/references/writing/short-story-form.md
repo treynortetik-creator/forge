@@ -148,12 +148,6 @@ Several of Fox's eight steps restate material already covered above: novelistic 
 
 ---
 
-## Applied: The G. Rench Lane
-
-The "Snow Day" concept (in-law ensemble, blizzard, cover-up) is a 5,000 to 6,000 word target in the dark-comedy-crime lane. The constraints here apply: one inciting event (Walt's death), one irreversible change (the family is now a conspiracy), one POV (Ruth or the in-law), and a compressed try/fail cycle where every cover-up attempt raises the stakes. The unity-of-effect principle means the comic register is the effect to choose first; then every scene must serve both the cover-up plot and the comic tone.
-
----
-
 ## Related
 
 - `${CLAUDE_PLUGIN_ROOT}/references/writing/wulf-moon-method.md`: the 8-Point Plot is the most fully articulated structure for short fiction in this wiki; this note provides the formal context it operates within
