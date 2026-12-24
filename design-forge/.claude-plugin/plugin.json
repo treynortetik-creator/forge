@@ -2,10 +2,12 @@
   "name": "design-forge",
   "displayName": "Design Forge",
   "description": "A design toolkit for Claude Code: an adversarial builder/critic loop, a measurement harness that computes what a screenshot cannot show (type ladder, worst-case accent count, WCAG contrast, target size), a licence-cleared asset library, a photo-to-3D Blender modelling loop, a scroll-film site builder; prose editing lives in story-forge. Judgment stays with the model; arithmetic goes to the harness.",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "author": {
     "name": "treynortetik-creator"
   },
+  "homepage": "https://github.com/treynortetik-creator/forge",
+  "repository": "https://github.com/treynortetik-creator/forge",
   "license": "MIT",
   "keywords": [
     "design",

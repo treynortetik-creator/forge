@@ -21,7 +21,7 @@ spends fresh-context critics on taste, hierarchy, and whether the thing actually
 ## Install
 
 ```bash
-git clone <this repo> && cd design-forge
+git clone https://github.com/treynortetik-creator/forge && cd forge/design-forge
 ./scripts/install.sh          # plugin only — runs on python3 + a browser
 ./scripts/install.sh --tools  # + ImageMagick, Inkscape, Graphviz, ffmpeg, DuckDB
 ./scripts/install.sh --all    # + Higgsfield and Codex CLIs
@@ -34,25 +34,19 @@ optional toolchain unless you ask.
 
 Restart the session or `/clear` after installing so the skills load.
 
-**Editing the plugin — read this, it will save you an hour.** The install is a **copy**, not a
-symlink (`~/.claude/plugins/cache/design-forge-dev/design-forge/<version>/`), and the update is
-**version-gated, not content-gated**. Editing a `SKILL.md` and running update does nothing at all:
-
-```
-✔ design-forge is already at the latest version (0.3.0).
-```
-
-Your change is real, saved, and simply not installed. The full loop:
+**Editing the plugin — read this, it will save you an hour.** Installed from GitHub, the plugin is a
+**copy** under `~/.claude/plugins/cache/forge/design-forge/<version>/`, and updates are **version-gated,
+not content-gated**: edit a `SKILL.md`, run update, and it says the plugin is already at the latest
+version. (A marketplace added from a local folder loads in place, so your edits show up without this.)
 
 ```bash
-claude plugin validate .                                # catch manifest errors first
-# bump "version" in .claude-plugin/plugin.json (and the repo-root marketplace.json entry)
-claude plugin marketplace update design-forge-dev       # re-read the marketplace
-claude plugin update design-forge@design-forge-dev      # note the @marketplace qualifier
+claude plugin validate .                          # catch manifest errors first
+# bump "version" in .claude-plugin/plugin.json (marketplace entries carry no version)
+claude plugin marketplace update forge            # re-read the marketplace
+claude plugin update design-forge@forge           # note the @marketplace qualifier
 ```
 
-Two traps in that block: the unqualified `claude plugin update design-forge` errors with *"Plugin not
-found"*, and the version must be bumped in **both** JSON files or they disagree. Then restart the
+The unqualified `claude plugin update design-forge` errors with *"Plugin not found"*. Then restart the
 session.
 
 ---

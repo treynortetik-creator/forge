@@ -30,8 +30,8 @@ Two ways to make the film:
 - **Lane B — Cinematic footage (opt-in):** the film is real generated video, chained
   shot-to-shot and scrubbed on a canvas. **Use Higgsfield `seedance_2_0`, or the newest
   Seedance the account exposes** (`higgsfield model list` — take the highest full
-  version, *not* `seedance_2_0_mini`). Kie.ai Veo 3.1 via `kie-chain.py` is the alternate
-  when there is a Kie key and no Higgsfield credits. Both pin every clip at BOTH ends;
+  version, *not* `seedance_2_0_mini`). With no Higgsfield credits and a Kie key, use Kie's own
+  Seedance next, then Kie Veo 3.1 via `kie-chain.py`. All must pin every clip at BOTH ends;
   an engine that can only pin the start is not good enough for this lane. Needs the
   user's own account + credits. This is the signature look.
 
@@ -122,7 +122,7 @@ From the interview, develop **2–3 named creative concepts** and pitch them. Ru
   count, and (Lane B) the estimated credits.
 - **Adversarial sparring on the concepts — MANDATORY, never skipped.** Before presenting,
   the concepts get attacked by something that did not write them. **Default to a fresh
-  sub-agent** (the Task tool) — same model is completely fine. A second frontier-model CLI
+  sub-agent** (the Agent tool) — same model is completely fine. A second frontier-model CLI
   (`codex`, `gemini`) is a nice-to-have, not a requirement: `codex exec` boots a whole
   agent session per question, so under load it can take minutes while printing nothing,
   which is indistinguishable from a hang to anyone watching. If you do use it, the
@@ -325,7 +325,7 @@ and swap only the generate/wait/download calls for that engine's CLI or API. In 
    film for a mobile build). Verify the provider's current schema before spending, then
    poll with `jobs/recordInfo?taskId=…`.
 
-   *Higgsfield path:* `scripts/chain-step.sh` drives Higgsfield. **Use `seedance_2_0` —
+   *Higgsfield path:* `scripts/chain-step.sh` drives Higgsfield (set `SEEDANCE_MODEL` to pick a newer model; it defaults to `seedance_2_0`). **Use `seedance_2_0` —
    or whatever the newest Seedance is at the time you read this.** Check with
    `higgsfield model list` and prefer the highest Seedance version available; never fall
    back to an older Seedance or a non-Seedance model because a command failed once.
@@ -337,7 +337,7 @@ and swap only the generate/wait/download calls for that engine's CLI or API. In 
    ```
    higgsfield generate create seedance_2_0 \
      --start-image kf07.png --end-image kf08.png \
-     --prompt "…" --duration 8 --resolution 1080p
+     --prompt "…" --duration 5 --resolution 1080p
    ```
 
    Ask the provider for a current quote before generation. A scroll-film is silent, so
@@ -385,7 +385,7 @@ You are the orchestrator and the designer. Spend frontier tokens only where tast
 | Work | Who does it | Cost |
 |---|---|---|
 | Concepts, art direction, palette, type, layout, motion, copy, the build, design review | **You (Claude)** — never delegated. Run design on the strongest model available. | frontier, worth it |
-| Concept sparring — attacking the pitch, one wildcard angle (optional, if a second CLI exists) | **Another frontier model** (e.g. GPT/Codex, Gemini) — strategy text only, never design | one cheap call |
+| Concept sparring — attacking the pitch, one wildcard angle | A **fresh sub-agent**; a second frontier-model CLI is optional — strategy text only, never design | one cheap call |
 | Drafting each chapter's video prompt; writing one after-film section | Claude **sub-agents**, fanned out in parallel | cheap, parallel |
 | Frame extraction, SSIM gating, assembly, seam sampling, jank test, screenshots, deploy | **Pure shell — no model** (`scripts/*`, ffmpeg, puppeteer, vercel) | ~free |
 
@@ -411,8 +411,14 @@ Fan out independent pieces concurrently; keep the taste-bearing spine on yoursel
 fails.** `verify.js` and `shot.js` need `puppeteer-core` and a system Chrome/Chromium:
 
 ```bash
-cd ${CLAUDE_PLUGIN_ROOT}/skills/scroll-film-studio/scripts && npm install
+mkdir -p "${CLAUDE_PLUGIN_DATA}"
+cp "${CLAUDE_PLUGIN_ROOT}"/skills/scroll-film-studio/scripts/{package.json,package-lock.json} "${CLAUDE_PLUGIN_DATA}"/
+npm ci --prefix "${CLAUDE_PLUGIN_DATA}"
 ```
+
+The packages go in the plugin's data folder because the plugin folder is replaced on every update.
+Put `NODE_PATH="${CLAUDE_PLUGIN_DATA}/node_modules"` in front of each `node` command that runs
+`verify.js` or `shot.js`.
 
 `node_modules` is deliberately not shipped in this skill, so a downloaded copy will throw
 `Cannot find module 'puppeteer-core'` until that runs once. Set `CHROME_PATH` if Chrome is
@@ -429,7 +435,7 @@ screenshots) — that's why this harness exists.
 **Never run a preview server in the foreground.** It never exits, so the tool call blocks
 until the whole turn is killed — an agent that does this loses the entire build with no
 error message, only a truncated transcript. Always `nohup … &`, then poll the port with
-curl, and `pkill` it when finished. The same goes for any long-running process.
+curl, and stop the PID you started (`$!`) when finished; never `pkill` by pattern. The same goes for any long-running process.
 
 **Then `node ${CLAUDE_PLUGIN_ROOT}/skills/scroll-film-studio/scripts/copy-gate.js site/index.html` — it must exit 0 before you ship.**
 Free, deterministic, no model. It fails the build if the page narrates its own concept
@@ -485,7 +491,7 @@ Protection) — point them there, don't change their security settings for them.
 ## OPERATIONAL TRAPS
 
 - **Never run a preview server in the foreground.** It never returns, the turn dies, and
-  the whole build is lost with no error. `nohup … &`, poll with curl, `pkill` after.
+  the whole build is lost with no error. `nohup … &`, poll with curl, then stop the PID you started.
 - **Never let two writers touch one file.** If a human or another agent is editing the
   page you are editing, stop one of them first. Interleaved writes corrupt silently.
 - **A long autonomous build will hit context compaction.** Instructions given in chat are

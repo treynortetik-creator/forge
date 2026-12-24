@@ -1,18 +1,21 @@
-# Generation models — OpenRouter, verified live 2026-08-07 16:56 MST
+# Generation models — OpenRouter, lists checked 2026-12-24
 
 Key in `.env` as `OPENROUTER_API_KEY`. Never echo it.
 
 ---
 
-## 🖼️ Image — the `/api/v1/chat/completions` endpoint
+## 🖼️ Image
 
-Image models are normal chat models with `image` in `architecture.output_modalities`. **Nine of them
-as of today.** Find them with:
+Two lists, both readable without a key (15 and 71 models on 2026-12-24):
 
 ```bash
-curl -sS -H "Authorization: Bearer $OPENROUTER_API_KEY" https://openrouter.ai/api/v1/models \
+curl -sS https://openrouter.ai/api/v1/images/models    # every image model: POST /api/v1/images
+curl -sS https://openrouter.ai/api/v1/models \
  | python3 -c "import json,sys;[print(m['id'],'|',m['name']) for m in json.load(sys.stdin)['data'] if 'image' in (m.get('architecture',{}).get('output_modalities') or [])]"
+                                                       # the subset that also takes /api/v1/chat/completions
 ```
+
+`POST /api/v1/images` takes `model` and `prompt` (optional `aspect_ratio`, `resolution`, `n`, `input_references`). Models served only there fail on `/chat/completions`.
 
 | Model ID | Marketing name | $/image-output token | Use it for |
 |---|---|---|---|
@@ -20,8 +23,9 @@ curl -sS -H "Authorization: Bearer $OPENROUTER_API_KEY" https://openrouter.ai/ap
 | `google/gemini-3.1-flash-image` | **Nano Banana 2** | 0.00006 | **The workhorse.** Default choice |
 | `google/gemini-3.1-flash-lite-image` | Nano Banana 2 Lite | 0.00003 | Bulk, thumbnails, variations |
 | `openai/gpt-5.4-image-2` | **GPT-5.4 Image 2** | 0.00003 | ⭐ **Best at text inside the image** and at following a long compositional prompt. This is what people usually mean by "ChatGPT Image 2" |
-| `openai/gpt-5-image` / `-mini` | GPT-5 Image | 0.00004 / 0.000008 | Prior generation, cheaper |
-| `google/gemini-2.5-flash-image` | Nano Banana (original) | 0.00003 | Superseded |
+| `google/gemini-2.5-flash-image` | Nano Banana (original) | 0.00003 | Superseded; listed to expire 2027-03-15 |
+
+**Newer, listed but not compared here:** `google/gemini-nano-banana-3`, `google/gemini-nano-banana-2.1`, `openai/gpt-image-2.6-sunburst` (detail, text-heavy), `openai/gpt-image-2.6-flare`, `openai/gpt-image-2.5-flare` (the one `game-forge` used). Try one against the table's pick before switching.
 
 **Picking between the two families:** Gemini/Nano Banana is stronger on photographic realism, lighting
 and material. GPT-5.4 Image 2 is stronger on **legible text in the image**, diagram-like layouts, and
@@ -34,36 +38,22 @@ obeying a precise multi-part instruction. If the image contains words, go OpenAI
 
 ## 🎬 Video — the SEPARATE `/api/v1/videos` async API
 
-🔴 **Video models are NOT in `/api/v1/models`.** That endpoint is text and image only. Grepping it
+🔴 **Video models are NOT in `/api/v1/models`.** That endpoint does not list them. Grepping it
 "proves" video does not exist and the proof is worthless. **That mistake is easy to make, and easy to repeat.**
 
 ```
-GET  /api/v1/videos/models                      ← THE LIST. 21 models. Check HERE.
+GET  /api/v1/videos/models                      ← THE LIST (no key). Check HERE.
 POST /api/v1/videos                             ← submit; returns {id, polling_url, status:"pending"}
 GET  /api/v1/videos/{jobId}                     ← poll until status == "completed"
 GET  /api/v1/videos/{jobId}/content?index=0     ← download the mp4
 ```
 A GET on `/api/v1/videos` returns **404 — it is POST-only.** That 404 is what made it look absent.
 
-### Live list, 21 models (verified with a cache-busted request, 2026-08-07 16:56 MST)
-
-`bytedance/seedance-2.0` · `-2.0-fast` · `-1-5-pro` · `openai/sora-2-pro` · `google/veo-3.1` ·
-`-3.1-fast` · `-3.1-lite` · `runway/gen-4.5` · `runway/aleph-2` · `kwaivgi/kling-v3.0-pro` ·
-`-v3.0-std` · `kwaivgi/kling-video-o1` · `minimax/hailuo-3` · `minimax/hailuo-2.3` ·
-`black-forest-labs/flux-3-video` · `x-ai/grok-imagine-video-1.5` · `x-ai/grok-imagine-video` ·
-`alibaba/wan-2.7` · `-2.6` · `alibaba/happyhorse-1.1` · `-1.0`
-
-### 🔴 CORRECTION — Seedance 2.5 is NOT on OpenRouter
-
-On 2026-08-07 an assistant claimed `bytedance/seedance-2.5` had been added, and used that to argue
-Higgsfield's early access was not a real differentiator. **That was wrong.** A cache-busted query of
-`/api/v1/videos/models` on the same day returns 21 models and the only Seedance entries are
-`2.0`, `2.0-fast`, and `1-5-pro`. Dated build strings confirm it: `seedance-2.0-20260414`.
-
-**Consequence for the Higgsfield decision:** early access to 2.5 IS a real Higgsfield differentiator
-today. The rest of the earlier comparison stands — `soul-id` character consistency, backend prompt
-enhancement, the post-production chain — but the "no early-access moat" line was built on a bad fact.
-**Re-check `/api/v1/videos/models` before repeating any version claim.**
+**Query the list before naming a model or a version.** It changes fast: 37 entries on 2026-12-24,
+including `bytedance/seedance-2.6`, `-2.5`, `-2.0`, `-2.0-fast`, `google/veo-3.1` (`-fast`, `-lite`),
+`google/gemini-omni-1.2-flash`, `minimax/hailuo-3`, `-3-max`, `alibaba/wan-3.0`, `heygen/heygen-video-1`,
+`black-forest-labs/flux-3-1-video` and `runway/gen-4.5`. Each entry states its own
+`supported_durations`, `supported_resolutions` and `supported_frame_images`.
 
 ### Working image-to-video request
 
@@ -84,9 +74,9 @@ and is actually the wrong endpoint.
 
 ### 💰 Real cost, not the sticker
 
-The `/videos/models` response carries an **empty `pricing` object** — the API will not tell you.
-Observed billing: a **5-second 1280x720 Seedance 2.0 clip cost $0.756** against an advertised
-$0.06726/sec (which implies $0.34).
+The `/videos/models` entries carry `pricing_skus` (per second or per video token, model by model).
+Treat them as a floor. Observed billing on 2026-08-07: a **5-second 1280x720 Seedance 2.0 clip cost
+$0.756** against an advertised $0.06726/sec (which implies $0.34).
 
 **Budget 2× the advertised per-second price.** Four clips ≈ $3, over the $1 dry-run threshold.
 **Quote the real number and ask before submitting.**
@@ -135,24 +125,20 @@ agent initially reported this as independently double-verified when it was not. 
 the primary source, by the main session. Recording that because laundered corroboration is worse than
 an honest single source.)* **Nothing in this repo referenced Imagen**, so nothing broke.
 
-**Sora** is the one that affects this file: `openai/sora-2-pro` is listed above and is live on
-OpenRouter today, but OpenAI is exiting video generation on 2026-09-24 **with no successor named** —
-the recommended-replacement column is literally `---` for every row including the API itself. Treat
-that line as dead on arrival for anything built after today.
-
-Also current as of this check: there is **no Runway Gen-5 and no Veo 4**. Latest are `gen4.5` and
-`veo-3.1-*`; Luma is `ray-3.2`; `aleph` is now `aleph2`. Veo 3.1 preview has no announced shutdown.
+**Sora** is no longer in OpenRouter's video list (checked 2026-12-24); do not build on it. There is
+still no Runway Gen-5 and no Veo 4 in that list.
 
 ### Routing note
-Aggregators were price-checked against direct vendors on both modalities and **there is no markup** —
-Kling 3.0 1080p $0.112/s, MiniMax H3 2K $0.13/s, Veo 3.1 w/ audio $0.40/s, Recraft V4.1 $0.035, FLUX.2
-pro $0.03/MP all identical direct vs fal vs OpenRouter. So route through an aggregator: going direct
-buys nothing and costs you Kling's expiring prepaid units (30-180 days, no rollover) and Alibaba's
-region-locked hosts. ⚠️ **Ideogram is absent from OpenRouter entirely** (0 of 43 image models); fal
-carries 34. If typography or design-decomposition matters, OpenRouter alone will not cover it.
+Aggregators were price-checked against direct vendors on 2026-08-13 and showed **no markup**, so route
+through an aggregator: going direct buys nothing and can cost you expiring prepaid units or
+region-locked hosts. Coverage changes: on 2026-12-24 OpenRouter lists no Kling video model and no
+Ideogram image model, so go elsewhere for those.
 
 ⚠️ **Recraft brand styles are V2/V3 only.** Verbatim from their docs: *"Styles are not supported on V4
 and V4.1 models... The `style` and `style_id` parameters only apply to V2 and V3 models."* Only
 `recraftv2`, `recraftv2_vector`, `recraftv3`, `recraftv3_vector` accept a custom `style_id`. So
 brand-locked vector means `recraftv3_vector` at $0.08/image, and **you cannot combine V4.1 quality
 with a custom brand style.** That is an architecture fork, not a footnote.
+
+OpenRouter also lists `recraft/recraft-v4-styles*` models (2026-12-24), which take a style reference image
+rather than a `style_id`; not tested here.

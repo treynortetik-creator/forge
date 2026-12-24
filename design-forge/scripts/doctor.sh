@@ -48,7 +48,7 @@ for bin in google-chrome google-chrome-stable chromium chromium-browser brave-br
   have "$bin" && CHROME_FOUND="$bin"
 done
 if [ -n "$CHROME_FOUND" ]; then
-  row "Chrome" ok "$CHROME_FOUND — pair the claude-in-chrome extension"
+  row "Chrome" ok "$CHROME_FOUND — connect a browser tool to Claude"
 else
   row "Chrome" no "MISSING — no screenshots, no measurement, no craft critic"
 fi

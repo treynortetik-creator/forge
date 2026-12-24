@@ -6,6 +6,7 @@
 # Mechanical lane — no model. Requires: higgsfield CLI (logged in), ffmpeg, python3, curl.
 #
 #   resolution defaults to 1080p. Use 480p for cheap draft passes (mode auto-switches to fast).
+#   SEEDANCE_MODEL picks the model (default seedance_2_0). Check `higgsfield model get <model>` first.
 set -e -o pipefail
 DIR=$1; NAME=$2; START=$3; END=$4; PROMPT=$5; RES=${6:-1080p}; PREV=${7:-}
 if [[ -z "$DIR" || -z "$NAME" || -z "$START" || -z "$END" || -z "$PROMPT" ]]; then
@@ -22,11 +23,14 @@ fi
 for bin in higgsfield ffmpeg ffprobe python3 curl; do
   command -v "$bin" >/dev/null || { echo "missing dependency: $bin"; exit 1; }
 done
+MODEL=${SEEDANCE_MODEL:-seedance_2_0}
 MODE=std; [[ "$RES" == "480p" || "$RES" == "720p" ]] && MODE=fast
+# Seedance 2.5 has no std/fast; it takes start and end images only in omni_reference mode.
+[[ "$MODEL" == seedance_2_5 ]] && MODE=omni_reference
 mkdir -p "$DIR"
 
 echo "[$NAME] creating job ($RES/$MODE, audio off)..."
-CREATE=$(higgsfield generate create seedance_2_0 \
+CREATE=$(higgsfield generate create "$MODEL" \
   --prompt "$PROMPT" \
   --start-image "$START" \
   --end-image "$END" \

@@ -5,7 +5,7 @@ description: Takes a goal and a real-world reference, extracts what actually mak
 
 # Design Loop
 
-> **Provenance.** Adapted 2026-08-11 from "The Design Loop: Free Guide" (Notion), which is itself a variation on the **Gauntlet Loop invented by Matt Shumer**. Credit is his. Two deliberate changes for this machine are marked 🔶 below; everything else is faithful to the source.
+> **Provenance.** Adapted 2026-08-11 from "The Design Loop: Free Guide" (Notion), which is itself a variation on the **Gauntlet Loop invented by Matt Shumer**. Credit is his. Two deliberate changes are marked 🔶 below; everything else is faithful to the source.
 
 **The whole idea in one line:** a critic that shares memory with the builder is grading its own homework. Everything else here is detail.
 
@@ -163,19 +163,19 @@ You never write a critic from scratch. The three roles are fixed so they never c
 |---|---|---|---|
 | **Brief** | The stated goal only, ignoring aesthetics | Sonnet | Simple judgment, no vision needed |
 | **System** | `design-system.md` only | 🔶 **Sonnet** (source says Haiku) | Mechanical adherence checking |
-| **Craft** | `bar.md` + rendered frames, never the code | **Strongest available** (Opus, or Fable for a hero asset) | Never downgrade this one. A cheap craft critic approves everything and the loop dies on round one. |
+| **Craft** | `bar.md` + rendered frames, never the code | **Strongest available Opus** | Never downgrade this one. A cheap craft critic approves everything and the loop dies on round one. |
 
 🔶 **Deviation 1, and it is deliberate.** The source assigns the System critic to Haiku. **Set a hard floor at your second-strongest model instead.** A pinned cheap model ages badly, and a mechanical adherence check that quietly misses violations is the invisible kind of failure. The cost delta is not real money here (see below), and a mechanical adherence check that quietly misses violations is exactly the invisible failure the floor exists to prevent. **Use Sonnet.**
 
 ---
 
-## 🔶 Cost, honestly (Deviation 2: rewritten for this machine)
+## 🔶 Cost, honestly (Deviation 2)
 
 The source is right that a cost line inside a prompt is a wish, not a brake, because the model cannot reliably see its own spend. **Do not print a fabricated dollar figure. Show round count and pieces elapsed instead.**
 
-The source's own reported extreme: a 19-hour F1 game build ran **1.7B tokens, 137 agents, ~$1,200 API**. That is the far end, not a landing page. But it is the honest shape of the trade: **this is powerful because it is expensive.**
+The source's own reported extreme: a 19-hour F1 game build ran **1.7B tokens, 137 agents, ~\$1,200 API**. That is the far end, not a landing page. But it is the honest shape of the trade: **this is powerful because it is expensive.**
 
-**What is different here:** many users run a flat-rate plan, not metered API. So the brake is **not dollars, it is the weekly limit and session capacity.** Controls, in the order that actually works:
+**What is different on a subscription:** many users run a flat-rate plan, not metered API. So the brake is **not dollars, it is the weekly limit and session capacity.** Controls, in the order that actually works:
 
 1. **Watch it and stop it. You are the brake.** Say this out loud at kickoff.
 2. **Cap the pieces to three or four, not the rounds.** Every extra piece multiplies the run.
@@ -194,24 +194,24 @@ The source's own reported extreme: a 19-hour F1 game build ran **1.7B tokens, 13
 - **Over-specifying.** Every extra instruction is one fewer decision the model makes with its own judgment.
 - **A bar with no contrast rule.** Checking colour *identity* (is it the right hex) while never
   checking colour *legibility* passes a page with seventeen WCAG failures. Ship the accessibility
-  block from `references/mechanisms.md` in every bar; it is normative, numeric and free.
+  block from `${CLAUDE_PLUGIN_ROOT}/references/mechanisms.md` in every bar; it is normative, numeric and free.
 - **No false-positive budget.** Keep a few fixed pages with known verdicts, **including deliberately
   clean ones**, and check what your critics say about them. A clean page that produces zero findings
   is the test that matters. The exposure is not missed defects, it is confident invented ones.
 
 ---
 
-## Local wiring (this machine)
+## Local wiring
 
-- **Rendering for the craft critic:** `claude-in-chrome` screenshots for HTML/sites. For a doc, render via any markdown-to-HTML converter, then screenshot. For 3D or diagram assets, the Blender / Inkscape / Graphviz toolchain in `art-department`.
-- **Fetching the bar:** if the reference is a JS app (Notion, Figma, most SPAs), **WebFetch returns the shell and tells you nothing.** Navigate `claude-in-chrome` to it and read `document.body.innerText`, freezing it to a `window.__X` global first so slices stay consistent while the page lazy-renders. `javascript_tool` output caps around 1,000 characters, so slice at ~880.
-- **Design system:** if the project has no `design-system.md`, pull a real one with `scripts/tokens.py` (12 first-party sources) or use your house brand kit. **Say which one you used rather than inventing a system**, because an invented system makes the System critic unfalsifiable.
+- **Rendering for the craft critic:** screenshots from a browser tool for HTML/sites. For a doc, render via any markdown-to-HTML converter, then screenshot. For 3D or diagram assets, the Blender / Inkscape / Graphviz toolchain in `art-department`.
+- **Fetching the bar:** if the reference is a JS app (Notion, Figma, most SPAs), **WebFetch returns the shell and tells you nothing.** Navigate a browser tool to it and read `document.body.innerText`, freezing it to a `window.__X` global first so slices stay consistent while the page lazy-renders. Some browser tools cap script output near 1,000 characters, so slice at ~880.
+- **Design system:** if the project has no `design-system.md`, pull a real one with `${CLAUDE_PLUGIN_ROOT}/scripts/tokens.py` (12 first-party sources) or use your house brand kit. **Say which one you used rather than inventing a system**, because an invented system makes the System critic unfalsifiable.
 - **Critic isolation:** spawn each critic with the `Agent` tool as a separate subagent. Give it the rendered artifact and the relevant judging file **only**. Never pass it the build transcript, the builder's reasoning, or the other critics' verdicts.
 - **Never give a critic a memory-search tool.** It is irrelevant to judging a rendered artifact, and it invites the critic to grade intent instead of result.
 
 ## Related
 
 - **`design-audit`**: the measurement layer this loop should always run first
-- **`references/mechanisms.md`**: citable numeric rules (WCAG, Bringhurst, Butterick) with each
+- **`${CLAUDE_PLUGIN_ROOT}/references/mechanisms.md`**: citable numeric rules (WCAG, Bringhurst, Butterick) with each
   source marked normative / practitioner / convention / folklore, so a bar is defensible
 - `skills/art-department/`: rendering and asset generation

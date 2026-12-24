@@ -1,7 +1,7 @@
 ---
 name: design-audit
 description: Measure a rendered page against design mechanisms instead of eyeballing it. Computes type ladder, size floor, worst-case accent count across every scroll position, prose measure, shadows, vertical rhythm, alignment axes, WCAG contrast, and token counts. Use before declaring any page done, as the evidence layer under design-loop, or any time a design claim needs a number instead of an opinion. Triggers on "design audit", "measure this page", "check the design", "is this accessible", "audit the CSS".
-allowed-tools: [Read, Write, Edit, Bash, Glob, Grep]
+allowed-tools: Read Glob Grep Bash(python3 -m http.server *)
 ---
 
 # Design Audit
@@ -117,7 +117,7 @@ see**. All are fixed, and the lesson generalises to any check you add:
 **And one I introduced while fixing the others:** widening `rgb()` to carry alpha broke `sameColor`,
 which compared element-wise against a 3-channel target — `undefined` in the 4th slot made every
 comparison `NaN`, silently turning every accent scan into "not found." **Caught by the probe page, not
-by re-reading the diff.** Keep `scripts/audit/test-contrast.js` and a probe page in the loop.
+by re-reading the diff.** Keep `${CLAUDE_PLUGIN_ROOT}/scripts/audit/test-contrast.js` and a probe page in the loop.
 
 ### Tiers — not every rule is a standard
 

@@ -150,12 +150,11 @@ Closing the old `ImageBitmap`s matters — skipping it leaks GPU memory on every
 - A headless run is the deterministic check — fixed viewport, no pane involved. It ships
   with this skill at `scripts/shot.js`. **One-time setup on a new machine:**
 
-```bash
-cd ${CLAUDE_PLUGIN_ROOT}/skills/scroll-film-studio/scripts && npm install   # once, pulls puppeteer-core
-```
+Install `puppeteer-core` once as `SKILL.md` shows under VERIFY. In this file, `<plugin-data>` and
+`${CLAUDE_PLUGIN_ROOT}` are the folders that section names; they are not set in your shell.
 
 ```bash
-node ${CLAUDE_PLUGIN_ROOT}/skills/scroll-film-studio/scripts/shot.js \
+NODE_PATH="<plugin-data>/node_modules" node ${CLAUDE_PLUGIN_ROOT}/skills/scroll-film-studio/scripts/shot.js \
      http://localhost:PORT out.png 1440 900 0.35   # url, out, w, h, scrollFraction
 ```
 

@@ -7,23 +7,13 @@ description: >
   verified free asset sources, the OpenRouter image/video models with real costs,
   the local toolchain (Blender, Inkscape, ImageMagick, Graphviz), the house style
   that keeps output from looking like AI slop, and the license gate. Triggers:
-  "make this look good", "design", "visual", "slide", "diagram", "image",
+  "make this look good", "which visual tool", "visual", "slide visuals", "diagram", "image",
   "render", "cover", "asset", "brand", "wow factor".
 ---
 
 # Art Department
 
-**The standing order:**
-
-> *"if you're able to create 3D objects that we could have been putting into our HTML files… everything
-> that we've done to this point could have looked substantially better."*
->
-> *"Be sure, for this software, that you figure out ways for yourself to interact with them on your
-> own… I don't want to have to learn to use new software! These would be tools that you would
-> leverage, not me."*
-
-**He never opens these tools. You drive all of them.** He looks at the output.
-
+**You run these tools; the user looks at the output.** Aim for work that looks made, not generated.
 
 ---
 
@@ -75,8 +65,8 @@ Only go to `references/asset-sources.md` when the library does not already have 
 | A photo of a real person, anything else | **Keyed stock, non-identifiable framing.** See the privacy note below | Generating one. Museums have nothing modern |
 | An illustrated scene | **illlustrations.co / IRA Design** (MIT) or **DiceBear Open Peeps** (CC0) | unDraw (license bars automation), Absurd Design (non-commercial) |
 | A stylized image that must not exist anywhere else | **OpenRouter image models** — `references/generation-models.md` | Stock |
-| Motion where the SUBJECT moves | **OpenRouter `/videos`** (Seedance/Veo/Kling) | Blender camera-push. That gets caught immediately: a zoom-in/zoom-out is not animation, it is a pan over a still |
-| Motion where only the CAMERA moves | **Blender** 2.5D displacement — free, instant, no API cost | Burning $0.75 on a video call |
+| Motion where the SUBJECT moves | **OpenRouter `/videos`** (Seedance/Veo/Hailuo) | Blender camera-push. That gets caught immediately: a zoom-in/zoom-out is not animation, it is a pan over a still |
+| Motion where only the CAMERA moves | **Blender** 2.5D displacement — free, instant, no API cost | Burning \$0.75 on a video call |
 | Music / audio bed | **Free Music Archive** — but read the license gate below | Assuming FMA is crawlable. It is not |
 | A branded HTML deliverable | A templated converter with your brand baked in, so the tokens cannot drift per-document | Hand-rolling the brand each time |
 
@@ -98,7 +88,7 @@ type stack, tokens, and any approved photography should come off disk or out of 
 out of your memory of what the brand looks like. **Stop approximating the brand** — an approximated
 logo is the single most obvious tell in a deliverable.
 
-> Keep your own house brand in a `references/house-brand.md` beside this file: the real logo files,
+> Keep your own house brand in a `house-brand.md` file in this skill's `references` folder: the real logo files,
 > the token values, the type stack, and the hard rules ("never on a busy background", "never recolour
 > the mark"). It is deliberately not shipped with this plugin, because a house brand is yours.
 
@@ -171,6 +161,8 @@ looking at what was actually there.
 **Look at the artifact as a viewer, not as its author.** A screenshot that proves the code ran is not
 the same as a screenshot that proves the thing is good.
 
+**Run your own anti-slop check before shipping, if you have one.**
+
 **For a Blender render:** the `blender` MCP (port 9877) takes viewport screenshots. Look before you
 commit to a 96-sample Cycles run.
 
@@ -187,8 +179,8 @@ use **`photo-to-3d-loop`**, which measures instead.
   these first.
 - **Museum + CC0 APIs are free.** Six of the eight primary sources need no key at all.
 - **Image generation is cheap** — fractions of a cent per image. Not worth asking about.
-- **Video is not.** A 5-second 720p Seedance clip billed **$0.756** against a $0.34 sticker. Budget
-  **2× the advertised per-second price.** Four clips ≈ $3, which is over the $1 dry-run threshold —
+- **Video is not.** A 5-second 720p Seedance clip billed **\$0.756** against a \$0.34 sticker. Budget
+  **2× the advertised per-second price.** Four clips ≈ \$3, which is over the \$1 dry-run threshold —
   **quote the real number and ask first.**
 
 ---
