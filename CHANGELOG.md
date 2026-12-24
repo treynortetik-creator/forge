@@ -1,5 +1,28 @@
 # Changelog
 
+## 2026-12-24
+
+### design-forge 0.5.1
+
+- `photo-to-3d-loop`: split into a short `SKILL.md` plus five `references/` files; the text moved, it was not rewritten. Corrected: `Explore` has Bash, so it is not a write-proof critic; the harness has eight scripts (`joints.py` was missing from the table).
+- `art-department`: model lists checked against OpenRouter on 2026-12-24 (dedicated image endpoint added, stale video list and Sora removed); narrower triggers.
+- `design-loop`: any browser tool; strongest available Opus for the craft critic; plugin-root paths.
+- `design-audit`: `allowed-tools` cut to reading, searching and the local preview server.
+- `scroll-film-studio`: one engine fallback order; `SEEDANCE_MODEL` overrides the model in `chain-step.sh`; npm packages install into the plugin data folder; stop servers by PID.
+
+### game-forge 0.1.1
+
+- Script commands use `${CLAUDE_SKILL_DIR}`, so they run from your project folder. Dollar amounts are escaped so skill loading no longer replaces them. Generic examples in the shipping reference.
+
+### deck-forge 0.1.2
+
+- `deck-builder`: the Python snippet uses the plugin path Claude Code fills in.
+
+### Repository
+
+- `scripts/validate.sh` fails on an unescaped `$<digit>` and on script paths that do not resolve.
+- The old internal audit report is gone.
+
 ## 2026-11-22
 
 ### explainer-forge 0.2.0
@@ -52,6 +75,12 @@ Ten skills from building a Phaser 4 roguelite and a Phaser 3 tower-defense game 
 - `build-a-game`: the end-to-end tutorial. Fourteen ordered phases from stack research to a shipped demo, each with the skill to load, a measured done-gate and the top traps, plus the agent team workflow, the trailer method and how to add a lesson.
 - `game-lessons` (architecture, Phaser 4 traps, game feel, agent workflow, shipping), `game-qa-loop` (CLI, tiered bots, headless screenshots, proof ladder, perf, feedback loop, highlight reel), `sprite-pipeline-3d` (Blender bake to 8-direction sprites with gates), `local-3d-gen` (Pixal3D and TRELLIS.2 on Apple Silicon), `local-models` (the free local model menu with licences), `art-waves` (batched 2D art with `art-measure`, `palette-audit` and a taste file), `levels-and-backgrounds` (room templates, layered backgrounds, tower-defense levels), `typography` (pen-writer hands and font gates), `game-audio` (voice casting, music gates, loudness).
 - Scripts are generalised from the two games' tooling; no third-party code or model weights are vendored. Smoke notes per skill are in the README: Blender, sharp and Python scripts were run on synthetic inputs, audio packers and several gates were syntax-checked only.
+
+## 2026-11-10
+
+- Added `scripts/validate.sh`.
+- design-forge: `install.sh` rejects unknown options; photo-to-3d and scroll-film scripts handle `--help`; a description brought under 1,024 characters.
+- deck-forge and proof-forge: README and LICENSE added.
 
 ## 2026-10-14
 
@@ -124,3 +153,10 @@ Lessons from producing a 3:39 music video end to end (about 60 paid clips, three
   wikilink syntax that does not resolve in a plugin, the older `voice` flow without register sampling, and no
   `edit_diff.py` post-pass safety check).
 - Version bump so `claude plugin update` picks up the repo state.
+
+## 2026-08-14
+
+### deck-forge 0.1.0 and 0.1.1, proof-forge 0.1.0 and 0.1.1 (new)
+
+- deck-forge: a deck builder that draws from shapes and an audit that measures the result; 0.1.1 fixed the documented Python entry point and overclaims found in review.
+- proof-forge: `render-diff`, which marks where two exports differ.

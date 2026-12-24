@@ -163,7 +163,7 @@ Restart the session or `/clear` afterwards so the skills load.
 
 **design-forge has an optional toolchain** (ImageMagick, Inkscape, Graphviz, ffmpeg, DuckDB) — see
 `design-forge/scripts/install.sh --tools` and `design-forge/scripts/doctor.sh`, which reports what is
-missing *and what each gap actually costs you*. Neither plugin requires it; both run on `python3` and
+missing *and what each gap actually costs you*. No plugin requires it; design-forge runs on `python3` and
 a browser.
 
 ---
@@ -301,13 +301,13 @@ Stills get a bounding box and a per-tile heat map. Audio gets a phase-invert nul
 rather than statistical: identical audio cancels to digital silence, and a 0.1% gain change surfaces
 at −78 dBFS.
 
-31 tests, fixtures generated with ffmpeg at run time.
+57 tests, fixtures generated with ffmpeg at run time.
 
 ---
 
 ## Attribution
 
-Both plugins stand on other people's work and say so.
+These plugins stand on other people's work and say so.
 
 - **design-loop** is adapted from *The Design Loop*, itself a variation on the **Gauntlet Loop
   originated by Matt Shumer**. The method is his.
@@ -315,7 +315,7 @@ Both plugins stand on other people's work and say so.
   Nerdy Novelist**, plus **Wulf Moon**'s framework and **Browne & King's *Self-Editing for Fiction
   Writers***. Each note names its source in frontmatter. Full detail: **[story-forge/NOTICES.md](story-forge/NOTICES.md)**.
 - 🔴 **The de-sloppifier's AI-vocabulary lists overlap Wikipedia's *Signs of AI writing*, which is
-  CC BY-SA** — attribution and share-alike required. Credited in both plugins' notices. If you reuse
+  CC BY-SA** — attribution and share-alike required. Credited in the plugin notices. If you reuse
   those lists, carry the attribution.
 - **Two notes were deliberately removed before this went public** because they are third-party
   creative assets rather than summaries of a method — a verbatim prompt and a curated vocabulary list.

@@ -12,10 +12,17 @@
 #   3. Every skills/*/SKILL.md has frontmatter with name == directory name
 #      (lowercase, hyphens, <= 64 chars) and a description of 1..1024 chars.
 #      Every commands/*.md has a description.
-#   4. Every ${CLAUDE_PLUGIN_ROOT}/path in a tracked text file resolves inside its plugin.
-#   5. No hard-coded user paths (/Users/<name>, /home/<name>, C:\Users) and no
+#   4. Every ${CLAUDE_PLUGIN_ROOT}/path in a tracked text file resolves inside its plugin,
+#      and every ${CLAUDE_SKILL_DIR}/path resolves inside its skill. In SKILL.md and command
+#      files a script or reference path must resolve from where it is used: a command line
+#      never runs a bare scripts/... path (it runs in the user's project), and a bare
+#      mention must name a file in the skill's own folder, at the plugin root (if the file
+#      uses ${CLAUDE_PLUGIN_ROOT} somewhere) or in a sibling skill named on the same line.
+#   5. No unescaped $<digit> in a SKILL.md or command body: Claude Code replaces it with an
+#      argument word when the file loads. Write a backslash before the dollar sign.
+#   6. No hard-coded user paths (/Users/<name>, /home/<name>, C:\Users) and no
 #      obvious secrets (API key / token / private key patterns) in tracked files.
-#   6. Every JSON file parses; every .py compiles; every .sh passes `bash -n`
+#   7. Every JSON file parses; every .py compiles; every .sh passes `bash -n`
 #      (or `zsh -n` for #!/bin/zsh scripts when zsh is installed); every .js passes
 #      `node --check` when node is installed.
 #
@@ -150,7 +157,7 @@ for d in plugins:
         if not fm.get("description"): fail(f"{f}: missing description")
 
 # ── 4. ${CLAUDE_PLUGIN_ROOT} references ──────────────────────────────────
-REF = re.compile(r"\$\{?CLAUDE_PLUGIN_ROOT\}?/([A-Za-z0-9_./-]+)")
+REF = re.compile(r"""\$\{?CLAUDE_PLUGIN_ROOT\}?["']?/([A-Za-z0-9_./-]+)""")
 for f in TEXT:
     d = f.split("/")[0]
     if d not in plugins: continue
@@ -161,6 +168,38 @@ for f in TEXT:
                 if not r or "*" in r: continue
                 if not os.path.exists(os.path.join(d, r)):
                     fail(f"{f}:{i}: ${{CLAUDE_PLUGIN_ROOT}}/{r} does not exist")
+
+# ── 4b. paths and dollars in files that load as prompts ──────────────────
+SKILL_REF = re.compile(r"""\$\{CLAUDE_SKILL_DIR\}["']?/([A-Za-z0-9_./-]+)""")
+BARE_RUN = re.compile(r"""(?:\b(?:python3?|node|bash|zsh|sh|tsx)(?:\s+-[A-Za-z]+)*\s+|\s-P\s+|(?<![\w./])\./)(?:scripts|references)/[\w.-]""")
+BARE = re.compile(r"""(?<![\w./{}>"'-])((?:scripts|references)/[A-Za-z0-9_./-]+\.(?:py|sh|mjs|cjs|js|ts|md|json))\b""")
+DOLLAR = re.compile(r"(\\*)\$[0-9]")
+for d in plugins:
+    for f in sorted(glob.glob(f"{d}/skills/*/SKILL.md")) + sorted(glob.glob(f"{d}/commands/*.md")):
+        here = os.path.dirname(f) if f.endswith("/SKILL.md") else None
+        with open(f, encoding="utf-8", errors="replace") as fh: lines = fh.read().split("\n")
+        rooted = any("${CLAUDE_PLUGIN_ROOT}" in x for x in lines)
+        body = 0
+        if lines and lines[0] == "---" and "---" in lines[1:]: body = lines.index("---", 1) + 1
+        for i, line in enumerate(lines[body:], body + 1):
+            if any(len(m.group(1)) != 1 for m in DOLLAR.finditer(line)):
+                fail(f"{f}:{i}: unescaped $<digit> (write \\$)")
+            for m in SKILL_REF.finditer(line):
+                r = m.group(1).rstrip(".,;:)")
+                if here and r and not os.path.exists(os.path.join(here, r)):
+                    fail(f"{f}:{i}: ${{CLAUDE_SKILL_DIR}}/{r} does not exist")
+            if BARE_RUN.search(line):
+                fail(f"{f}:{i}: command runs a bare relative script path; prefix ${{CLAUDE_SKILL_DIR}} or ${{CLAUDE_PLUGIN_ROOT}}")
+                continue
+            for m in BARE.finditer(line):
+                r = m.group(1)
+                if here and os.path.exists(os.path.join(here, r)): continue
+                # a plugin-root file, when this file says where the root is
+                if rooted and os.path.exists(os.path.join(d, r)): continue
+                # another skill's file, when the line names that skill
+                if any(os.path.basename(s) in line and os.path.exists(os.path.join(s, r))
+                       for s in glob.glob(f"{d}/skills/*")): continue
+                fail(f"{f}:{i}: path '{r}' does not resolve from this file's folder")
 
 # ── 5. hygiene ────────────────────────────────────────────────────────────
 USERPATH = re.compile(r"(/Users/[A-Za-z][\w.-]+|/home/[a-z][\w.-]+/|C:\\\\?Users\\\\?[A-Za-z])")
