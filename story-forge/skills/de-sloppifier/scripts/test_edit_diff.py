@@ -197,6 +197,23 @@ check("an altered quote carries before/after so the change is visible",
           for x in E.classify("He said " + _q, "He said " + _q2)
           if x["kind"] == "quote altered"))
 
+# ── added names and numbers ──────────────────────────────────────────────────
+# "Name the noun" and "concrete props" invite an editor to invent. The check should say so
+# without changing the exit code, and stay quiet when the edit only moves words around.
+_added = lambda b, a: sorted(x["detail"] for x in E.classify(b, a) if x["severity"] == "ADDED")
+check("an invented surname and count are reported",
+      _added("The old man sat down. He missed his dogs.",
+             "The old man, Tom Harker, sat down. He missed his three dead dogs.") == ["Tom Harker", "three"])
+check("an invented single name mid-sentence is reported",
+      _added("She called her brother.", "She called her brother, Wendell, at home.") == ["Wendell"])
+check("an invented figure is reported", _added("He ran for years.", "He ran for 14 years.") == ["14"])
+check("ADDED does not count as a deletion",
+      not kinds("He ran for years.", "He ran for 14 years.") & {"number", "named entity"})
+check("FP: moving or repeating a known name is not an addition",
+      _added("Mara left. The two of them had met Joe.", "Joe had met them. The two of them saw Mara leave.") == [])
+check("FP: tightening a sentence is not an addition",
+      _added("It was the case that the door was opened by the wind.", "The wind opened the door.") == [])
+
 print(f"\n{RUN - len(FAILS)}/{RUN} passed")
 if FAILS:
     print("FAILED: " + ", ".join(FAILS))

@@ -4,22 +4,17 @@ edit_diff.py — classify what an edit pass actually did, and escalate the dange
 
 WHY THIS EXISTS
 ---------------
-August et al., PLOS ONE, February 2026: an LLM made 83 corrections to global-health
-papers. **14% made the text worse**, and it silently removed 10 pieces of key
-information — including in-text citations and a reference to a table. A human editor
-made 21 corrections, 90% of them improvements, and **flagged seven unclear passages
-instead of rewriting them**.
+A line edit that quietly deletes a citation looks exactly like a line edit that tightened
+a sentence, and a human reviewing a 90,000-word diff will not catch it. The same goes for
+an edit that invents a name or a number the author never supplied.
 
-Neither AI tool flagged anything. That is the whole problem: a line edit that quietly
-deletes a citation looks exactly like a line edit that tightened a sentence, and a
-human reviewing a 90,000-word diff will not catch it.
-
-So: diff before against after, classify every change, and escalate only the two
-classes that can destroy meaning —
+So: diff before against after, classify every change, and escalate only the
+classes that can change what the text says:
 
     DELETION  a citation, number, quote, cross-reference, or named entity vanished
               (entities only when EVERY occurrence is gone -- see entity_candidates)
     MEANING   a negation flipped, a hedge was removed, or a quantifier changed
+    ADDED     a name or a number that was nowhere in the text before
 
 Everything else (typo, style, punctuation, whitespace) is reported as a count and
 otherwise left alone. The point is to make the dangerous 2% findable, not to
@@ -112,6 +107,11 @@ HEDGE = re.compile(r"\b(?:may|might|could|possibly|perhaps|appears?|seems?|sugge
                    r"allegedly|arguably|tends? to)\b", re.I)
 QUANTIFIER = re.compile(r"\b(?:all|every|none|no one|nobody|always|never|most|many|some|few|"
                         r"several|majority|minority|each|any)\b", re.I)
+
+# Spelled-out numbers from two up, for ADDED only. "One" is mostly a pronoun.
+NUMBER_WORD = re.compile(
+    r"\b(?:two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|(?:thir|four|fif|six|seven|eigh|nine)teen|"
+    r"twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|million)\b", re.I)
 
 TRIVIAL = re.compile(r"^[\s\W_]*$")
 
@@ -272,6 +272,29 @@ def classify(before, after):
                     + (f" ({n} occurrences lost)" if n > 1 else "")),
         })
 
+    # ---- ADDED: a name or number the text never contained. An editor may not invent one. ----
+    # Presence is checked against every capitalised token before, so moving or repeating a
+    # name is silent. A new one-word name is only seen mid-sentence, because a sentence
+    # opener is capitalised by grammar.
+    seen = {t.lower() for t in re.findall(r"[\w'’\-]+", before)}
+    new_by_phrase = {}
+    for tok, phrase in entity_candidates(after).items():
+        if tok.lower() not in seen:
+            new_by_phrase.setdefault(phrase, []).append(tok)
+    for m in re.finditer(r"(?<=[a-z,;] )[A-Z][a-z]{2,}\b", after):
+        tok = m.group(0)
+        if tok.lower() not in seen and tok.lower() not in _ENTITY_STOP and not any(tok in p for p in new_by_phrase):
+            new_by_phrase[tok] = [tok]
+    for phrase in sorted(new_by_phrase):
+        findings.append({"severity": "ADDED", "kind": "new name", "detail": phrase,
+                         "why": "this name was nowhere in the text before the edit: did the author supply it?"})
+    old_nums = norm_numbers(before)
+    new_nums = {n for n in norm_numbers(after) if n not in old_nums}
+    new_nums |= {w.lower() for w in NUMBER_WORD.findall(after)} - seen
+    for item in sorted(new_nums):
+        findings.append({"severity": "ADDED", "kind": "new number", "detail": item,
+                         "why": "this number was nowhere in the text before the edit: did the author supply it?"})
+
     # ---- MEANING: sentence-level semantic flips ----
     sb, sa = sentences(before), sentences(after)
     matcher = difflib.SequenceMatcher(None, sb, sa, autojunk=False)
@@ -313,7 +336,7 @@ def classify(before, after):
                 "detail": old[:180], "why": "a whole sentence was deleted, not rewritten",
             })
 
-    order = {"DELETION": 0, "MEANING": 1}
+    order = {"DELETION": 0, "MEANING": 1, "ADDED": 2}
     findings.sort(key=lambda f: (order[f["severity"]], f["kind"]))
     return findings
 
@@ -337,7 +360,7 @@ def main():
     ap.add_argument("after", type=Path)
     ap.add_argument("--json", action="store_true", help="machine-readable output")
     ap.add_argument("--fail-on", choices=["deletion", "meaning", "any", "none"], default="deletion",
-                    help="exit 1 when findings of this severity exist (default: deletion)")
+                    help="exit 1 when findings of this severity exist; any includes added names and numbers (default: deletion)")
     a = ap.parse_args()
 
     for f in (a.before, a.after):
@@ -349,20 +372,21 @@ def main():
     findings, stats = classify(before, after), counts(before, after)
     n_del = sum(1 for f in findings if f["severity"] == "DELETION")
     n_mean = sum(1 for f in findings if f["severity"] == "MEANING")
+    n_add = sum(1 for f in findings if f["severity"] == "ADDED")
 
     if a.json:
-        print(json.dumps({"stats": stats, "deletions": n_del, "meaning_changes": n_mean,
+        print(json.dumps({"stats": stats, "deletions": n_del, "meaning_changes": n_mean, "additions": n_add,
                           "findings": findings}, indent=2))
     else:
         print(f"\n{a.before.name} → {a.after.name}")
         print(f"  {stats['words_before']:,} → {stats['words_after']:,} words · "
               f"{stats['sentences_changed']} of {stats['sentences_before']} sentences touched")
-        print(f"  🔴 {n_del} deletion(s) of load-bearing content · ⚠️  {n_mean} meaning change(s)\n")
+        print(f"  🔴 {n_del} deletion(s) of load-bearing content · ⚠️  {n_mean} meaning change(s) · ➕ {n_add} added name(s) or number(s)\n")
         if not findings:
             print("  Nothing dangerous found. Style and typo changes are not reported —")
             print("  this check exists to surface the 2% that can destroy meaning.\n")
         for f in findings:
-            mark = "🔴" if f["severity"] == "DELETION" else "⚠️ "
+            mark = {"DELETION": "🔴", "MEANING": "⚠️ ", "ADDED": "➕"}[f["severity"]]
             print(f"  {mark} [{f['kind']}] {f['detail']}")
             print(f"      {f['why']}")
             if "before" in f:
