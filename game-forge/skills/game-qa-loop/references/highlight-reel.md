@@ -40,6 +40,7 @@ soundtrack comes from the music file in step 3). A key is `down` / `up` / `press
 ### Step 2: record
 
 ```bash
+# ${CLAUDE_PLUGIN_ROOT} here means the game-forge plugin folder; it is not set in your shell.
 SK=${CLAUDE_PLUGIN_ROOT}/skills/game-qa-loop/scripts
 bash ${CLAUDE_PLUGIN_ROOT}/skills/game-lessons/scripts/heavy-lock.sh -- node $SK/record-reel.mjs --project <game repo> --out reel-raw --segments segments.json \
      --serve "node server/index.mjs" --serve-env DIST_DIR=dist

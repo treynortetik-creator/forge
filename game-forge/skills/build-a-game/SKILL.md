@@ -135,7 +135,7 @@ bot run of the vertical slice finishes with 0 timeouts; the browser state hash e
 
 **Goal:** every asset type in the first slice has real art through a repeatable pipeline.
 
-**Load, by need:** `game-forge:art-waves` (2D from an image model), `game-forge:sprite-pipeline-3d` (characters in 8 directions from a 3D model), `game-forge:local-3d-gen` (concept art to mesh at $0), `game-forge:local-models` (free local images, TTS, music), `design-forge:photo-to-3d-loop` (a real object from photos).
+**Load, by need:** `game-forge:art-waves` (2D from an image model), `game-forge:sprite-pipeline-3d` (characters in 8 directions from a 3D model), `game-forge:local-3d-gen` (concept art to mesh at \$0), `game-forge:local-models` (free local images, TTS, music), `design-forge:photo-to-3d-loop` (a real object from photos).
 
 1. Pre-flight every request: is it really a 2D asset? Animation strips for a 3D character are something an image model cannot do; bake them.
 2. Build the sprite pipeline against the free stand-in mannequin before any model exists, then feed real meshes (default generator: Pixal3D; Hunyuan3D is out on licence for a worldwide release).
@@ -330,4 +330,4 @@ script to the sibling skill that owns the phase, not here.
 ## Licences and cost
 
 - This skill has no scripts and no dependencies. Its cost is the sum of the sibling skills it points to; the free route covers a first playable (local models, local 3D, headless Chrome), and every paid step (image API, voice, music, 3D credits) has a cap and a dry-run in its own skill.
-- Spend we actually saw is listed in `game-lessons` (Licences and cost). Over about $1, dry-run and ask the owner.
+- Spend we actually saw is listed in `game-lessons` (Licences and cost). Over about \$1, dry-run and ask the owner.

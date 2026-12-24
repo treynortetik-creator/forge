@@ -170,7 +170,7 @@ Budgets are numbers with an owner, a measurement command and a kind (hard gate, 
 the worst measured thing, never lower a budget to pass. Compare **p99 and frames over 33 ms** between two runs of the
 same command on the same machine, paired back to back; headless fps is never the game's fps. Tools, budget table,
 the round-8 case study with receipts and the ordered "where frames go" list: `references/perf-playbook.md`.
-Quick sample: `node scripts/perf-sample.mjs --project <repo> --url "<game url>" --seconds 8`.
+Quick sample: `node "${CLAUDE_SKILL_DIR}"/scripts/perf-sample.mjs --project <repo> --url "<game url>" --seconds 8`.
 
 ### 9. One heavy job at a time
 

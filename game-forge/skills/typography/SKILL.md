@@ -16,7 +16,7 @@ description: >
 
 **The one-line case:** a roguelite needed text that writes itself with a pen, in a period hand
 that reads at 32 px. Stock fonts looked "a bit generic", so we traced an original script font from
-public-domain engravings in about 1h15m for $0 (v1), cleaned it up in a second pass (v2), and
+public-domain engravings in about 1h15m for \$0 (v1), cleaned it up in a second pass (v2), and
 turned every font into a JSON of pen strokes the game animates. The game never loads a font file
 for the effect. Every rule below is a failure with its receipt.
 
@@ -254,5 +254,5 @@ const fonts = (async () => {
   photographer's or library's terms on the image may not be.
 - AI-generated letters may carry no copyright (US Copyright Office position as summarised in the
   2026-10-21 research, not re-read). Human-traced shapes with original joins avoid the question.
-- Cost: v1 own font about 1h15m and $0; v2 cleanup one agent pass; ten further hands from copybook
+- Cost: v1 own font about 1h15m and \$0; v2 cleanup one agent pass; ten further hands from copybook
   scans were estimated at 1 to 2 hours each. Image-model lettering is per-image API cost (see `art-waves`).

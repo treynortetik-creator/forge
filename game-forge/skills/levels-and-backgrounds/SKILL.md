@@ -28,13 +28,15 @@ This skill is method only. Numbers and file names come from those two games and 
 | `references/hub-scenes.md` | home-base scenes: painted plate + traced collision, door warps, colour vs ink, generation recipe, stations |
 | `references/tower-defense-levels.md` | paths, pads, painter handoff, wave DSL, knobs, bot-tuned balance, regions |
 | `scripts/roomdraft.py` | ASCII room builder (rect, ellipse, polygon, blobs, scatter, doors, entry), report, `check` and `mirror` CLI. Stdlib only |
-| `scripts/example_draft.py` | runnable 30 x 19 example that writes a draft `.txt` |
+| `scripts/example_draft.py` | runnable 30 x 19 example that writes a draft `.txt`; it is deliberately open (73% walkable), so `check` warns it is outside 40-65% |
 | `scripts/preview_rooms.py` | contact sheet of draft rooms, name burned in (Pillow) |
 | `scripts/heal_seam.mjs` | seam metric + two heals (edge mirror-average, offset blend) for tiling floors and walls (needs `npm i sharp`) |
 | `scripts/measure_slots.mjs` | count and locate coloured marks on a generated prop, as image fractions; `--expect N` gate (needs sharp) |
 | `scripts/glow_points.py` | 1:1 crops with coordinate ticks, then bake hand-placed light points to TS/JSON + verification overlay (Pillow) |
 | `scripts/td_level.py` | tower-defense `check` (pad/road distances, spacing, path ends, waves) and `guide` (painter's trace PNG) |
 | `scripts/wave_dsl.py` | one-line-per-wave DSL parser with a K scale and per-path table |
+
+The `.mjs` scripts find `sharp` from their own folder, not yours: copy them into your project (where you ran `npm i sharp`) if the import fails.
 
 Smoke-tested for this skill: `py_compile` on every Python file; `example_draft.py` -> `roomdraft.py check` / `mirror` -> `preview_rooms.py`; `heal_seam.mjs` (measure, mirror, offset) and `measure_slots.mjs --expect` (pass and fail exit codes) on synthetic images; `glow_points.py` bake and crops on a synthetic plate; `td_level.py` check and guide on a real level exported to JSON; `wave_dsl.py` on a two-line file. Not run: any engine, browser, or paid image call.
 
@@ -47,10 +49,10 @@ Smoke-tested for this skill: `py_compile` on every Python file; `example_draft.p
 3. **Use void, diagonals and bridges from the first room.** A closed rectangle reads as a box; void edges let the painted background show and give knockback a use (an enemy knocked into a wall or void edge takes a slam).
 4. **Draft rooms as code, not by hand.**
    ```bash
-   python3 scripts/example_draft.py drafts          # writes drafts/demo_hall.txt and prints the report
-   python3 scripts/roomdraft.py check drafts/*.txt  # size, walkable %, spawns + bbox, urns, door reach, stray floor; exit 1 on errors
-   python3 scripts/preview_rooms.py drafts sheet.png # look at the sheet before reading ASCII
-   python3 scripts/roomdraft.py mirror drafts/demo_hall.txt
+   python3 "${CLAUDE_SKILL_DIR}"/scripts/example_draft.py drafts          # writes drafts/demo_hall.txt and prints the report
+   python3 "${CLAUDE_SKILL_DIR}"/scripts/roomdraft.py check drafts/*.txt  # size, walkable %, spawns + bbox, urns, door reach, stray floor; exit 1 on errors
+   python3 "${CLAUDE_SKILL_DIR}"/scripts/preview_rooms.py drafts sheet.png # look at the sheet before reading ASCII
+   python3 "${CLAUDE_SKILL_DIR}"/scripts/roomdraft.py mirror drafts/demo_hall.txt
    ```
    Draft files (`@ key: value` header + rows) are the source; convert them to your engine's data file with a small script and never hand-edit the generated file.
 5. **Validate in CI with an engine command** (`validate`): the error/warning list is in `references/room-templates.md` section 4. Add one test that mirrors one room per archetype and one that walks from `E` to every door.
@@ -66,14 +68,14 @@ Smoke-tested for this skill: `py_compile` on every Python file; `example_draft.p
 4. **Seams**: tiling floors and walls must wrap. Measure, then heal for free before regenerating:
    ```bash
    npm i sharp
-   node scripts/heal_seam.mjs wall.png --measure                  # before { x: 2.2 }
-   node scripts/heal_seam.mjs wall.png --out wall.healed.png      # mirror-average heal (x: 0.03 on our walls)
-   node scripts/heal_seam.mjs floor.png --mode offset --band 80 --axes xy --out floor.healed.png
+   node "${CLAUDE_SKILL_DIR}"/scripts/heal_seam.mjs wall.png --measure                  # before { x: 2.2 }
+   node "${CLAUDE_SKILL_DIR}"/scripts/heal_seam.mjs wall.png --out wall.healed.png      # mirror-average heal (x: 0.03 on our walls)
+   node "${CLAUDE_SKILL_DIR}"/scripts/heal_seam.mjs floor.png --mode offset --band 80 --axes xy --out floor.healed.png
    ```
 5. **Light points** (candles, torches): hand-place from 1:1 crops, bake, verify with the overlay. Do not auto-detect.
    ```bash
-   python3 scripts/glow_points.py crops backdrop.png crops/ --size 640
-   python3 scripts/glow_points.py bake backdrop.png points.json src/data/glow.ts --overlay overlay.png
+   python3 "${CLAUDE_SKILL_DIR}"/scripts/glow_points.py crops backdrop.png crops/ --size 640
+   python3 "${CLAUDE_SKILL_DIR}"/scripts/glow_points.py bake backdrop.png points.json src/data/glow.ts --overlay overlay.png
    ```
    In the engine: one additive blob per point, scaled with the plate, two-sine flicker; paste the untouched painting back through a small soft disc at each flame after any darkening ramp.
 6. **Occlusion**: register every wall, pillar, low wall and landmark with its art rect and draw depth; where an occluder would be drawn over an actor, erase a soft elliptical window (35% core, 56 px feather, ~120 ms ease) instead of fading the whole rectangle. Foreground silhouettes just fade to 35%.
@@ -91,8 +93,8 @@ Smoke-tested for this skill: `py_compile` on every Python file; `example_draft.p
 ## Workflow D: a tower-defense level
 
 1. Write the level as data (map, paths with control points, pads, castle, hero start, waves) and a design doc with a layout sketch, pad table, HUD keep-clear zones and mood.
-2. `python3 scripts/td_level.py check level.json` before anything else (unreachable or overlapping pads, close pads, path ends, wave counts), and read its per-pad "road length in range" column.
-3. `python3 scripts/td_level.py guide level.json guide.png --scale 0.5` and hand that to the painter; paint at 2x (3840x2160) with a pad centred on every build spot; leave HUD zones quiet.
+2. `python3 "${CLAUDE_SKILL_DIR}"/scripts/td_level.py check level.json` before anything else (unreachable or overlapping pads, close pads, path ends, wave counts), and read its per-pad "road length in range" column.
+3. `python3 "${CLAUDE_SKILL_DIR}"/scripts/td_level.py guide level.json guide.png --scale 0.5` and hand that to the painter; paint at 2x (3840x2160) with a pad centred on every build spot; leave HUD zones quiet.
 4. Write waves with the DSL (`scripts/wave_dsl.py waves.txt --paths main,side --K 1.5`), one line per wave, one new mechanic per level introduced on a callout wave, a boss at the end that is never scaled.
 5. Set targets before tuning (win rates per bot tier, a hero dying at least once in most runs from level 3), then bisect K (counts) and H (HP ramp x1 -> xH by 70% of the level) against the bots. See `references/tower-defense-levels.md`.
 
@@ -106,7 +108,7 @@ Smoke-tested for this skill: `py_compile` on every Python file; `example_draft.p
 - **Do not trust a count or a scale from a prompt.** A prop asked for seven seals drew six twice; niche openings came back 410-460 px against a 260-310 spec. Count with `measure_slots.mjs`, view the raw PNG next to a hero sprite at the real zoom, then fix the prompt with an explicit tail.
 - **A floor reference leaks into clutter.** Painted bone/rubble/wax generated with the floor as a style reference drew a cobble slab under the object. Redo with no reference and feather the alpha rim (full inside 0.78 of the radius, zero at the rim).
 - **No procedural stand-in for clutter.** A manifest rebuild dropped the painted keys and a flat beige glyph came back into every room. When the painted texture is missing, place nothing.
-- **Seams before regeneration.** Three walls failed the tile gate at ratio ~2.2. The free edge heal brought them to 0.03; the regeneration it replaced was budgeted at about $0.12.
+- **Seams before regeneration.** Three walls failed the tile gate at ratio ~2.2. The free edge heal brought them to 0.03; the regeneration it replaced was budgeted at about \$0.12.
 - **A pipeline stage that rebuilds from a base will wipe newer swaps.** The ink-pass script now refuses to write props/env unless given an explicit undo flag. Every swap tool also compares canvas size and byte-identical alpha to the file being replaced and writes only after all checks pass. A full ingest would have changed ~150 unrelated files.
 - **Hand-place light points.** Automatic candle detection was tried twice and rejected: luminance blobs picked skulls and ribs; snapping seeds to the brightest blob drifted 10-30 px.
 - **Do not ship a 2560 painting at 1920 when the camera zooms to 1.4.** It went soft and furniture looked washed out. Ship at the painting's size and draw props at native size.
@@ -122,6 +124,6 @@ Smoke-tested for this skill: `py_compile` on every Python file; `example_draft.p
 ## Licences and cost
 
 - Scripts here are original to the two games' tooling (MIT, like the plugin). `sharp` (Apache-2.0) and Pillow (HPND) are installed by you, not vendored.
-- The image model used for art was `gpt-image-2.5-flare` via OpenRouter at medium quality: medium 16:9 about $0.015-0.024 per call, medium transparent props $0.015-0.03, high about 2.6x medium. Real totals: one hub job $0.68 of a $5.00 cap (script cap $2.50), the environment kit under a $10.00 cap, floor clutter under $0.75. Price the first call and read it before batching; prices drift between batches (one came out 1.6x the prior batch's figure).
+- The image model used for art was `gpt-image-2.5-flare` via OpenRouter at medium quality: medium 16:9 about \$0.015-0.024 per call, medium transparent props \$0.015-0.03, high about 2.6x medium. Real totals: one hub job \$0.68 of a \$5.00 cap (script cap \$2.50), the environment kit under a \$10.00 cap, floor clutter under \$0.75. Price the first call and read it before batching; prices drift between batches (one came out 1.6x the prior batch's figure).
 - Check the licence of any image model before its output ships in a game.
 - Original designs only in prompts: "nothing from [any studio]" was a hard line in every art brief.

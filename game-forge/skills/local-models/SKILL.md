@@ -15,7 +15,7 @@ description: >
 # Local models for game asset work
 
 **The one-line case:** on a 32 GB M5, one box ran image, voice, music, judging and transcription for
-$0, and the discipline that made it useful was knowing **which outputs may ship and which may
+\$0, and the discipline that made it useful was knowing **which outputs may ship and which may
 not**. The licence column decides the job, not the quality.
 
 > House thesis: the model judges taste, the harness measures. Every entry below was timed and
@@ -56,7 +56,7 @@ MLX-native was found; use a paid SFX tool. More detail: `references/menu-detail.
 
 ### 2. Local images (`scripts/img_local.sh`)
 ```bash
-LORA=models/lightning-4step.safetensors bash scripts/img_local.sh "a stone urn, game concept, plain grey background" out.png 1024 1024 7
+LORA=models/lightning-4step.safetensors bash "${CLAUDE_SKILL_DIR}"/scripts/img_local.sh "a stone urn, game concept, plain grey background" out.png 1024 1024 7
 ```
 - Install: `uv tool install --force --python 3.13 mflux --with 'pillow<13'`. Weights (33 GB, Qwen/Qwen-Image-2.1) cache in the Hugging Face cache and are quantized to 4-bit at load.
 - The Lightning LoRA needed its keys renamed (`lora.down/up` to `lora_A/B`) before mflux would load it. We kept a converted copy; the conversion script was not saved, so expect to redo it.
@@ -65,15 +65,15 @@ LORA=models/lightning-4step.safetensors bash scripts/img_local.sh "a stone urn, 
 
 ### 3. Judge images (`scripts/img_judge.sh`)
 ```bash
-JUDGE_VENV=venvs/judge bash scripts/img_judge.sh "the prompt" a.png b.png
+JUDGE_VENV=venvs/judge bash "${CLAUDE_SKILL_DIR}"/scripts/img_judge.sh "the prompt" a.png b.png
 ```
 - Setup: `uv venv --python 3.13 venvs/judge; uv pip install --python venvs/judge/bin/python mlx-vlm 'pillow<13' torch torchvision`. The 8B bf16 weights are 8.6 GB.
 - It runs the pair in both orders and averages, because position bias is real (the same winner scored 0.55 listed first and 0.64 listed second). On the one test, a 40-step image beat a 4-step one by 0.60 to 0.40 on alignment, but nobody confirmed that by eye. Use it to shortlist, then decide by looking.
 
 ### 4. TTS (`scripts/tts.sh`, `scripts/tts_doc.sh`, `scripts/kokoro_tts.py`)
 ```bash
-TTS_REF_DIR=voices/narrator bash scripts/tts.sh file line-001.mp3 "Hold the door."
-bash scripts/tts_doc.sh narration.txt out.mp3      # long form, +2 s tail pad
+TTS_REF_DIR=voices/narrator bash "${CLAUDE_SKILL_DIR}"/scripts/tts.sh file line-001.mp3 "Hold the door."
+bash "${CLAUDE_SKILL_DIR}"/scripts/tts_doc.sh narration.txt out.mp3      # long form, +2 s tail pad
 ```
 - Install: `uv tool install --force --python 3.13 mlx-audio --with 'pillow<13'` (provides `mlx_audio.tts.generate`). Model `mlx-community/Qwen3-TTS-12Hz-1.7B-Base-8bit`.
 - The voice is cloned from ONE reference clip (`ref.wav` plus `ref.txt` holding its exact words), so it does not drift between lines. Keep one approved clip per character and never swap it mid-project.
@@ -85,7 +85,7 @@ bash scripts/tts_doc.sh narration.txt out.mp3      # long form, +2 s tail pad
 
 ### 5. Music (`scripts/ace_music.py`)
 ```bash
-ACE_REPO=vendor/ACE-Step-1.5 venvs/acestep/bin/python -I scripts/ace_music.py "dark waltz, solo piano and cello" --out music --seconds 30 --bpm 110 --timesig 3
+ACE_REPO=vendor/ACE-Step-1.5 venvs/acestep/bin/python -I "${CLAUDE_SKILL_DIR}"/scripts/ace_music.py "dark waltz, solo piano and cello" --out music --seconds 30 --bpm 110 --timesig 3
 ```
 - Setup: clone `github.com/ACE-Step/ACE-Step-1.5`; `uv venv --python 3.12` (the repo needs Python below 3.13); `uv pip install -e . 'pillow<13'`. About 11 GB of checkpoints download on first run.
 - Tested run: turbo 2B DiT, 0.6B LM on the MLX backend, 8 steps, 30 s instrumental, seed 7. Output checked by file only: 30.0 s, 48 kHz stereo, mean -19.7 dB, peak -1.0 dB, not silent. **Nobody listened.**

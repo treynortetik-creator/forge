@@ -1,5 +1,7 @@
 # Music pipeline (generated tracks, loops, stingers, ambience)
 
+Paths starting `scripts/` below are inside this skill's folder; prefix them with it when you run them.
+
 Receipts: the roguelite's second music pass (34 paid Lyria calls, $2.72, 21 calls shipped a file and
 13 shipped nothing for $1.04) and first pass (12 cues, $0.88, all passed on take 1); the
 tower-defense game's written prompt list and per-call cost ledger.

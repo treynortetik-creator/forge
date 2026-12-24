@@ -57,7 +57,7 @@ dispatching a helper to do any of those. Full method in `references/voice-castin
    a real actor. Never default to one accent and never accept the library's first hit.
 2. **Audit the current cast (free).** Pull each voice's library metadata
    (`GET /v1/voices/{id}`: accent, age, gender, description). Measure every existing file:
-   `python3 scripts/voice-f0.py --pool audio-src/voice/<character>-*.m4a` gives pooled median F0,
+   `python3 "${CLAUDE_SKILL_DIR}"/scripts/voice-f0.py --pool audio-src/voice/<character>-*.m4a` gives pooled median F0,
    p10/p90 and centroid. Flag each mismatch against the spec with the numbers.
 3. **Shortlist from metadata and free previews.** `GET /v1/shared-voices` with accent/age/gender
    filters; download the library preview clips and pitch-screen them before any paid call.
@@ -96,7 +96,7 @@ below the cap.
 2. Post chain per line: trim silence, optional pitch or tempo, gain-match integrated LUFS to the
    line it replaces (within +-0.2 dB), limiter at -0.4 dBFS, mono 48 kHz, Opus ogg plus AAC m4a.
 3. Pack lines into one sprite per speaker so file count stays low:
-   `npx tsx scripts/pack-voice.ts --src audio-src/voice --out public/assets/audio/voice`.
+   `npx tsx "${CLAUDE_SKILL_DIR}"/scripts/pack-voice.ts --src audio-src/voice --out public/assets/audio/voice`.
 4. Check sizes against the caps that actually bind your target (`references/voice-direction-packing.md`).
    If a pack is over a per-file cap, lower the Opus bitrate for that pack only, do not trim lines.
 
@@ -113,10 +113,10 @@ Full pipeline in `references/music-pipeline.md`.
 3. **Generate one take at a time**, pass it through objective gates (BPM within +-6 of the prompt
    or +-4 of a reference cue, key match for phase variants, no run of 3 or more real words, loop
    seam), keep the first take that passes, log the cost.
-4. **Cut loops** on the beat grid: `python3 scripts/loopcut.py cut <take.wav> --key hub --write`
+4. **Cut loops** on the beat grid: `python3 "${CLAUDE_SKILL_DIR}"/scripts/loopcut.py cut <take.wav> --key hub --write`
    (with `MUSIC_DIR` or `--out-dir` set). This writes ogg+m4a and the manifest entry
    (`loopStart`, `loopEnd`, `bpm`, `lufs`, `seamDb`).
-5. **Loudness gate**: `bash scripts/lufs-check.sh` (music -16 +-0.5 LUFS, TP <= -2 dBTP).
+5. **Loudness gate**: `bash "${CLAUDE_SKILL_DIR}"/scripts/lufs-check.sh` (music -16 +-0.5 LUFS, TP <= -2 dBTP).
 6. **Listen.** Gates are objective only. Every shipped take in the receipts below was "gated,
    unheard" until a human listened, and several cues (key, tempo) may not be what was asked.
 

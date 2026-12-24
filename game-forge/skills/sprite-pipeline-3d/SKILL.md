@@ -35,6 +35,8 @@ or a fresh critic looking at a 1x strip.
 | Mesh prep: `decimate-glb.py` (carry actions over, cap texture), `untilt-glb.py` (single-view generators lean) | `scripts/` | Blender |
 | Depth: camera and directions, ink look, rigging and clips, gates and packing, Blender setup | `references/*.md` | - |
 
+The `.mjs` scripts find `sharp` from their own folder, not yours: copy them into your project (where you ran `npm i sharp`) if the import fails.
+
 Honest scope: `bake_sprites.py` is a trimmed, generalised port of a ~1,500-line renderer. The hatch look,
 rest-pose stripe aiming, hull rim and contour pass are in; the game-specific parts (texture re-painting by
 region masks, skin/electrode mask passes, the graphite sketch look, rig bulking) are not. The face-occlusion
@@ -48,7 +50,7 @@ against the `standin.py` mannequin on Blender 5.2.0 LTS; see "Smoke results" at 
 | Source | Use when | Receipt |
 |---|---|---|
 | Hand-built in Blender (`standin.py` is the template: bone-per-part mannequin, scripted clips) | stand-in to build the pipeline; props; things AI generators botch | the stand-in has a real armature and 4 scripted clips, no downloads, no credits |
-| Local image-to-3D (Pixal3D first, TRELLIS.2 backup) then local rig | cost and licence control, thin features (staff, ribs) | bake-off of 5 enemies, $0, 5-16 min each on a 32 GB laptop; see `game-forge:local-3d-gen` |
+| Local image-to-3D (Pixal3D first, TRELLIS.2 backup) then local rig | cost and licence control, thin features (staff, ribs) | bake-off of 5 enemies, \$0, 5-16 min each on a 32 GB laptop; see `game-forge:local-3d-gen` |
 | Paid image-to-3D with auto-rig and move library (Tripo) | speed, crawler-type rigs, richer retarget library | our estimate ~200-280 credits per rigged character, **inference** from the CLI docs' example (generation 110 + texture 30), rig/retarget prices were undocumented |
 | Photos of a real object | product turntables | `design-forge:photo-to-3d-loop` |
 
@@ -59,7 +61,7 @@ by the camera pitch: `untilt-glb.py` (we measured 17.5 degrees on one prop, by P
 ### 1. Prep the mesh
 
 ```bash
-blender -b --factory-startup -P scripts/decimate-glb.py -- full.glb game.glb 100000 2048 [extra_retarget.glb ...]
+blender -b --factory-startup -P "${CLAUDE_SKILL_DIR}"/scripts/decimate-glb.py -- full.glb game.glb 100000 2048 [extra_retarget.glb ...]
 ```
 Triangles never reach the sprites, but a 1.4M-triangle mesh makes every frame slow. We used ~100k. The
 script keeps armature, vertex groups, UVs and actions, downsizes textures, and carries the actions of extra
@@ -73,7 +75,7 @@ lights, outline, manifest format, direction picker, fallbacks and tests all buil
 generated-model step then ran after it.
 
 ```bash
-blender -b --factory-startup -P scripts/standin.py -- out/standin     # standin.glb + standin.clips.json
+blender -b --factory-startup -P "${CLAUDE_SKILL_DIR}"/scripts/standin.py -- out/standin     # standin.glb + standin.clips.json
 ```
 
 ### 3. Rig and clips
@@ -88,7 +90,7 @@ Details in `references/rigging-and-clips.md`. The short version:
 ### 4. Check the camera before anything else (gate G0)
 
 ```bash
-blender -b --factory-startup -P scripts/bake_sprites.py -- --model x.glb --clips x.clips.json --out /tmp/g --gate
+blender -b --factory-startup -P "${CLAUDE_SKILL_DIR}"/scripts/bake_sprites.py -- --model x.glb --clips x.clips.json --out /tmp/g --gate
 ```
 Renders a 0.5-unit cube at the origin and demands it land at (cell_w/2, 0.85 x cell_h) within 1 px.
 Receipt: on a 256 cell the stand-in run printed `centre [128.0, 217.5] expected [128.0, 217.6] pass true`.
@@ -97,7 +99,7 @@ Use 0.5 not 1.0: a 1-unit cube reaches 70 px below its centre and clips the cell
 ### 5. Bake
 
 ```bash
-blender -b --factory-startup -P scripts/bake_sprites.py -- \
+blender -b --factory-startup -P "${CLAUDE_SKILL_DIR}"/scripts/bake_sprites.py -- \
   --model game.glb --clips char.clips.json --out render/char \
   --look hatch --cell 256x256 --scale 1.6 --fit-height 176 --elev 25 \
   --super 4 --samples 8 --pivot sockets --dir-fit --line-pass
@@ -110,7 +112,7 @@ Use `--look toon` for a colour look, `--look flat` to debug silhouettes and regi
 ### 6. Finish
 
 ```bash
-node scripts/finish-frames.mjs --render render/char --out frames/char --look hatch --line-dark 1.0 --mirror w=e,nw=ne,sw=se
+node "${CLAUDE_SKILL_DIR}"/scripts/finish-frames.mjs --render render/char --out frames/char --look hatch --line-dark 1.0 --mirror w=e,nw=ne,sw=se
 ```
 Area-averages the super-sampled render to the cell, darkens only the defining-line pixels, floors the stray
 alpha, snaps every pixel onto the palette ramp (10 levels), computes ONE crop box per cell size symmetric about
@@ -119,10 +121,10 @@ the centre column (so a flipX mirror keeps the feet on the anchor), writes `fram
 ### 7. Gate
 
 ```bash
-node scripts/clipstat.mjs frames/char char idle run attack     # alpha-box height of every clip x dir vs idle S frame 0
-node scripts/loopseam.mjs frames/char idle,run                 # last->first step vs an ordinary step
-blender -b --factory-startup -P scripts/penetration_check.py -- --model game.glb --seg ... --pen-mm 20   # BEFORE step 5
-python3 -I scripts/linewidth.py final.png raw.ln.png 4 1.0     # line weight at game size, before/after line-dark
+node "${CLAUDE_SKILL_DIR}"/scripts/clipstat.mjs frames/char char idle run attack     # alpha-box height of every clip x dir vs idle S frame 0
+node "${CLAUDE_SKILL_DIR}"/scripts/loopseam.mjs frames/char idle,run                 # last->first step vs an ordinary step
+blender -b --factory-startup -P "${CLAUDE_SKILL_DIR}"/scripts/penetration_check.py -- --model game.glb --seg ... --pen-mm 20   # BEFORE step 5
+python3 -I "${CLAUDE_SKILL_DIR}"/scripts/linewidth.py final.png raw.ln.png 4 1.0     # line weight at game size, before/after line-dark
 ```
 Thresholds we shipped with and the receipts: `references/gates-and-stats.md`. Look at a 1x strip and a turn
 GIF too; the numbers catch drift, a person catches "it reads as a lump".
@@ -195,8 +197,8 @@ Korea territory for outputs, which blocks a worldwide game; Tripo free-tier outp
 paid users "generally have all rights" (confirm in writing before shipping big); SkinTokens upstream MIT, a
 Mac port had a GPL sub-crate (check before redistributing the binary); Kimodo SOMA weights NVIDIA Open Model
 License ("ready for commercial use" per the card); Mixamo terms we only had as a 2022 FAQ; Cascadeur Free is
-non-commercial. Cost: local generators $0 and ~20-30 min of unattended machine time per enemy; Tripo ~$1.15
-per enemy in the bake-off (100k-triangle decimation, ~115 credits at $0.01).
+non-commercial. Cost: local generators \$0 and ~20-30 min of unattended machine time per enemy; Tripo ~\$1.15
+per enemy in the bake-off (100k-triangle decimation, ~115 credits at \$0.01).
 
 ## Smoke results (this skill, Blender 5.2.0 LTS, Node 24 + sharp)
 

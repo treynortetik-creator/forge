@@ -106,17 +106,17 @@ OS accessibility permission in that session. Retest before citing any of that as
 the model there.
 
 **API cost, measured** (gpt-image-2.5-flare through OpenRouter, medium quality, from our logs): 1:1 with one
-reference $0.022, with two references $0.030; 2:3 $0.019; 16:9 $0.024; high-quality 21:9 $0.04 to $0.05;
-an animation row $0.026 to $0.030. The 2D tower-defense game's whole art log: 786 calls, $28.27, against a
-planned budget of about $10. The procedure that follows from that: write the cost plan into a log file first,
+reference \$0.022, with two references \$0.030; 2:3 \$0.019; 16:9 \$0.024; high-quality 21:9 \$0.04 to \$0.05;
+an animation row \$0.026 to \$0.030. The 2D tower-defense game's whole art log: 786 calls, \$28.27, against a
+planned budget of about \$10. The procedure that follows from that: write the cost plan into a log file first,
 make ONE priced call, look at it at display size, then batch; log every call (time, file, model, quality,
-aspect, cost, running total); stop and get the owner's OK past about $1. A script that caps spend and never
+aspect, cost, running total); stop and get the owner's OK past about \$1. A script that caps spend and never
 prints the key (it reads it from `.env`) is the only way paid calls leave the machine.
 
 **Pack and send.**
 
 ```bash
-python3 -I scripts/wave-pack.py pack <wave-dir> --prefix mygame      # default 45 MB cap
+python3 -I "${CLAUDE_SKILL_DIR}"/scripts/wave-pack.py pack <wave-dir> --prefix mygame      # default 45 MB cap
 ```
 
 Prints each part and size. One zip `mygame-waveN.zip`, or `-part1.zip`, `-part2.zip` when over the cap (every
@@ -127,7 +127,7 @@ to your real channel. Never modify an old wave folder to make a new one: new fol
 
 ```bash
 mkdir -p <wave-dir>/returned && unzip -n <zip> -d <wave-dir>/returned
-python3 -I scripts/wave-pack.py check <wave-dir>/returned --brief <wave-dir>/WAVEN.md [--reserve-green]
+python3 -I "${CLAUDE_SKILL_DIR}"/scripts/wave-pack.py check <wave-dir>/returned --brief <wave-dir>/WAVEN.md [--reserve-green]
 # without a brief: --count 5 --size 1024x1024 [--bg BFBFBF | --alpha]
 ```
 
@@ -170,8 +170,8 @@ of originals and is idempotent and cached) does the rest. What it checked, as a 
 6. **Hash and cache** every source; originals are read-only.
 
 ```bash
-python3 -I scripts/cutout-trim.py returned/*.png --out cut/ --height 200 --cell 256x256 --anchor-y 0.85
-python3 -I scripts/contact-sheet.py --out review/cut.png --cols 4 --cell 256x256 --bg checker cut/*.png
+python3 -I "${CLAUDE_SKILL_DIR}"/scripts/cutout-trim.py returned/*.png --out cut/ --height 200 --cell 256x256 --anchor-y 0.85
+python3 -I "${CLAUDE_SKILL_DIR}"/scripts/contact-sheet.py --out review/cut.png --cols 4 --cell 256x256 --bg checker cut/*.png
 ```
 
 **Registration beats everything for strips.** The sprite-sheet test prompt said it plainly: feet on the same
@@ -208,9 +208,9 @@ not as the house look.** The gates and the mask-lock idea survive; the style did
 Three instruments, in the order you reach for them:
 
 ```bash
-uv run --with "pillow<13" --with numpy --with scipy scripts/art-measure.py sprite.png --thresholds th.json
-python3 -I scripts/calibrate-thresholds.py --good good/ --bad too-thick=bad1/ --bad too-dark=bad2/ --out th.json
-python3 -I scripts/palette-audit.py shots/ --palette palette.json --strict
+uv run --with "pillow<13" --with numpy --with scipy "${CLAUDE_SKILL_DIR}"/scripts/art-measure.py sprite.png --thresholds th.json
+python3 -I "${CLAUDE_SKILL_DIR}"/scripts/calibrate-thresholds.py --good good/ --bad too-thick=bad1/ --bad too-dark=bad2/ --out th.json
+python3 -I "${CLAUDE_SKILL_DIR}"/scripts/palette-audit.py shots/ --palette palette.json --strict
 ```
 
 - **art-measure** rescales a sprite to a fixed calibration size before measuring, so export size cannot change the

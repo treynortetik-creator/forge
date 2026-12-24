@@ -1,5 +1,7 @@
 # Voice casting method
 
+Paths starting `scripts/` below are inside this skill's folder; prefix them with it when you run them.
+
 Source of every number here: a casting pass on a 29-voice cast, 45 audition calls, 747 credits
 spent against a 3,000 credit cap. Tools: ElevenLabs REST (`/v1/voices/{id}`, `/v1/shared-voices`,
 text-to-speech), Praat via `parselmouth`, ffmpeg, whisper small.en. Nothing here depends on the

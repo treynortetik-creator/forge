@@ -209,7 +209,7 @@ The bar: **every input answers in under 100 ms, dash cancels anything, kill anyt
    Unbounded review loops return endless low nits (two rounds scored 7/10 with fresh nits each time; the round that told the reviewer to separate blockers from polish passed at 8/10).
 4. **The main session integrates and deploys.** Builders' output is a claim: `ls` the artifact, run the gates in a clean worktree, look at the shots.
    Receipt: a review caught a HUD file that did not parse at HEAD after a merge.
-5. **Heavy-job lock.** One of each across all worktrees (Blender, headless Chrome, a vite build) on a 16 GB laptop; TWO slots on 32 GB. `scripts/heavy-lock.sh -n 2 -- <cmd>`.
+5. **Heavy-job lock.** One of each across all worktrees (Blender, headless Chrome, a vite build) on a 16 GB laptop; TWO slots on 32 GB. `"${CLAUDE_SKILL_DIR}"/scripts/heavy-lock.sh -n 2 -- <cmd>`.
    Check `uptime` and swap before a fan-out; queue if load > 20 or swap > 8 GB. Never `pkill`/`killall` (it killed other agents' work).
    Receipts: nine parallel agents hit load 38 and 12.6/13.3 GB swap; the disk hit 0 bytes free more than once from agent repo copies and worktrees.
 6. **Owner feedback is triaged before it is fixed:** verbatim intake, four kinds (defect, tuning, design, unactionable), group by root cause,
@@ -232,7 +232,7 @@ The bar: **every input answers in under 100 ms, dash cancels anything, kill anyt
 
 - **Desktop wrapper: Electron.** Same Chromium you tuned on, so gamepads and perf match; ~393 MB unsigned mac app, 338 MB Windows zip cross-built from a Mac. Saves must be JSON files for Steam Auto-Cloud;
   `localStorage` in Electron flushed only on clean quit. Bundle fonts for offline play. **A Windows build you have never run on Windows is not a build:** add a CI smoke test that launches the exe, writes and reads a save, and fails on console errors.
-- **Steam scope (as checked 2026-10-19, re-verify before acting):** $100 fee recouped at $1,000 adjusted gross; 21 days from payment before release; tax check up to 30 days; Coming Soon page public 2+ weeks;
+- **Steam scope (as checked 2026-10-19, re-verify before acting):** \$100 fee recouped at \$1,000 adjusted gross; 21 days from payment before release; tax check up to 30 days; Coming Soon page public 2+ weeks;
   plan 7 business days for each review; Next Fest once per game, ever; demo is a separate free app; wishlist "demo is out" notification once, within 14 days of the demo's first release.
 - **Start the paperwork first.** Every Steam clock starts when the owner pays and finishes forms; a reconcile found the code ahead of plan and the store side stuck for want of a fee and two app ids.
   Owner-blocked items are the critical path, so surface them in week 1.
@@ -272,5 +272,5 @@ The bar: **every input answers in under 100 ms, dash cancels anything, kill anyt
 
 - Phaser (MIT), Electron (MIT). The community Phaser plugin we audited had no LICENSE file: we reviewed it, kept the ideas, vendored nothing. Link it, do not copy it.
 - Fonts under the SIL OFL ship with a licence file; music, voice and image generators each need a commercial-use check (`references/shipping.md`).
-- Spend we actually saw: art cap $10, raised to $25, $40, $60 on the tower-defense game as the owner approved; one music pass of 9 cues $1.24; on the roguelite, animating 12 monsters and 4 bosses with an image model $2.30 (95 calls).
-  Rule: over about $1, dry-run and ask; log every call.
+- Spend we actually saw: art cap \$10, raised to \$25, \$40, \$60 on the tower-defense game as the owner approved; one music pass of 9 cues \$1.24; on the roguelite, animating 12 monsters and 4 bosses with an image model \$2.30 (95 calls).
+  Rule: over about \$1, dry-run and ask; log every call.
