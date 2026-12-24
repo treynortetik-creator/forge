@@ -109,7 +109,7 @@ The plan scripts take the shot plan (`shot-plan.json`: title, audio, optional st
 | `cut.py` | frame-exact slots from the plan's times, measured sync offsets from sidecars, original song on top, SRT captions (ffmpeg subtitles filter if present, else ImageMagick PNG overlays), plus a `-small.mp4` under a size target |
 | `review_frames.py` | a frame per shot for you to look at, and audio of each singing clip for a whisper check |
 | `teasers.py` | N windows, each 16:9 and 9:16 blurred-fill, with fades and an optional end card |
-| `data/model-routing.json` | which model for which kind of shot (sung close-up, sung wide, instrumental, emotional acting, action, default), with prices. Every rule is dated (2026-10-14) and marked as drifting |
+| `data/model-routing.json` | which model for which kind of shot (sung close-up, sung wide, instrumental, emotional acting, action, default), with prices. Every entry is dated and marked as drifting; retired model ids are listed with their replacement |
 
 ```bash
 python3 scripts/video/plan_check.py shot-plan.json

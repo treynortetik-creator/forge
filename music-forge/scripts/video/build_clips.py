@@ -7,8 +7,12 @@ TTS line; see the shot's `audio_ref`), poll, download, and write a sidecar JSON 
 prompt, cost and the audio window it was given (sync_offset.py reads that). Resumable (existing clips are skipped), parallel (5 workers),
 with a cost ceiling and a --dry-run that makes no API call and needs no key.
 
+Before a live run submits anything it reads the public model list (free) and refuses to start if a chosen model id is
+not in it. --check-models runs only that check, for the plan's shots; it needs no key and costs nothing.
+
 Run (stdlib + ffmpeg on PATH; needs OPENROUTER_API_KEY in the environment for live runs, never printed):
     uv run python build_clips.py shot-plan.json --dry-run
+    uv run python build_clips.py shot-plan.json --check-models
     uv run python build_clips.py shot-plan.json --max-usd 15 [--audio-refs] [--only 03 07] [--model ID] [--force]
 
 Audio reference per shot (`audio_ref`, only sent with --audio-refs and only to models that take audio):
@@ -82,7 +86,8 @@ def build_job(plan: dict, shot: dict, routing: dict, forced_model: str | None, r
     if with_audio and not src:
         notes.append(f"audio_ref {shot.get('audio_ref')!r} not found (plan 'stems' or a file path)")
     if not info:
-        notes.append(f"{model} is not in model-routing.json: cost unknown, request fields guessed")
+        notes.append(f"RETIRED model id {model}: a live run will refuse it" if model in routing.get("retired", {})
+                     else f"{model} is not in model-routing.json: cost unknown, request fields guessed")
     if shot["end"] - shot["start"] > info.get("duration", [0, 999])[1] + 0.5:
         notes.append(f"slot {shot['end'] - shot['start']:.1f}s > model max {info['duration'][1]}s: cut will hold/loop")
     frame = pl.resolve_frame(shot, frames_dir)
@@ -174,6 +179,38 @@ def api(key: str, url: str, body: dict | None = None):
                                  method="POST" if body else "GET")
     with _OPENER.open(req, timeout=120) as r:
         return json.loads(r.read())
+
+
+def live_model_ids() -> set[str]:
+    """Ids in the public video-model list. Free, no key sent. Raises OSError or ValueError if it cannot be read."""
+    req = urllib.request.Request(f"{API}/models", headers={"User-Agent": "music-forge"})
+    with _OPENER.open(req, timeout=30) as r:
+        data = json.loads(r.read())
+    ids = {m["id"] for m in (data.get("data") or [] if isinstance(data, dict) else []) if isinstance(m, dict) and m.get("id")}
+    if not ids:
+        raise ValueError("the model list came back empty")
+    return ids
+
+
+def check_models(jobs: list[dict], routing: dict) -> int:
+    """0 when every job's model is live, 1 when one is missing or the list cannot be read. Prints why."""
+    try:
+        live = live_model_ids()
+    except (OSError, ValueError) as e:
+        print(f"cannot read the live model list at {API}/models ({e}); nothing was submitted. Try again, or pass"
+              " --skip-model-check to go ahead without the check.", file=sys.stderr)
+        return 1
+    gone = pl.missing_models(routing, [j["model"] for j in jobs], live)
+    for line in gone:
+        print(f"MODEL MISSING: {line}", file=sys.stderr)
+    if gone:
+        ids = {j["model"] for j in jobs} - live
+        shots = ", ".join(j["id"] for j in jobs if j["model"] in ids)
+        print(f"refusing to run: shot(s) {shots} use a model that is gone. Nothing was submitted or spent. Set another"
+              " 'model' on those shots, pass --model ID, or update data/model-routing.json.", file=sys.stderr)
+        return 1
+    print(f"model check: all {len({j['model'] for j in jobs})} model id(s) are in the live list.")
+    return 0
 
 
 def run_job(j: dict, plan: dict, a, key: str, ledger: Ledger, work: str, clips: str):
@@ -268,6 +305,8 @@ def main(argv=None) -> int:
     ap.add_argument("--audio-refs", action="store_true", help="send song slices for singing shots (uploads them to a public temp host)")
     ap.add_argument("--max-usd", type=float, help="cost ceiling: refuse the run if the estimate is over it, stop submitting if actual spend reaches it")
     ap.add_argument("--dry-run", action="store_true", help="print the plan and estimated cost; no API calls, no key needed")
+    ap.add_argument("--check-models", action="store_true", help="only check that the chosen model ids are in OpenRouter's live list (free, no key)")
+    ap.add_argument("--skip-model-check", action="store_true", help="live run: do not read the live model list first")
     ap.add_argument("--force", action="store_true", help="redo shots that already have a clip (old clip moved to clips/_old/)")
     ap.add_argument("--workers", type=int, default=5)
     ap.add_argument("--poll-interval", type=float, default=10.0)
@@ -305,6 +344,8 @@ def main(argv=None) -> int:
     if not jobs:
         print("nothing to do.")
         return 0
+    if a.check_models:
+        return check_models(jobs, routing)
     missing = [j["id"] for j in jobs if not j["frame"]]
     if missing:
         print(f"refusing to run: keyframe missing for {', '.join(missing)} (run plan_check.py)", file=sys.stderr)
@@ -326,6 +367,11 @@ def main(argv=None) -> int:
                   file=sys.stderr)
             return 2
         print("NOTICE: uploading song slices to a public temporary host (uguu.se / litterbox.catbox.moe).", file=sys.stderr)
+
+    # a shot with a .pending file resumes a job that was already paid for, so its model does not have to be live
+    fresh = [j for j in jobs if not os.path.exists(os.path.join(clips, f"{j['id']}-{j['slug']}.pending"))]
+    if fresh and not a.skip_model_check and check_models(fresh, routing):
+        return 1
 
     work = os.path.join(clips, "_work")
     os.makedirs(work, exist_ok=True)

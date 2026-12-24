@@ -180,6 +180,7 @@ class Teasers(unittest.TestCase):
 
 class MockVideoAPI(http.server.BaseHTTPRequestHandler):
     submitted = []
+    live = ["refuse/me"] + sorted(pl.load_routing()["models"])
 
     def log_message(self, *a):
         pass
@@ -200,6 +201,8 @@ class MockVideoAPI(http.server.BaseHTTPRequestHandler):
         self._send(200, {"id": "job-" + str(len(MockVideoAPI.submitted)), "status": "pending"})
 
     def do_GET(self):
+        if self.path.endswith("/videos/models"):
+            return self._send(200, {"data": [{"id": m} for m in MockVideoAPI.live]})
         if self.path.endswith("/content"):
             return self._send(200, MockVideoAPI.clip, "video/mp4")
         self._send(200, {"status": "completed", "usage": {"cost": 0.25}})
@@ -243,6 +246,34 @@ class BuildClips(unittest.TestCase):
                 self.assertEqual(len(MockVideoAPI.submitted), 3)
             finally:
                 srv.shutdown()
+
+    def test_missing_model_stops_before_any_submit(self):
+        import contextlib
+        import io
+        with tempfile.TemporaryDirectory() as d:
+            plan = make_project(d)
+            for f in os.listdir(os.path.join(d, "clips")):
+                os.remove(os.path.join(d, "clips", f))
+            MockVideoAPI.submitted = []
+            srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), MockVideoAPI)
+            threading.Thread(target=srv.serve_forever, daemon=True).start()
+            bc.API = f"http://127.0.0.1:{srv.server_port}/videos"
+            os.environ["OPENROUTER_API_KEY"] = "test-key-not-real"
+            try:
+                err = io.StringIO()
+                with contextlib.redirect_stderr(err):
+                    self.assertEqual(bc.main([plan, "--model", "gone/model", "--only", "01"]), 1)
+                self.assertIn("MODEL MISSING: gone/model", err.getvalue())
+                self.assertIn("shot(s) 01", err.getvalue())
+                self.assertEqual(bc.main([plan, "--check-models"]), 0)
+                self.assertEqual(MockVideoAPI.submitted, [])
+            finally:
+                srv.shutdown()
+                srv.server_close()
+            err = io.StringIO()
+            with contextlib.redirect_stderr(err):   # list unreachable: stop, say so
+                self.assertEqual(bc.main([plan, "--check-models"]), 1)
+            self.assertIn("cannot read the live model list", err.getvalue())
 
     def test_refusal_reports_hint(self):
         with tempfile.TemporaryDirectory() as d:
