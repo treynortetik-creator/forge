@@ -24,10 +24,11 @@ pipeline, the character-consistency system, and the plot-hole audit that several
 The notes in `references/writing/` summarise his publicly posted videos and name the specific video in
 their `source:` frontmatter.
 
-> **Two files were removed before this repo went public** because they are third-party *creative
-> assets* rather than summaries of a method: his style-guide generator prompt, held verbatim, and a
-> ~1,500-word curated vocabulary list from the Story Hacker system. See
-> `references/writing/README.md`. Nothing here depends on them.
+> **Two pieces were replaced** because they were third-party *creative assets* rather than summaries of
+> a method. His style-guide generator prompt was reworded on 2026-08-14. A long vocabulary list credited to
+> the Story Hacker system shipped in `references/writing/banned-words.md` until version 0.2.5; version 0.3.0
+> replaced it with a much shorter list written here from this repository's own counts and cited research.
+> Earlier versions of both are still in the git history. See `references/writing/README.md`.
 
 **Renni Browne & Dave King**, *Self-Editing for Fiction Writers* — the line-editing checklist in
 `references/writing/self-editing.md` distils their method. That note states in its own opening that
@@ -36,15 +37,17 @@ the framing, language and order are original and that it is not a reproduction.
 **Blake Snyder**, *Save the Cat* — beat-sheet vocabulary used in the outlining skills.
 
 **Wikipedia, [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing)** —
-the AI-vocabulary and puffery categories in `de-sloppifier` Pass 1 and Pass 3 overlap substantially
-with this community-maintained essay, including its groupings (significance inflation, vague
-attribution, puffery, editorialising).
+a source for `references/writing/humanizing-ai-prose.md` and `anti-slop.md`. Up to version 0.2.5 the
+word lists in `de-sloppifier` Pass 1 and Pass 3 also overlapped substantially with this
+community-maintained essay, including its groupings. Version 0.3.0 rewrote both passes without those lists.
 
 > ⚠️ **That page is CC BY-SA.** It requires attribution and share-alike, which an unattributed MIT
-> redistribution does not satisfy. It is credited here. **If you reuse those word lists, carry this
-> attribution with them.** The rest of the skill — the three-pass structure, the 13 edit moves, the
-> census/judge/apply discipline, and the participial-clause and sentence-length-CV work — is original
-> to this repository.
+> redistribution does not satisfy. It is credited here. **If you reuse the example phrases in those two
+> notes, or the word lists in an earlier version, carry this attribution with them.**
+
+**Research cited for the AI-tell families and checks** — Reinhart et al. (*PNAS* 2025, arXiv 2410.16107),
+Kobak et al. (arXiv 2406.07016), StoryScope (arXiv 2604.03136) and arXiv 2411.18382. Facts and figures are
+cited where they are used; no word list was copied from them.
 
 **Akello Harrell** — the voice-matching tutorial behind `references/writing/voice-matching.md`, cited
 in that note's frontmatter.
