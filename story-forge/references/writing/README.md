@@ -3,7 +3,7 @@
 Working notes the skills read from. Each carries its own `source:` frontmatter naming where it came
 from, and every source is credited in `../../NOTICES.md`.
 
-Most of these are **summaries written in this repository's own words** of publicly posted craft
+Most of these are **summaries** (a few rubrics keep the original's wording, with credit) of publicly posted craft
 material — largely Jason Hamilton / The Nerdy Novelist's videos and n8n automations, plus Wulf Moon's
 framework and Browne & King's *Self-Editing for Fiction Writers*. Ideas are not copyrightable;
 restating a method with attribution is ordinary note-taking.

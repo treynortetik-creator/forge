@@ -21,7 +21,9 @@ the real thing, go and buy it from him.
 
 **Jason Hamilton / The Nerdy Novelist / Story Hacker** — the outlining method, the chapter-generation
 pipeline, the character-consistency system, and the plot-hole audit that several skills are built on.
-The notes in `references/writing/` summarise his publicly posted videos and name the specific video in
+The notes in `references/writing/` draw on his publicly posted videos and prompts; several rubrics and
+checklists there, and in the outline and dossier skills, follow his wording closely and are credited to him.
+The notes name the specific video in
 their `source:` frontmatter.
 
 > **Two pieces were replaced** because they were third-party *creative assets* rather than summaries of

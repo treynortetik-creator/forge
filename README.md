@@ -306,7 +306,7 @@ These plugins stand on other people's work and say so.
 
 - **design-loop** is adapted from *The Design Loop*, itself a variation on the **Gauntlet Loop
   originated by Matt Shumer**. The method is his.
-- **story-forge's craft notes** summarise publicly posted material, largely **Jason Hamilton / The
+- **story-forge's craft notes** draw on publicly posted material, some of it closely worded after the original, largely **Jason Hamilton / The
   Nerdy Novelist**, plus **Wulf Moon**'s framework and **Browne & King's *Self-Editing for Fiction
   Writers***. Each note names its source in frontmatter. Full detail: **[story-forge/NOTICES.md](story-forge/NOTICES.md)**.
 - **Wikipedia's *Signs of AI writing* (CC BY-SA)** is a source for two story-forge notes. Attribution and
