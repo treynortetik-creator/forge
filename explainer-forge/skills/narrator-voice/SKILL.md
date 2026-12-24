@@ -2,9 +2,9 @@
 name: narrator-voice
 description: >
   Give an explainer one consistent, natural narrator voice, locally and free: design 3 candidate voices from written
-  descriptions, audition them with the owner, clone the chosen one for every line so it stays the same person, check
-  the whole script as ONE take (per-line is the named fallback), check it with whisper (word errors, pitch, pace),
-  fix pronunciation in a TTS-only spelling, then set one uniform tempo to a measured pace. Uses Qwen3-TTS through mlx-audio on Apple Silicon. Use when asked for "a voice",
+  descriptions, audition them with the owner, clone the chosen one, record the whole script in ONE take (one clip per
+  line is the fallback), check it with whisper (word errors, pitch, pace), fix pronunciation in a TTS-only spelling,
+  then set one uniform tempo to a measured pace. Uses Qwen3-TTS through mlx-audio on Apple Silicon. Use when asked for "a voice",
   "narration", "voiceover", "TTS for the explainer", "the voice sounds wrong", "make it faster/slower", "fix how it
   says X", or before rendering any narrated explainer.
 ---
@@ -25,7 +25,7 @@ Scripts (in `${CLAUDE_PLUGIN_ROOT}/scripts/voice/`, run with the voice venv's py
 | Folder | Voice | Seed | Sample |
 |---|---|---|---|
 | `${CLAUDE_PLUGIN_ROOT}/voices/coworker-baritone/` | warm lower baritone, a man | 7 | 13.6 s at about 207 speaking wpm |
-| `${CLAUDE_PLUGIN_ROOT}/voices/default-narrator/` | mellow mid-range alto, a woman | 42 | 29 s at about 180 wpm |
+| `${CLAUDE_PLUGIN_ROOT}/voices/default-narrator/` | mellow mid-range alto, a woman | 42 | 29 s at about 180 wpm, short line gaps included |
 
 Overrides: a `voice.json` in the working folder (`${CLAUDE_PLUGIN_ROOT}/templates/voice.example.json`).
 
@@ -78,15 +78,15 @@ Whisper cannot confirm a pronunciation: play the take to the owner.
 ## 5. Pace: measured, then set once by ear
 
 ```bash
-.venv/bin/python ${CLAUDE_PLUGIN_ROOT}/scripts/audio_build.py --take audio/take-raw.wav --narration narration.json --out audio --wpm 200
+.venv/bin/python ${CLAUDE_PLUGIN_ROOT}/scripts/audio_build.py --take audio/take-raw.wav --narration narration.json --out audio --wpm <profile wpm>
 .venv/bin/python ${CLAUDE_PLUGIN_ROOT}/scripts/sync_check.py --audio audio/narration.m4a --cues audio/cues.json --narration narration.json
 ```
 `audio_build.py` MEASURES the take's speaking pace, applies ONE uniform pitch-preserving tempo to reach `--wpm`
 (faster or slower; or `--tempo` by hand), cuts only between scenes, adds capped scene gaps (`--gap-base`,
 `--gap-before 6=0.35`, `--max-gap 1.2`), trims the tail at the last script word, normalises to -16 LUFS and writes
-`cues.json`, `captions.srt` and `check.json`. There is no pace to "start at": pick a number for the format, play 30
-seconds, let the owner move it. Approved cuts measured about 180 (product demo, per-line) and about 207 (concept video,
-one take) speaking wpm; neither is a rule. Say which pace a number means (speaking excludes scene gaps; overall does
+`cues.json`, `captions.srt` and `check.json`. Start from the `wpm` in the video's profile
+(`${CLAUDE_PLUGIN_ROOT}/profiles/`: 207 for a concept video, 188 for a product demo, both speaking pace), play 30
+seconds, let the owner move it. Those are what approved cuts measured, so they are a starting point, not a rule. Say which pace a number means (speaking excludes scene gaps; overall does
 not). A tempo outside about 0.8 to 1.25 gets flagged: listen for clipped or drawn-out words.
 
 The cues are alignments of word times, not sums: `sync_check.py` measures their real error (plan for about 150 ms).
@@ -103,8 +103,9 @@ python3 ${CLAUDE_PLUGIN_ROOT}/scripts/stitch_narration.py --lines lines.json --c
 ```
 Natural pace, no trim: one pitch-preserving tempo for every clip, set once at the stitch (`--tempo 1.5` for "make it
 50% faster"). Read every `hyp` in `out/check.json`; WER over 0.10 is flagged; words you did not write are a
-hallucination (`--only <id>` re-renders one line). `180` is the value that was approved for one product demo, not a
-default to carry over: set `--target-wpm` for your format. `templates/lines.example.json` is the input; the bundled
+hallucination (`--only <id>` re-renders one line). `--target-wpm` here counts the
+short gaps between lines, so it reads lower than speaking pace: the product demo's `180` is the same cut as 188
+speaking. Set it for your format. `templates/lines.example.json` is the input; the bundled
 narrator is used with `--voice default` after copying its reference to `ref/ref-default.wav` and `.txt`.
 
 ## Gotchas

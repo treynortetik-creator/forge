@@ -10,9 +10,9 @@ reviewer caught it.
    demo: 3:00 to 3:30 target, 5:00 hard cap (house rules T1, T2). A concept video that teaches beginners: as long as
    clarity needs, about 4:00 to 5:00. A story film: about 2:00. About 7 scenes. One idea per sentence; merge rather
    than repeat. A presentation someone delivers live: under 10 minutes, three ideas.
-2. **Fast, calm voice, with the pace set by the owner's ear.** Two approved cuts measured about 180 and about 207
+2. **Fast, calm voice, with the pace set by the owner's ear.** Two approved cuts measured about 188 and about 207
    speaking words per minute (pauses not counted); a first cut at about 120 was called far too slow. These are measured results,
-   not targets: pick a number, play 30 seconds, let the owner move it up or down. The calm comes from the voice, not
+   not targets: start from the profile's number, play 30 seconds, let the owner move it up or down. The calm comes from the voice, not
    from slowing it. See voice.md and lessons 45 and 46.
 3. **No stock voices, no dramatic reads.** Presets had an accent the owner disliked; a cloned house voice was rejected
    as too forceful. Plain, friendly sentences, not punchy one-liners.

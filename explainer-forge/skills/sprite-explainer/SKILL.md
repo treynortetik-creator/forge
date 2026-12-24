@@ -35,7 +35,7 @@ python3 ${CLAUDE_PLUGIN_ROOT}/scripts/audio_build.py --take audio/take-raw.wav -
   `--gap-base 0.45` plus `--gap-before N=s`, scene gaps and any pause inside a scene capped by `--max-gap 1.2` (the kept tail pad counts, so `--tail` above 0.85 is capped), head 0.8, tail 0.8, cut at the
   last script word, -16 LUFS. `--words-json` reuses take_check's transcript for the pace; the sped take is transcribed again for
   the cues (`--scale-words` skips that for a draft, at a cost of about 0.45 s mean error). Output `cues.json`: scenes, chunks, captions, wpm, gaps.
-- Pace is the owner's call by ear. Two approved cuts measured about 180 and about 207 speaking wpm.
+- Pace is the owner's call by ear. Start from the profile's `wpm`; two approved cuts measured 188 and 207 speaking wpm.
 - `sync_check.py` on the final m4a gives the real offsets (plan for about 150 ms; whisper reports a file's first word at 0).
 
 ## 3. Sprites

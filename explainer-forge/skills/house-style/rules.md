@@ -36,7 +36,7 @@ one video and widened by us.
 | # | Rule | Why |
 |---|---|---|
 | V1 | Record the whole script in ONE take. Never render scene by scene and stitch. | Viewers hear the tone change at every join. |
-| V2 | Pace is a measured number: words per minute while speaking, pauses excluded. Start at 207 for the bundled baritone; the owner sets the final by ear. | A quarter more tempo came out a third faster on a new script. Percent of tempo is not percent of pace. |
+| V2 | Pace is a measured number: words per minute while speaking, pauses excluded. Start from the profile's `wpm` (207 for a concept video, 188 for a product demo); the owner sets the final by ear. | A quarter more tempo came out a third faster on a new script. Percent of tempo is not percent of pace. |
 | V3 | One uniform, pitch-preserving tempo over the whole take. Faster and slower are both allowed. | Per-line speed changes sound uneven. |
 | V4 | Understated and conversational. Not intense, not dramatic, not a narrator-of-epics. | An intense house voice was rejected twice. |
 | V5 | No stock preset voices. | They were rejected outright. |
